@@ -55,7 +55,7 @@
     });
   });
   $('#sv').innerHTML = `<div class="bars">${S.map(() => '<i><b></b></i>').join('')}</div><div class="who"><span class="av"><img src="img/logo.svg" alt=""></span><div>baqyt_group <span id="svWho"></span></div></div>
-    ${S.map((s, i) => `<div class="sl" data-i="${i}"><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ''}><div class="sl-t"><span class="lab ${s.hot ? 'hot' : ''}">${icon(s.lab[1])}<b class="lab-w">${s.short || s.who}</b><i class="lab-d"> · </i>${s.lab[0]}</span>${i || R.PRETTY ? `<h2>${s.h}</h2>` : `<h1>${s.h}</h1>`}<p>${s.p}</p><a class="more" href="${s.cta[0][1]}">${s.cta[0][0]}${icon('arrow')}</a></div></div>`).join('')}
+    ${S.map((s, i) => `<div class="sl" data-i="${i}"><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ''}><div class="sl-t"><span class="lab ${s.hot ? 'hot' : ''}">${icon(s.lab[1])}<b class="lab-w">${s.short || s.who}</b><i class="lab-d"> · </i>${s.lab[0]}</span>${i || R.PRETTY ? `<h2>${s.h}</h2>` : `<h1>${s.h}</h1>`}<p>${s.p}</p><a class="more" href="${s.cta[0][1]}"><span class="more-t">${s.cta[0][0]}</span>${icon('arrow')}</a></div></div>`).join('')}
     <button class="tapl" aria-label="Предыдущая"></button><button class="tapr" aria-label="Следующая"></button>`;
   const DUR = 7000;
   function show(i) {
@@ -64,7 +64,7 @@
     $$('#sv .bars i').forEach((b, k) => { b.className = k < si ? 'done' : ''; });
     const cur = $$('#sv .bars i')[si]; void cur.offsetWidth; cur.className = 'cur';
     $('#svWho').textContent = '· ' + S[si].who;
-    $$('#stories .sto').forEach((b, k) => { b.setAttribute('aria-current', k === si); b.classList.toggle('seen', seen.has(k) && k !== si); });
+    $$('#stories .sto').forEach((b, k) => { b.setAttribute('aria-current', k === si); b.classList.toggle('was', seen.has(k) && k !== si); });
     clearTimeout(timer); if (!paused) timer = setTimeout(() => show(si + 1), DUR);
   }
   $('#sv').style.setProperty('--dur', DUR / 1000 + 's');
@@ -186,7 +186,7 @@
   clearTimeout(ptm); $('#promoG').remove(); $('#promo > .sec-h')?.remove();
   // DEAL отсортирован от самой большой выгоды; из каждой группы (ЖК + комнаты) берём первую, то есть самую выгодную
   const seenG = new Set(), pick = DEAL.filter(f => { const k = f.b + Math.min(f.r, 4); if (seenG.has(k)) return false; seenG.add(k); return true; }).slice(0, 4);
-  $('#deals').innerHTML = pick.map(f => `<a class="dl" href="flat.html#flat-${f.id}"><img src="${f.pl}" alt="" loading="lazy"><div><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><span>${SHORT[f.b]} · ${f.fl} этаж · ${mln(f.p)} ₸</span><em>${icon('tag')}на ${-K.delta(f)}% ниже средней</em></div></a>`).join('');
+  $('#deals').innerHTML = pick.map(f => `<a class="dl" href="flat.html#flat-${f.id}"><img src="${f.pl}" alt="" loading="lazy"><div><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><span><i class="dl-z">${SHORT[f.b]}</i><i class="dl-d"> · </i><i class="dl-f">${f.fl} этаж · ${mln(f.p)} ₸</i></span><em>${icon('tag')}на ${-K.delta(f)}% ниже средней</em></div></a>`).join('');
 
   /* ипотека: программы. Ставки, кроме 7-20-25, — примеры для расчёта */
   const PR = [Math.floor(Math.min(...FL.map(f => f.p)) / 1e6), Math.ceil(Math.max(...FL.map(f => f.p)) / 1e6)];

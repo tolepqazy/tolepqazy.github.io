@@ -59,7 +59,7 @@ section[data-lead]{padding-top:96px}
 .sto img{width:100%;height:100%;object-fit:cover;clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%);display:block}
 .sto .ic{width:100%;height:100%;display:grid;place-items:center;background:var(--brand-l);color:var(--brand);clip-path:polygon(50% 0,100% 30%,100% 100%,0 100%,0 30%)}
 .sto .ic .i{width:26px;height:26px;margin-top:10px}
-.sto.seen .hs{background:var(--line)}
+.sto.was .hs{background:var(--line)}
 .sto[aria-current="true"] .hs{transform:translateY(-4px)}
 .sto[aria-current="true"]{color:var(--ink)}
 .hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;height:clamp(560px,calc(100vh - 290px),680px)}
@@ -1935,7 +1935,7 @@ section[data-lead]{padding-top:96px}
 .sto-t{white-space:nowrap}
 .sto .hs{background:var(--line)}
 .sto .hs img,.sto .hs .ic,.sto:hover .hs img,.sto:hover .hs .ic{filter:none;opacity:1}
-.sto.seen .hs{background:var(--line)}
+.sto.was .hs{background:var(--line)}
 .sto:hover .hs{background:#CBBFE0}
 .sto[aria-current="true"] .hs,.sto.hot[aria-current="true"] .hs{background:var(--brand)}
 .sto[aria-current="true"]{color:var(--ink)}
@@ -2709,7 +2709,7 @@ main[data-page="project"]{padding-bottom:84px}
 /* ----- пачка 8 (30.11.2026) — слова владелицы: «очень много текста, больно глазам», «я говорю про подачу про композицию», «ты ещё и фото перекрываешь»,
    про заголовок: «8 слов для заголовка дохуя… не урезать слова, а для восприятия чтобы было меньше», «остальное можно фиолетовым или новой строкой или поменьше» ----- */
 /* заголовок главной: крупно — что («Квартиры в новостройках Астаны»), ниже мельче и в цвет бренда — кто («от застройщика Baqyt Group»). Текст H1 тот же */
-.hm-h1 .hm-by{display:block;margin-top:.4em;font-size:.56em;line-height:1.2;letter-spacing:-.01em;color:var(--brand)}
+.hm-h1 .hm-by{display:block;margin-top:.4em;font-size:max(14px,.56em);line-height:1.2;letter-spacing:-.01em;color:var(--brand)}
 /* текст слайда — в своём блоке; на компьютере всё как было */
 .sv .sl-t{display:flex;flex-direction:column}
 .sv .lab-w,.sv .lab-d{display:none}
@@ -2729,7 +2729,8 @@ main[data-page="project"]{padding-bottom:84px}
   .sv .lab-w,.sv .lab-d{display:inline;font-weight:inherit;font-style:normal}
   .sv h1,.sv h2{margin-top:3px;font:400 15px/1.4 var(--body);letter-spacing:0;color:var(--ink2);max-width:none;text-shadow:none;text-wrap:pretty}
   .sv p{display:none}
-  .sv .more{position:absolute;right:0;top:16px;margin:0;width:48px;height:48px;padding:0;border-radius:50%;background:var(--brand);color:#fff;font-size:0;gap:0;justify-content:center;transition:transform .16s ease-out}
+  .sv .more{position:absolute;right:0;top:16px;margin:0;width:48px;height:48px;padding:0;border-radius:50%;background:var(--brand);color:#fff;gap:0;justify-content:center;transition:transform .16s ease-out}
+  .sv .more-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .sv .more .i{width:20px;height:20px;color:#fff}
   .sv .more:hover{transform:none;box-shadow:none}
   .sv .more:active{transform:scale(.97)}
@@ -2738,3 +2739,44 @@ main[data-page="project"]{padding-bottom:84px}
   .shero #sv{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){.sv .more{transition:none}}
+
+/* ----- пачка 9 (30.11.2026) — слова владелицы: «можем эти полоски вниз передвинуть», «снизу один, по бокам один и сверху один размер отступов»,
+   «пустое пространство справа… может получится как-то в ряд? без скрола», «внутренний радиус везде не дружит с внешним»,
+   «чтобы не прыгали при активном, достаточно подсветки», «и текст вот такие косяки» (белые подписи на светлых карточках квиза) ----- */
+/* полоски слайдов на телефоне — внизу фото */
+@container site (max-width:760px){
+  .sv{--ph:clamp(260px,calc(100svh - 400px),440px)}
+  .sv .sl img,.sv .sl.on img{height:var(--ph)}
+  .sv .bars{top:calc(var(--ph) - 20px)}
+  .sv .bars i{background:rgba(20,16,30,.32)} /* тёмная дорожка: полоски видны и на светлом низе фото */
+}
+/* блок «Все проекты»: от края карточки до содержимого везде 24 px — сверху, по бокам и снизу; ряд фото при наведении встаёт ровно по ширине текста */
+.pa-stack{margin:6px 14px 4px}
+.pa-stack img{left:34.25%;width:31.5%}
+.pc-all:hover .pa-stack img,.pc-all:focus-visible .pa-stack img{transform:translateX(calc(var(--i) * 108.73%)) translateY(-20%) rotate(0deg) scale(1)}
+.pa-b{padding:16px 14px 14px}
+/* «Выгодно сейчас»: на средней ширине — карточки в ряд, а не строки с пустотой справа */
+.dl i{font-style:normal}
+/* название ЖК — отдельной строкой на любой ширине: длинное название не ломает строку с этажом и ценой */
+.dl .dl-z{display:block}
+.dl .dl-d{display:none}
+@container site (min-width:661px) and (max-width:1180px){
+  .deals{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .deals:has(.dl:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dl{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;padding:10px 10px 14px}
+  .dl img{width:100%;height:112px}
+  .dl>div{padding-inline:4px}
+  .dl .dl-z{display:block}
+  .dl .dl-d{display:none}
+}
+@container site (min-width:661px) and (max-width:899px){.deals:has(.dl:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* телефон: название ЖК отдельной строкой у всех — иначе у длинного названия строка переносится, а у коротких нет */
+@container site (max-width:660px){.dl .dl-z{display:block}.dl .dl-d{display:none}}
+/* блок заявки: внутренний радиус = внешний − отступ. Телефон: внешний 28, отступ 14, фото и форма по 14. Компьютер: фото и форма по 14 */
+.l-pic{border-radius:14px}
+@container site (max-width:760px){
+  .lead.lead2{padding:80px 14px 14px}
+  .lead.lead2 .lform.l-card{border-radius:14px}
+}
+/* квиз в блоке подбора: подписи карточек тёмные (блок стал фиолетовым с белым текстом, а карточки светлые) */
+.hs-who button{color:var(--ink)}

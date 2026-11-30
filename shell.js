@@ -370,10 +370,10 @@
     el.classList.add('wrap');
     const q = el.dataset.chips !== '0' && (!el.dataset.kick || el.dataset.kick === 'Ипотека');
     const chips = (t, arr, k) => `<div class="lq"><span>${t}</span><div>${arr.map(x => `<button type="button" data-${k}="${x}" aria-pressed="false">${x}</button>`).join('')}</div></div>`;
-    el.innerHTML = `<div class="lead lead2"><div class="bgc" data-roof="80" data-roof-m="48"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"></div>
+    el.innerHTML = `<div class="lead lead2"><div class="bgc" data-roof="80" data-roof-m="48" data-roof-rm="28"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"></div>
       <div class="l-txt"><span class="eyebrow"><i class="rm"></i>${el.dataset.kick || 'Подбор'}</span><h2>${el.dataset.h || 'Подберём квартиру за вас'}</h2><p>${el.dataset.p || 'Пришлём в WhatsApp варианты под ваш бюджет. Бесплатно.'}</p>
         <ol class="l-steps"><li><b>Оставляете номер</b></li><li><b>Менеджер пишет в WhatsApp</b></li><li><b>Смотрите вживую или онлайн</b></li></ol></div>
-      <figure class="l-pic" data-roof="46" data-roof-m="30" data-roof-r="14" data-roof-rm="10"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"><figcaption><i class="dot"></i><span><b>Менеджеры на связи</b>Пн–Сб 10–20, Вс 11–16</span></figcaption></figure>
+      <figure class="l-pic" data-roof="46" data-roof-m="30" data-roof-r="14" data-roof-rm="14"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"><figcaption><i class="dot"></i><span><b>Менеджеры на связи</b>Пн–Сб 10–20, Вс 11–16</span></figcaption></figure>
       <form class="lform l-card" novalidate><h3>${q ? 'Что подобрать?' : 'Оставьте контакт'}</h3>
         ${q ? chips('Комнат', ['1', '2', '3', '4+'], 'r') + chips('Бюджет, млн ₸', ['до 25', '25–40', '40–60', '60+'], 'b') : ''}
         <div class="lq"><span>Как связаться</span><div class="l-seg">${[['wa', 'WhatsApp'], ['call', 'Звонок'], ['tg', 'Telegram']].map(([k, t], i) => `<button type="button" data-c="${t}" aria-pressed="${!i}">${icon(k === 'call' ? 'phone' : k)}${t}</button>`).join('')}</div></div>
