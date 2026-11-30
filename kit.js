@@ -306,7 +306,7 @@
         <div class="fx-side">
           <h1>${roomsWord(f.r)}, ${area(f.a)} м²</h1>
           <dl class="fx-key"><div><dt>Этаж</dt><dd class="num">${f.fl}${fls ? ' из ' + fls : ''}</dd></div><div><dt>Подъезд</dt><dd class="num">${f.e}</dd></div><div><dt>Квартира</dt><dd class="num">№ ${f.n}</dd></div></dl>
-          <p class="fx-addr">${icon('pin')}${z.name} · ${z.addr} · ${z.area}</p>
+          <p class="fx-zk">${z.name}</p><p class="fx-addr">${icon('pin')}<span>${z.addr}<span class="zd-area"> · ${z.area}</span></span></p>
           <div class="fx-tags">${tags(f.b).map(t => `<span class="tg tg-${t.k}">${icon(t.i)}${t.t}</span>`).join('')}</div>
           <div class="fx-price"><b class="num">${fmt(f.p)} ₸</b><span class="num">${fmt(f.m2)} ₸ за м²</span>
             ${d <= -1 ? `<em class="good">${icon('tag')}На ${-d}% дешевле средней цены за м² в ${SHORT[f.b]}</em>` : d >= 1 ? `<em>${icon('info')}Цена за м² выше средней по ${SHORT[f.b]} на ${d}%: высокий этаж или удачная планировка</em>` : `<em>${icon('info')}Средняя цена за м² по ${SHORT[f.b]}</em>`}</div>

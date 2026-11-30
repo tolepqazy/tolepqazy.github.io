@@ -2529,3 +2529,149 @@ main[data-page="project"]{padding-bottom:84px}
 .xc-pic b{position:static;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:600 22px/1.1 var(--body);letter-spacing:-.01em;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 .xc-pic .xc-lv{position:static;display:inline-flex;align-items:center;gap:5px;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink2);font-size:14px;font-weight:500;white-space:nowrap}
 @container site (max-width:760px){.xc-pic,.xc-pic.store,.xc-pic.commerce{height:auto;padding:12px 12px 11px}.xc-pic b{font-size:18px}}
+
+/* ===== 28.11.2026 — оптимизация всего сайта, пачка 1 (слова владелицы: «каждого элемента каждого компонента») =====
+   Правила одни: короткая надпись — в одну строку; в ряду одинаковых пунктов строк поровну; ничего не обрезано и не вылезает;
+   работает на русском и казахском от 320 px. Общая подгонка — в конце shell.js, здесь — вёрстка мест, где одной подгонки мало.
+   Проверка: node tools/sitecheck.mjs */
+/* вкладки, переключатели и подписи-счётчики не переносятся: ряд вкладок листается вбок */
+.gtabs button,.tabsx a,.tabsx button,.nm-cats button,.lmt button,.csw-m button,.seg button,.chipset button,.zd-nav .nv-menu,.zd-nav .kb{white-space:nowrap}
+/* «Всё нужное рядом»: подпись «категория · расстояние» в одну строку; название не обрезается многоточием */
+.nm-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.nm-r{gap:12px}
+.nm-r b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.nm-r small,.nm-r em{white-space:nowrap}
+@container site (max-width:360px){.nm-r{grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding-right:8px}.nm-r i{width:28px;height:28px}}
+/* список ЖК на карте: место и цена отдельными строками */
+.zi{gap:14px}
+.zi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zi .zi-p{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* галерея на телефоне: на маленьких кадрах подписи нет (она обрезалась), на больших — целиком */
+@container site (max-width:560px){.gc-g .gi:not(.w4):not(.h2) .gi-c{display:none}.gc-g .gi-c{white-space:normal;border-radius:12px}}
+/* преимущества паркинга, кладовых и коммерции на телефоне: строки вместо плиток — название в одну строку */
+@container site (max-width:760px){
+  .xf{grid-template-columns:minmax(0,1fr);gap:8px}
+  .xf .wy{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:2px 14px;padding:12px 14px}
+  .xf .wy:hover{transform:none;box-shadow:none}
+  .xf .wy .wi{grid-row:span 2;width:44px;height:44px;border-radius:12px}
+  .xf .wy b{font-size:17px;line-height:1.25;hyphens:manual;overflow-wrap:normal}
+  .xf .wy span{display:block;font-size:14px;line-height:1.35}
+  .xf .wy .dots{display:none}
+}
+/* шаги на страницах помещений: на планшете заголовок шага меньше, чтобы у всех трёх была одна строка */
+@container site (max-width:1100px){.xs b{font-size:17px}.xs div{padding:20px}}
+/* запись на показ на телефоне: время — под описанием, названию достаётся вся ширина */
+@container site (max-width:560px){
+  .vis-fmt button{grid-template-columns:38px minmax(0,1fr)}
+  .vis-fmt .vi{grid-row:1/4}
+  .vis-fmt b{grid-column:2;grid-row:1}
+  .vis-fmt small{grid-column:2;grid-row:2}
+  .vis-fmt em{grid-column:2;grid-row:3;justify-self:start;margin:2px 0 0;padding:0}
+}
+/* «другие дома»: счётчик и цена в одну строку */
+.zo small{white-space:nowrap}
+.zo b{overflow-wrap:anywhere}
+/* нижняя полоса ЖК на самом узком телефоне: у кнопки заявки нет значка, название раздела помещается */
+@container site (max-width:350px){.zd-nav .kb.pri .i{display:none}.zd-nav .kb.pri{padding-inline:10px}.zd-nav .nv-menu{padding-left:10px}}
+/* страница квартиры: название ЖК — отдельной строкой, адрес с ориентиром — в одну; длинная метка переносится, а не вылезает */
+.fx-zk{margin:0 0 -8px;font:500 17px/1.2 var(--body);color:var(--ink)}
+.fx-side .fx-addr{white-space:nowrap}
+.fx-side .fx-addr>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fx-tags .tg{max-width:100%;white-space:normal;text-align:left}
+/* закреплённая полоса квартиры: «площадь · этаж» не обрезается */
+.fx-stick-p span{white-space:nowrap}
+@container site (max-width:360px){.fx-stick-p span{font-size:14px}.fx-stick .kb{padding-inline:12px}}
+
+/* ----- оптимизация, пачка 2 (28.11.2026) ----- */
+.fx-addr.fx-noicon .i{display:none}
+/* запись на показ: форматы — строками на любой ширине (в трёх узких колонках названия переносились, особенно на казахском) */
+.vis-fmt{grid-template-columns:minmax(0,1fr);gap:8px}
+.vis-fmt button{display:grid;grid-template-columns:38px minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.vis-fmt .vi{grid-column:1;grid-row:1/3;margin:0}
+.vis-fmt b{grid-column:2;grid-row:1}
+.vis-fmt small{grid-column:2;grid-row:2}
+.vis-fmt em{grid-column:3;grid-row:1/3;margin:0;padding:0;white-space:nowrap}
+.vis-fmt button:hover{transform:none}
+@container site (max-width:560px){.vis-fmt button{grid-template-columns:38px minmax(0,1fr)}.vis-fmt .vi{grid-row:1/4}.vis-fmt em{grid-column:2;grid-row:3;justify-self:start;margin:2px 0 0}}
+@container site (max-width:360px){.vis-fmt button{grid-template-columns:32px minmax(0,1fr);column-gap:10px;padding:12px 10px}.vis-fmt .vi{width:32px;height:32px}}
+/* преимущества помещений: строки в два столбца и на компьютере — описание помещается в одну строку */
+.xf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.xf .wy{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:2px 16px;padding:14px 18px}
+.xf .wy:hover{transform:none;box-shadow:none}
+.xf .wy .wi{grid-row:span 2;width:48px;height:48px;border-radius:14px}
+.xf .wy b{font-size:18px;line-height:1.25}
+.xf .wy span{display:block;font-size:14px;line-height:1.35}
+.xf .wy .dots{display:none}
+@container site (max-width:760px){.xf{grid-template-columns:minmax(0,1fr);gap:8px}.xf .wy{grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:12px 14px}.xf .wy .wi{width:44px;height:44px;border-radius:12px}.xf .wy b{font-size:17px}}
+/* шаги на страницах помещений: до ширины 900 px — строками, чтобы описания не ломались по-разному */
+@container site (max-width:900px){.xs{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* галерея на самом узком телефоне: без подписей на кадрах */
+@container site (max-width:360px){.gc-g .gi-c{display:none}}
+/* список ЖК и «другие дома» на самом узком телефоне: картинка меньше, тексту больше места */
+@container site (max-width:360px){
+  .zi{grid-template-columns:44px minmax(0,1fr) 16px;gap:10px}.zi img{width:44px;height:44px}.zi b{font-size:15px}
+  .zo{gap:10px;padding-right:12px}.zo img{width:64px;height:56px}.zo b{font-size:17px}
+  .zd-nav .nv-menu{gap:4px;padding-right:6px}
+  .fx-stick-p span{display:none}
+}
+.zo span{min-width:0}
+/* карточка квартиры: строка «комнаты · площадь · этаж» не ломается */
+.card .spec{flex-wrap:nowrap;white-space:nowrap}
+.card .spec>*{min-width:0}
+/* карточки помещений: название и цена в одну строку */
+.xc-z,.xc-p,.xc-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ----- оптимизация, пачка 3 (28.11.2026) ----- */
+/* карточки мест (паркинг, кладовые, коммерция) на телефоне: не две узкие колонки, а строки — номер слева, название и цена справа.
+   В двух колонках названию оставалось 98 px, и оно обрезалось */
+@container site (max-width:760px){
+  .xgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .xc{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:0 12px;padding:10px;border-radius:16px}
+  .xc:hover{box-shadow:none}
+  .xc-pic,.xc-pic.store,.xc-pic.commerce{margin:0;min-width:68px;height:auto;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;padding:10px 12px}
+  .xc-b{padding:2px 0 0;gap:2px;min-width:0}
+  .xc-t{font-size:16px}
+  .xc-p{font-size:18px;margin-top:4px}
+  .xc-a{padding-top:8px}
+}
+/* список ЖК в блоках ипотеки на самом узком телефоне */
+@container site (max-width:360px){.mp-zk a img{width:56px;height:48px}.mp-zk a b{font-size:15px}.mp-zk a{gap:10px}}
+.mp-zk a span{min-width:0}
+/* список ЖК на карте: название в одну строку */
+.zi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ----- оптимизация, пачка 4 (28.11.2026) ----- */
+/* карточки мест на телефоне: длинное название («Коммерческое помещение») переносится, а не обрезается — карточки идут столбиком */
+@container site (max-width:760px){.xc-t{white-space:normal;overflow:visible}}
+/* список ЖК на самом узком телефоне: длинное название переносится */
+@container site (max-width:360px){.zi b{white-space:normal;overflow:visible}}
+/* преимущества помещений: один столбец до 900 px */
+@container site (max-width:900px){.xf{grid-template-columns:minmax(0,1fr)}}
+
+/* ----- оптимизация, пачка 5 (28.11.2026): по снимкам ----- */
+/* карточка места на телефоне: плашка с номером по высоте содержимого, без пустоты под номером */
+@container site (max-width:760px){.xc-pic,.xc-pic.store,.xc-pic.commerce{align-self:start}}
+/* список ЖК в блоках ипотеки: «N квартир · от … ₸» в одну строку */
+.mp-zk a small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container site (max-width:360px){.mp-zk a small{white-space:normal;overflow:visible}} /* на 320 px строка не помещается — переносится у всех трёх одинаково, а не обрезается */
+
+/* ----- оптимизация, пачка 6 (30.11.2026) — слова владелицы: «съезжает, близко к разделителю и В стоит одна в строке» ----- */
+/* факты квартиры (этаж, подъезд, номер): ширина столбца — по содержимому, а не ровно треть.
+   В трети слово «Кіреберіс» упиралось в разделитель */
+.fx-key{display:flex}
+.fx-key>div{flex:1 1 auto}
+.fx-key dt{white-space:nowrap}
+/* класс жилья и срок сдачи: каждая плашка в одну строку (шрифт и значок подгоняет shell.js) */
+.fx-tags .tg{white-space:nowrap}
+.fx-tags.fx-noicon .tg .i{display:none}
+/* самый узкий телефон: поля карточки квартиры меньше, чтобы срок сдачи на казахском помещался в строку */
+@container site (max-width:350px){.fx-side{padding:16px}}
+/* три кнопки (избранное, сравнить, поделиться) на телефоне: ширина по подписи; не помещаются — остаются значки */
+@container site (max-width:760px){
+  .fx-mini{display:flex}
+  .fx-mini .kb{flex:1 1 auto;min-width:0}
+}
+.fx-mini.ic-only .kb{position:relative;flex:1 1 0;flex-direction:row;padding:13px 4px}
+.fx-mini.ic-only .kb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* нижняя полоса квартиры на самом узком телефоне: цена не обрезается — кнопка звонка уходит (она есть в шапке) */
+@container site (max-width:350px){.fx-stick .kb.ic{display:none}}

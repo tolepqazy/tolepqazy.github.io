@@ -160,7 +160,7 @@
   function renderSide() {
     $$('#lms [data-lm]').forEach(b => b.setAttribute('aria-pressed', LM.find(x => x[0] === b.dataset.lm)[1] === mapA.ptName));
     const pt = mapA.pt, L = ORDER.map(b => ({ b, d: pt ? hav(pt, ZK[b].geo) : null })).sort((x, y) => pt ? x.d - y.d : 0);
-    $('#zl').innerHTML = (pt ? `<p class="zl-h">${icon('pin')}От точки «${mapA.ptName}»</p>` : `<p class="zl-h">${icon('info')}Нажмите на карту или выберите место выше</p>`) + L.map(({ b, d }, i) => `<button class="zi" data-z="${b}"><img src="${PHOTO[b]}" alt=""><div><b>${SHORT[b]}</b>${pt ? `<span class="num">${d.toFixed(1)} км по прямой · ≈ ${carMin(d)} мин на машине</span>` : `<span>${ZK[b].area} · от ${mln(ST[b].min)} ₸</span>`}${pt && !i ? '<em>Ближе всего</em>' : ''}</div>${icon('arrow')}</button>`).join('');
+    $('#zl').innerHTML = (pt ? `<p class="zl-h">${icon('pin')}От точки «${mapA.ptName}»</p>` : `<p class="zl-h">${icon('info')}Нажмите на карту или выберите место выше</p>`) + L.map(({ b, d }, i) => `<button class="zi" data-z="${b}"><img src="${PHOTO[b]}" alt=""><div><b>${SHORT[b]}</b>${pt ? `<span class="num">${d.toFixed(1)} км по прямой · ≈ ${carMin(d)} мин на машине</span>` : `<span>${ZK[b].area}</span><span class="num zi-p">от ${mln(ST[b].min)} ₸</span>`}${pt && !i ? '<em>Ближе всего</em>' : ''}</div>${icon('arrow')}</button>`).join('');
   }
   $('#zl').onclick = e => { const b = e.target.closest('[data-z]'); if (b) go(PG(b.dataset.z)); };
   renderSide();

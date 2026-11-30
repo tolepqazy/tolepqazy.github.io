@@ -466,3 +466,135 @@
     }
   };
 })();
+
+/* ===== Висячие предлоги (слова владелицы 30.11.2026: «В стоит одна в строке») =====
+   Короткое слово (в, на, с, и, от, для…) не остаётся одно в конце строки и не отрывается от следующего слова:
+   пробел после него заменяется на неразрывный. Работает на русском тексте всего сайта, в том числе на том,
+   что появляется позже. Перевод не ломает: словарь ищет фразу без учёта вида пробелов.
+   Отключить: удалить этот блок. */
+(() => {
+  const W = 'в|во|на|с|со|к|ко|у|о|об|и|а|но|за|из|от|по|до|не|ни|для|при|над|под|без|про|или';
+  const RE = new RegExp('(^|[\\s(«„"])(' + W + ') (?=\\S)', 'giu');
+  const OFF = 'SCRIPT,STYLE,NOSCRIPT,TEXTAREA,CODE,PRE,TITLE';
+  const ru = () => !(document.documentElement.lang || '').startsWith('kk') && !(window.BQI && window.BQI.lang === 'kz');
+  const fix = n => {
+    const t = n.data; if (t.length < 4 || t.indexOf(' ') < 0) return;
+    const p = n.parentElement; if (!p || p.closest(OFF) || p.isContentEditable) return;
+    const r = t.replace(RE, '$1$2 ').replace(RE, '$1$2 '); // два прохода: «и в доме»
+    if (r !== t) n.data = r;
+  };
+  const walk = root => {
+    if (!ru()) return;
+    if (root.nodeType === 3) return fix(root);
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) fix(n);
+  };
+  const start = () => {
+    walk(document.body);
+    new MutationObserver(recs => { if (!ru()) return; for (const r of recs) { if (r.type === 'characterData') fix(r.target); else r.addedNodes.forEach(walk); } })
+      .observe(document.body, { subtree: true, childList: true, characterData: true });
+  };
+  document.body ? start() : document.addEventListener('DOMContentLoaded', start);
+})();
+
+/* ===== Подгонка строк по всему сайту: «не слетает и адаптивно» (слова владелицы 28.11.2026) =====
+   Сайт сам следит за тремя правилами на любом языке и любой ширине экрана:
+   1) в ряду одинаковых пунктов короткие надписи (название, цена, подпись) занимают одну строку у всех — если у кого-то
+      надпись переносится, шрифт уменьшается сразу у всех пунктов этого ряда, одинаково;
+   2) надпись на кнопке и адрес с ориентиром — всегда в одну строку;
+   3) текст, который обрезался многоточием, ужимается, пока не поместится.
+   Шрифт не опускается ниже 14 px (у адреса — 12 px) и ниже 70% исходного; если и так не помещается — остаётся как было,
+   такое место видно в проверке `node tools/sitecheck.mjs` и чинится вёрсткой.
+   Не трогает: шапку и факты ЖК (у них своя подгонка в zhk.js), таблицы, вопросы-ответы, поля ввода, всё с data-notidy.
+   Запускается после отрисовки, при смене ширины, языка и содержимого. Отключить: удалить этот блок. */
+(() => {
+  const site = document.querySelector('.site') || document.body;
+  const SKIP = 'script,style,svg,table,select,textarea,input,dialog:not([open]),[hidden],[data-notidy],.zd-h,.zd-facts,.fq,.zp,.zp-src';
+  const ROW_MAX = 34, BTN_MAX = 40;
+  const own = e => { let t = ''; for (const n of e.childNodes) if (n.nodeType === 3) t += n.data; return t.replace(/\s+/g, ' ').trim(); };
+  // строки считаются только по собственному тексту надписи: значок или мелкая подпись рядом — не вторая строка
+  const lines = e => { const tops = new Set(); for (const n of e.childNodes) { if (n.nodeType !== 3 || !n.data.trim()) continue; const q = document.createRange(); q.selectNodeContents(n); for (const r of q.getClientRects()) if (r.width > 1) tops.add(Math.round(r.top / 5)); } return tops.size; };
+  const linesAll = e => { let m = lines(e); for (const x of e.querySelectorAll('*')) if (!x.closest('svg')) m = Math.max(m, lines(x)); return m; };
+  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2; };
+  const sig = e => e.tagName + '.' + [...e.classList].filter(c => !/^(in|on|open|act|is-|hot|flip)/.test(c)).sort().join('.');
+  const set = (xs, f) => { for (const x of xs) { x.style.fontSize = f == null ? '' : f + 'px'; if (f == null) delete x.dataset.tidy; else x.dataset.tidy = '1'; } };
+  // наибольший шрифт между полом и исходным, при котором все надписи набора — в одну строку; не вышло — вернуть как было
+  const fitAll = (xs, floorPx, ratio = .7) => {
+    const base = parseFloat(getComputedStyle(xs[0]).fontSize), floor = Math.max(floorPx, base * ratio);
+    if (floor >= base - .4) return false; set(xs, floor); if (xs.some(x => lines(x) > 1)) { set(xs, null); return false; }
+    let lo = floor, hi = base; for (let i = 0; i < 5 && hi - lo > .5; i++) { const m = (lo + hi) / 2; set(xs, m); if (xs.some(x => lines(x) > 1)) hi = m; else lo = m; }
+    set(xs, Math.floor(lo * 2) / 2); return true;
+  };
+  // адрес целиком (с вложенным ориентиром) — в одну строку: шрифт до 12 px
+  const fitAddr = a => {
+    // ширина текста меряется с долями пикселя и без обрезки: scrollWidth округляет и не видит многоточие из-за полпикселя
+    const wide = x => { const o = x.style.overflow; x.style.overflow = 'visible'; const q = document.createRange(); q.selectNodeContents(x); const w = q.getBoundingClientRect().width > x.getBoundingClientRect().width + .01; x.style.overflow = o; return w; };
+    const bad = () => linesAll(a) > 1 || [a, ...a.querySelectorAll('span')].some(x => /(hidden|clip)/.test(getComputedStyle(x).overflowX) && (x.scrollWidth > x.clientWidth || wide(x)));
+    a.classList.remove('fx-noicon'); if (!bad()) return;
+    const shrink = () => { const base = parseFloat(getComputedStyle(a).fontSize), floor = Math.max(12, base * .75); let f = base; while (bad() && f > floor) { f = Math.max(floor, f - .5); a.style.fontSize = f + 'px'; a.dataset.tidy = '1'; } };
+    shrink(); if (bad()) { a.classList.add('fx-noicon'); a.style.fontSize = ''; shrink(); }
+  };
+  // плашки со значком (класс жилья, срок сдачи): каждая в одну строку. Не помещается — шрифт у всех до 14 px, потом у всех прячется значок
+  const fitTags = box => {
+    const xs = [...box.children].filter(shown); if (!xs.length) return;
+    const bad = () => xs.some(x => x.scrollWidth > x.clientWidth + .5 || lines(x) > 1);
+    const shrink = () => { const base = parseFloat(getComputedStyle(xs[0]).fontSize); let f = base; while (bad() && f > 14) { f = Math.max(14, f - .5); set(xs, f); } };
+    if (!bad()) return; shrink(); if (bad()) { set(xs, null); box.classList.add('fx-noicon'); shrink(); }
+  };
+  // ряд кнопок «значок + подпись»: подпись не помещается с запасом 6 px от краёв — у всего ряда остаются только значки (подпись читает экранный диктор)
+  const fitIcons = box => {
+    box.classList.remove('ic-only');
+    for (const k of box.children) { const t = k.querySelector('span'); if (!t || !shown(k)) continue; if (t.getBoundingClientRect().width > k.clientWidth - 12) { box.classList.add('ic-only'); return; } }
+  };
+  function run() {
+    const main = document.querySelector('main') || site; if (!main) return;
+    for (const e of main.querySelectorAll('[data-tidy]')) { e.style.fontSize = ''; delete e.dataset.tidy; }
+    for (const e of main.querySelectorAll('.fx-noicon')) if (!e.closest('.zd-h')) e.classList.remove('fx-noicon');
+    const ok = e => !e.closest(SKIP) && shown(e);
+    // 1) ряды одинаковых пунктов
+    const done = new WeakSet();
+    const all = [...main.querySelectorAll('*')].reverse();
+    for (const par of all) {
+      const n = par.children.length; if (n < 2 || n > 60 || par.closest(SKIP)) continue;
+      const groups = new Map(); for (const k of par.children) { const s = sig(k); if (!groups.has(s)) groups.set(s, []); groups.get(s).push(k); }
+      for (const g of groups.values()) {
+        if (g.length < 2 || !ok(g[0])) continue;
+        const rows = new Map(); for (const k of g) { if (!shown(k)) continue; const t = Math.round(k.getBoundingClientRect().top / 10); if (!rows.has(t)) rows.set(t, []); rows.get(t).push(k); }
+        if (![...rows.values()].some(r => r.length > 1)) continue; // пункты стоят столбиком — это не ряд
+        const by = new Map();
+        for (const k of g) for (const x of [k, ...k.querySelectorAll('*')]) {
+          if (done.has(x)) continue; const t = own(x); if (t.length < 2 || t.length > ROW_MAX || !ok(x)) continue;
+          const p = []; for (let y = x; y && y !== k; y = y.parentElement) p.unshift(sig(y)); const key = p.join('>');
+          if (!by.has(key)) by.set(key, []); by.get(key).push([x, k]);
+        }
+        for (const pairs of by.values()) {
+          if (pairs.length < 2) continue;
+          // есть ли ряд, где у одних одна строка, у других больше
+          const ln = new Map(pairs.map(([x]) => [x, lines(x)])); let mixed = false;
+          for (const r of rows.values()) { const xs = pairs.filter(([, k]) => r.includes(k)).map(([x]) => ln.get(x)); if (xs.length > 1 && Math.min(...xs) !== Math.max(...xs)) { mixed = true; break; } }
+          if (!mixed) continue; const xs = pairs.map(([x]) => x); xs.forEach(x => done.add(x)); fitAll(xs, 14);
+        }
+      }
+    }
+    // 2) кнопки и адреса — в одну строку
+    for (const b of main.querySelectorAll('button, .kb')) { if (!ok(b)) continue; for (const x of [b, ...b.querySelectorAll('*')]) { if (done.has(x) || x.dataset.tidy) continue; const t = own(x); if (t.length < 2 || t.length > BTN_MAX || !shown(x) || x.closest('svg')) continue; if (lines(x) > 1) fitAll([x], 14, .8); } }
+    for (const a of main.querySelectorAll('.fx-addr, .addr')) { if (!ok(a) || a.children.length > 6) continue; fitAddr(a); }
+    for (const b of main.querySelectorAll('.fx-tags')) if (ok(b)) fitTags(b);
+    for (const b of main.querySelectorAll('.fx-mini')) if (ok(b)) fitIcons(b);
+    // 3) обрезанное многоточием
+    for (const e of main.querySelectorAll('*')) {
+      if (e.dataset.tidy || e.clientWidth < 5 || e.scrollWidth <= e.clientWidth) continue; const t = own(e); if (t.length < 2) continue; if (!ok(e)) continue;
+      const s = getComputedStyle(e); if (!/(hidden|clip)/.test(s.overflowX) && s.textOverflow !== 'ellipsis') continue;
+      const base = parseFloat(s.fontSize), floor = Math.max(14, base * .7); let f = Math.floor(base * e.clientWidth / e.scrollWidth * 2) / 2; if (f < floor) continue;
+      e.style.fontSize = f + 'px'; e.dataset.tidy = '1'; while (e.scrollWidth > e.clientWidth && f - .5 >= floor) { f -= .5; e.style.fontSize = f + 'px'; }
+      if (e.scrollWidth > e.clientWidth) { e.style.fontSize = ''; delete e.dataset.tidy; }
+    }
+  }
+  let timer = 0, ver = 0, lastKey = '';
+  const plan = force => { clearTimeout(timer); timer = setTimeout(() => { const key = site.clientWidth + '|' + document.documentElement.lang + '|' + ver; if (!force && key === lastKey) return; lastKey = key; try { run(); } catch (e) { console.warn('tidy', e); } }, 160); };
+  new ResizeObserver(() => plan()).observe(site);
+  new MutationObserver(() => { ver++; plan(); }).observe(site, { childList: true, characterData: true, subtree: true });
+  document.addEventListener('click', () => setTimeout(() => plan(true), 320)); // открылись вкладка, список или окно
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => plan(true));
+  window.BQTidy = { run, plan };
+})();

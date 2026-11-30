@@ -39,8 +39,8 @@
     const m = META[type];
     return `<article class="xc">
       <div class="xc-pic ${type}"><b class="num">${x.n}</b><span class="xc-lv">${type === 'commerce' ? icon(x.ic) : icon('layers')}${x.lv}</span></div>
-      <div class="xc-b"><div class="xc-z">${SHORT[x.b]}</div><b class="xc-t">${type === 'commerce' ? x.use : m.one[0].toUpperCase() + m.one.slice(1) + ', ' + area(x.a) + ' м²'}</b>
-        <div class="xc-p num">${x.p ? fmt(x.p) + ' ₸' : 'Цена по запросу'}</div>
+      <div class="xc-b"><div class="xc-z">${SHORT[x.b].replace('Alatau ', '')}</div><b class="xc-t">${type === 'commerce' ? x.use : m.one[0].toUpperCase() + m.one.slice(1) + ', ' + area(x.a) + ' м²'}</b>
+        <div class="xc-p num">${x.p ? fmt(x.p) + ' ₸' : 'По запросу'}</div>
         <div class="xc-f">${type === 'commerce' ? `<span class="tg">${area(x.a)} м²</span>` : ''}${x.f.map(f => `<span class="tg">${f}</span>`).join('')}</div>
         <div class="xc-a"><button class="kb pri sm" data-call>${icon(type === 'commerce' ? 'phone' : 'key')}${type === 'commerce' ? 'Узнать условия' : 'Забронировать'}</button>${type !== 'commerce' ? `<button class="kb sm ic" data-addto data-tip="Добавить к брони квартиры: одна сумма и один договор" aria-label="Добавить к квартире">${icon('home')}</button>` : ''}</div></div></article>`;
   }
