@@ -17,7 +17,7 @@
   --r:22px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{background:#111114}
+html,body{background:#fff}
 body{margin:0;font:400 17px/1.5 var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}

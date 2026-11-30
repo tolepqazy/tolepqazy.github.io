@@ -356,13 +356,21 @@
     const shrink = () => { for (let f = parseFloat(getComputedStyle(p).fontSize); over() && f > 12; ) { f = Math.max(12, Math.floor((f - .3) * 10) / 10); p.style.fontSize = f + 'px'; } };
     shrink(); if (over()) { p.classList.add('fx-noicon'); p.style.fontSize = ''; shrink(); }
   };
-  const fitSheet = () => {
+  // Подгонка запускается только когда изменилась ширина или текст листа (30.11.2026). Раньше она шла при любой смене высоты страницы —
+  // при каждой подгруженной картинке, — а высота фото зависела от панели браузера: на iPhone панель прячется при прокрутке,
+  // фото меняло высоту, и всё ниже прыгало. Теперь высота экрана берётся «малая» (100svh), она от панели не зависит.
+  let sheetKey = '', svhBox = null;
+  const smallVH = () => { if (!svhBox) { svhBox = document.createElement('div'); svhBox.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none'; document.body.append(svhBox); } return svhBox.offsetHeight || innerHeight; };
+  const fitSheet = force => {
+    const zd = $('#zd'); if (!zd) return;
+    const key = zd.clientWidth + '|' + document.documentElement.lang + '|' + ($('#zd .zd-from b') || {}).textContent + '|' + ($('#zd .zd-name') || {}).textContent;
+    if (force !== true && key === sheetKey) return; sheetKey = key;
     const g = $('#zd .zd-gal'), h = $('#zd .zd-h'), nav = $('#zdNav'); if (g) g.style.height = ''; if (h) h.classList.remove('zd-tight');
     fitFacts();
     if (!isPhone() || !g || !h || !nav) { fitAddr(); return; }
     const lines = () => { fitLine($('#zd .zd-name'), .84); fitLine($('#zd .zd-from .zp'), 0); fitAddr(); };
     // лист с кнопками всегда целиком над закреплённой полосой: сначала становится ниже фото, на совсем коротком экране лист сжимается
-    const over = () => h.getBoundingClientRect().bottom + scrollY - nav.getBoundingClientRect().top;
+    const over = () => h.getBoundingClientRect().bottom + scrollY - (smallVH() - nav.offsetHeight);
     // фото занимает всё, что осталось над листом: первый экран заполнен ровно до нижней полосы (не ниже 130 и не выше 520 px)
     const trim = () => { g.style.height = ''; g.style.height = Math.min(520, Math.max(130, g.clientHeight - over())) + 'px'; };
     lines(); trim();
@@ -375,7 +383,7 @@
     v.textContent = '';
     const add = (tag, txt) => { if (!txt) return; const e = document.createElement(tag); e.textContent = txt; v.append(e); };
     if (m) { add('span', m[1]); add('em', m[2]); add('span', m[3]); } else add('em', t);
-    src.classList.add('zp-src'); fitSheet();
+    src.classList.add('zp-src'); fitSheet(true);
   }
   function sheet() {
     const g = $('#zd .zd-gal'), seg = $('#zd .zd-seg'), src = $('#zd .zd-from b');
@@ -389,8 +397,8 @@
     if (sheetObs) sheetObs.disconnect();
     if (src) { paintPrice(); sheetObs = new MutationObserver(paintPrice); sheetObs.observe(src, { characterData: true, childList: true, subtree: true }); }
   }
-  if (window.ResizeObserver && $('#zd')) new ResizeObserver(() => requestAnimationFrame(fitSheet)).observe($('#zd'));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSheet);
+  if (window.ResizeObserver && $('#zd')) new ResizeObserver(() => requestAnimationFrame(() => fitSheet())).observe($('#zd'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSheet(true));
   function select(b) {
     if (!ZK[b]) return; cur = b; const z = ZK[b], m = META[b], s = ST[b], st = K.status(b);
     document.title = SHORT[b] + ' · Baqyt'; $('#crumbN').textContent = SHORT[b];

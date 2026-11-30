@@ -7,8 +7,9 @@
 
   /* единая крыша над историями и подбором, как у логотипа */
   function roofRow() {
-    const box = $('#hgrid'), panels = $$('.rp', box), W = box.clientWidth; if (!W) return;
-    if (isPhone()) { const sv = $('#sv'); sv.style.clipPath = `path("${roundPoly([[0, 30], [sv.offsetWidth / 2, 0], [sv.offsetWidth, 30], [sv.offsetWidth, sv.offsetHeight], [0, sv.offsetHeight]], 18)}")`; $('#hs').style.clipPath = 'none'; return; }
+    const box = $('#hgrid'), panels = $$('.rp', box), W = box.clientWidth || $('#sv').offsetWidth; if (!W) return;
+    if (isPhone()) { const sv = $('#sv'), ims = $$('.sl > img', sv), im = ims[0]; sv.style.clipPath = 'none'; if (im && im.offsetWidth) { const w = im.offsetWidth, hh = im.offsetHeight, cp = `path("${roundPoly([[0, 30], [w / 2, 0], [w, 30], [w, hh], [0, hh]], 18)}")`; ims.forEach(x => { x.style.clipPath = cp; }); } $('#hs').style.clipPath = 'none'; return; }
+    $$('#sv .sl > img').forEach(x => { x.style.clipPath = ''; });
     const H = Math.min(64, W * .046), y = x => H * Math.abs(x - W / 2) / (W / 2);
     for (const p of panels) {
       const L = p.offsetLeft, w = p.offsetWidth, h = p.offsetHeight, pts = [[0, y(L)]];
@@ -54,7 +55,7 @@
     });
   });
   $('#sv').innerHTML = `<div class="bars">${S.map(() => '<i><b></b></i>').join('')}</div><div class="who"><span class="av"><img src="img/logo.svg" alt=""></span><div>baqyt_group <span id="svWho"></span></div></div>
-    ${S.map((s, i) => `<div class="sl" data-i="${i}"><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ''}><span class="lab ${s.hot ? 'hot' : ''}">${icon(s.lab[1])}${s.lab[0]}</span>${i || R.PRETTY ? `<h2>${s.h}</h2>` : `<h1>${s.h}</h1>`}<p>${s.p}</p><a class="more" href="${s.cta[0][1]}">${s.cta[0][0]}${icon('arrow')}</a></div>`).join('')}
+    ${S.map((s, i) => `<div class="sl" data-i="${i}"><img src="${s.img}" alt="" ${i ? 'loading="lazy"' : ''}><div class="sl-t"><span class="lab ${s.hot ? 'hot' : ''}">${icon(s.lab[1])}<b class="lab-w">${s.short || s.who}</b><i class="lab-d"> · </i>${s.lab[0]}</span>${i || R.PRETTY ? `<h2>${s.h}</h2>` : `<h1>${s.h}</h1>`}<p>${s.p}</p><a class="more" href="${s.cta[0][1]}">${s.cta[0][0]}${icon('arrow')}</a></div></div>`).join('')}
     <button class="tapl" aria-label="Предыдущая"></button><button class="tapr" aria-label="Следующая"></button>`;
   const DUR = 7000;
   function show(i) {

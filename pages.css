@@ -2675,3 +2675,66 @@ main[data-page="project"]{padding-bottom:84px}
 .fx-mini.ic-only .kb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* нижняя полоса квартиры на самом узком телефоне: цена не обрезается — кнопка звонка уходит (она есть в шапке) */
 @container site (max-width:350px){.fx-stick .kb.ic{display:none}}
+
+/* ----- пачка 7 (30.11.2026) — слова владелицы: «заголовок побольше и воздуха больше», «хайлайтсы должны быть под фотобаннерами»,
+   «навбар почему такой огромный», «не нравится что чёрные сверху и снизу», «сайт тормозит» ----- */
+@container site (max-width:760px){
+  /* главная: заголовок крупнее — первая строка занимает всю ширину экрана; вокруг больше воздуха */
+  .hm-top{padding:24px 0 4px}
+  .hm-h1{font-size:clamp(21px,calc(7.1cqw - 2.4px),34px);line-height:1.1}
+  .hm-sub{margin-top:12px;font-size:17px}
+  /* порядок на телефоне: заголовок → фотобаннеры → хайлайтсы → подбор квартиры */
+  .shero{display:flex;flex-direction:column}
+  .shero>.hgrid{display:contents}
+  .shero>.hm-top{order:0}
+  .shero #sv{order:1;margin-top:6px}
+  .shero>.stories{order:2;padding-block:16px 6px;gap:8px;justify-content:space-between}
+  .shero #hs{order:3;margin-top:14px}
+  .shero>.quick{order:4}
+  /* нижняя полоса ниже: 56 px вместо 73 */
+  .tabbar{padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+  .tabbar button,.tabbar a{padding:4px 0;gap:2px;line-height:1.15}
+  .tabbar button .i,.tabbar a .i{width:22px;height:22px}
+  .tabbar [aria-current="true"]::before{top:-4px}
+  /* подписи полосы не налезают друг на друга: ширина столбца по подписи, а не четверть экрана (на казахском «Таңдаулылар» шире четверти) */
+  .tabbar{grid-template-columns:repeat(4,auto);justify-content:space-between;padding-inline:14px}
+  /* скорость прокрутки на телефоне: закреплённые полосы без размытия фона — оно пересчитывается на каждом кадре */
+  .hdr,.tabbar,.zd-nav,.fx-stick{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+}
+/* подписи на фото галереи: без размытия (их 22 на странице ЖК), фон плотнее */
+.gi-c{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(15,10,30,.72)}
+/* экран уже 350 px: подписи нижней полосы 13 px — иначе четыре казахские подписи не помещаются в ряд (исключение из правила «не меньше 14 px», на решение владелицы) */
+@container site (max-width:350px){.tabbar{padding-inline:8px}.tabbar button,.tabbar a{font-size:13px}}
+
+/* ----- пачка 8 (30.11.2026) — слова владелицы: «очень много текста, больно глазам», «я говорю про подачу про композицию», «ты ещё и фото перекрываешь»,
+   про заголовок: «8 слов для заголовка дохуя… не урезать слова, а для восприятия чтобы было меньше», «остальное можно фиолетовым или новой строкой или поменьше» ----- */
+/* заголовок главной: крупно — что («Квартиры в новостройках Астаны»), ниже мельче и в цвет бренда — кто («от застройщика Baqyt Group»). Текст H1 тот же */
+.hm-h1 .hm-by{display:block;margin-top:.4em;font-size:.56em;line-height:1.2;letter-spacing:-.01em;color:var(--brand)}
+/* текст слайда — в своём блоке; на компьютере всё как было */
+.sv .sl-t{display:flex;flex-direction:column}
+.sv .lab-w,.sv .lab-d{display:none}
+@container site (max-width:760px){
+  .hm-h1{font-size:clamp(23px,calc(7.9cqw - 2.6px),38px);line-height:1.08}
+  .hm-sub{margin-top:10px}
+  /* первый экран: фото чистое и целиком — ничего поверх, без затемнения; под фото название, одна строка и кнопка-стрелка */
+  .sv{height:auto!important;background:none;color:var(--ink);display:grid;overflow:visible;border-radius:0;isolation:auto}
+  .sv .who{display:none}
+  .sv .bars{top:38px;left:18px;right:18px}
+  .sv .sl{position:relative;inset:auto;grid-area:1/1;padding:0;justify-content:flex-start}
+  .sv .sl::after{display:none}
+  .sv .sl img,.sv .sl.on img{position:relative;inset:auto;z-index:0;display:block;width:100%;height:clamp(260px,calc(100svh - 400px),440px);transform:none;transition:none}
+  .sv .sl-t{position:relative;align-items:flex-start;padding:16px 64px 0 0;min-height:66px}
+  .sv .lab,.sv .lab.hot{display:block;background:none;padding:0;margin:0;border-radius:0;font:600 18px/1.25 var(--body);color:var(--ink)}
+  .sv .lab .i{display:none}
+  .sv .lab-w,.sv .lab-d{display:inline;font-weight:inherit;font-style:normal}
+  .sv h1,.sv h2{margin-top:3px;font:400 15px/1.4 var(--body);letter-spacing:0;color:var(--ink2);max-width:none;text-shadow:none;text-wrap:pretty}
+  .sv p{display:none}
+  .sv .more{position:absolute;right:0;top:16px;margin:0;width:48px;height:48px;padding:0;border-radius:50%;background:var(--brand);color:#fff;font-size:0;gap:0;justify-content:center;transition:transform .16s ease-out}
+  .sv .more .i{width:20px;height:20px;color:#fff}
+  .sv .more:hover{transform:none;box-shadow:none}
+  .sv .more:active{transform:scale(.97)}
+  .sv .more:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  .sv .tapl,.sv .tapr{top:60px;bottom:auto;height:180px}
+  .shero #sv{margin-top:14px}
+}
+@media (prefers-reduced-motion:reduce){.sv .more{transition:none}}

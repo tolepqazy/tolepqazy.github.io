@@ -439,7 +439,8 @@
     // «ЖК Alatau Life — квартиры рядом с КазУБТ»: название крупно, пояснение — второй строкой помельче (текст H1 целиком тот же)
     const [a, ...rest] = m.content.split(' — '), sub = rest.join(' — ');
     const html = sub ? `${a}<span style="font-size:0"> — </span><span style="display:block;font-size:.42em;line-height:1.25;font-weight:400;letter-spacing:0;margin-top:.3em;color:var(--ink2)">${sub}</span>` : null;
-    if (hs.length) { if (hs[0].textContent !== m.content) { if (html) hs[0].innerHTML = html; else hs[0].textContent = m.content; } hs.slice(1).forEach(h => { const x = document.createElement('div'); x.className = h.className; x.innerHTML = h.innerHTML; h.replaceWith(x); }); }
+    const flat = t => t.replace(/\s+—\s+/g, ' ').replace(/\s+/g, ' ').trim(); // неразрывные пробелы и тире между частями — тот же текст
+    if (hs.length) { if (flat(hs[0].textContent) !== flat(m.content)) { if (html) hs[0].innerHTML = html; else hs[0].textContent = m.content; } hs.slice(1).forEach(h => { const x = document.createElement('div'); x.className = h.className; x.innerHTML = h.innerHTML; h.replaceWith(x); }); }
     else main.insertAdjacentHTML('afterbegin', `<h1 class="bq-h1" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">${m.content}</h1>`);
   }
 
@@ -593,7 +594,9 @@
   let timer = 0, ver = 0, lastKey = '';
   const plan = force => { clearTimeout(timer); timer = setTimeout(() => { const key = site.clientWidth + '|' + document.documentElement.lang + '|' + ver; if (!force && key === lastKey) return; lastKey = key; try { run(); } catch (e) { console.warn('tidy', e); } }, 160); };
   new ResizeObserver(() => plan()).observe(site);
-  new MutationObserver(() => { ver++; plan(); }).observe(site, { childList: true, characterData: true, subtree: true });
+  // смена слайда историй, полоски галереи и переписка чата вёрстку рядов не меняют — ради них страницу не перемеряем
+  const QUIET = '.sv,.zd-seg,.hs-log,.zp,[data-notidy]';
+  new MutationObserver(recs => { if (!recs.some(r => { const e = r.target.nodeType === 1 ? r.target : r.target.parentElement; return e && !e.closest(QUIET); })) return; ver++; plan(); }).observe(site, { childList: true, characterData: true, subtree: true });
   document.addEventListener('click', () => setTimeout(() => plan(true), 320)); // открылись вкладка, список или окно
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => plan(true));
   window.BQTidy = { run, plan };
