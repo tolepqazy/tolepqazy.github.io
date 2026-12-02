@@ -2780,3 +2780,47 @@ main[data-page="project"]{padding-bottom:84px}
 }
 /* квиз в блоке подбора: подписи карточек тёмные (блок стал фиолетовым с белым текстом, а карточки светлые) */
 .hs-who button{color:var(--ink)}
+
+/* ----- пачка 10 (30.11.2026) — радиусы по всему сайту. Слова владелицы: «внутренний радиус везде не дружит с внешним».
+   Правило: блок, вложенный в скруглённый блок и стоящий у его угла, получает радиус = радиус родителя − отступ.
+   Фото в карточке стоит в 10–12 px от края. Замер — на ширинах 320–1440 px. Кнопки (радиус 14) и мелкие подписи — своя форма ----- */
+/* «Наши проекты»: карточка 24 (на других страницах 28), отступ 10 (12) */
+.pc .pimg{border-radius:16px}
+#pgrid .pc .pimg{border-radius:14px}
+/* карточка квартиры: 22 − 12 */
+.card .pic{border-radius:10px}
+/* страница квартиры: рамка просмотра 22, отступ 10 на любой ширине; вкладки и планировка по 12, кнопки вкладок 12 − 4 */
+.fx-view{padding:10px}
+.fx-tabs{border-radius:12px;margin-bottom:10px}
+.fx-tabs>*{border-radius:8px}
+.fx-pane[data-pane="plan"]{border-radius:12px}
+.zkt-t img{border-radius:9px}
+/* метка ЖК на карте: 14 − 7, на телефоне 14 − 4 */
+.mpin img{border-radius:7px}
+@container site (max-width:760px){.mpin img{border-radius:10px}}
+/* преимущества ЖК: фото в 10 px от края карточки на любой ширине, радиус 22 − 10 */
+.us{padding:10px 40px 10px 10px}
+.us.flip{padding:10px 10px 10px 40px}
+@container site (max-width:1180px){.us{padding:10px 24px 10px 10px}.us.flip{padding:10px 10px 10px 24px}}
+@container site (max-width:760px){.us,.us.flip{padding:10px 10px 20px}}
+.us .us-pic{border-radius:12px}
+/* галерея ЖК: фото в 10 px от края карточки (текст остаётся на своём отступе), радиус 22 − 10 */
+.gc:not(.hi) .gc-g{margin:-4px -4px -4px 0}
+@container site (max-width:1000px){.gc:not(.hi) .gc-g{margin:0 -8px -8px}}
+.gc .gi{border-radius:12px}
+/* запись на просмотр: 32 − 16 */
+.vis .vis-pic{border-radius:16px}
+/* ссылка на другой ЖК: 20 − 8 */
+.zo img{border-radius:12px}
+/* карта «Рядом»: кнопки масштаба 20 − 10 */
+.nm-zoom .ico{border-radius:10px}
+/* допы: карточка 20 на любой ширине, плашка с номером 20 − 10; на телефоне кнопка стоит в 10 px от угла — тоже 10 */
+.xc .xc-pic,.xc .xc-pic.store,.xc .xc-pic.commerce{border-radius:10px}
+@container site (max-width:760px){.xc{border-radius:20px}.xc .kb{border-radius:10px}}
+/* «Выгодно сейчас» карточками: 18 − 10 */
+@container site (min-width:661px) and (max-width:1180px){.dl img{border-radius:8px}}
+/* значок в строке преимуществ допов: 22 − 14 */
+.xf .wy .wi{border-radius:8px}
+@container site (max-width:760px){.xf .wy .wi{border-radius:10px}}
+/* значок в пункте меню и во вкладке ипотеки: 14 − 8 */
+.msheet .ml .mi,.mtabs img{border-radius:6px}
