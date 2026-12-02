@@ -32,7 +32,7 @@
 
   /* меню второго уровня: ведёт на страницы */
   const MEGA = {
-    projects: ORDER.map(b => ({ i: 'building', t: ZK[b].name, s: `${META[b].cls} · ${K.status(b).t} · ${kv(ST[b].n)}`, e: `от ${mln(ST[b].min)} ₸`, img: PHOTO[b], href: `project.html#${b}` }))
+    projects: ORDER.map(b => ({ i: 'building', t: ZK[b].name, s: `${META[b].cls} · ${K.status(b).t} · ${kv(ST[b].n)}`, s1: `${META[b].cls} · ${kv(ST[b].n)}`, a1: ZK[b].addr, a2: ZK[b].area, e: `от ${mln(ST[b].min)} ₸`, img: PHOTO[b], href: `project.html#${b}` }))
       .concat([{ i: 'map', t: 'Все ЖК на карте', s: 'Сколько ехать от работы, школы, центра', img: 'img/g/map.webp', href: 'zhk.html#map' }]),
     flats: [1, 2, 3, 4].map(r => { const s = roomStat(r), f = FL.filter(x => Math.min(x.r, 4) === r).sort((a, b) => a.p - b.p)[0]; return { i: 'door', t: r === 4 ? '4+ комнаты' : r + '-комнатные', s: `${s.n} в продаже · от ${area(f.a)} м²`, e: `от ${mln(s.min)} ₸`, img: `img/g/room-${r}.webp`, href: `flats.html#r-${r}` }; })
       .concat([{ i: 'quiz', t: 'Подбор за 6 вопросов', s: 'Квиз сам настроит фильтр', img: 'img/g/quiz-3d.webp', href: 'flats.html#quiz' }, { i: 'grid', t: 'Шахматка', s: 'Все квартиры по этажам', img: 'img/g/chess.webp', href: 'flats.html#chess' }]),
@@ -98,7 +98,7 @@
 </nav>
 <div class="msheet" id="msheet" aria-label="Меню">
   <div class="mh"><a class="logo" href="./"><img src="img/logo.svg" alt="Baqyt Group" style="height:32px;width:auto"></a><button class="ico" id="mClose" aria-label="Закрыть" data-icon="close"></button></div>
-  <div>${Object.entries({ projects: 'Проекты', flats: 'Квартиры', commerce: 'Помещения', buy: 'Покупка', about: 'О компании' }).map(([k, t]) => `<details ${k === (NAVP || 'projects') ? 'open' : ''}><summary>${t}<i class="rm"></i></summary><div class="ml">${MEGA[k].map(x => `<a href="${x.href}"><span class="mi">${x.plan ? icon(x.i) : `<img src="${x.img}" alt="" loading="lazy">`}</span><div><b>${x.t}</b><span>${x.s}</span></div></a>`).join('')}</div></details>`).join('')}</div>
+  <div>${Object.entries({ projects: 'Проекты', flats: 'Квартиры', commerce: 'Помещения', buy: 'Покупка', about: 'О компании' }).map(([k, t]) => `<details ${k === (NAVP || 'projects') ? 'open' : ''}><summary>${t}<i class="rm"></i></summary><div class="ml">${MEGA[k].map(x => `<a href="${x.href}"><span class="mi">${x.plan ? icon(x.i) : `<img src="${x.img}" alt="" loading="lazy">`}</span><div><b>${x.t}</b>${x.s1 ? `<span>${x.s1}</span><span class="ma"><span>${x.a1}</span><i> · </i><span>${x.a2}</span></span>` : `<span>${x.s}</span>`}</div></a>`).join('')}</div></details>`).join('')}</div>
   <div class="mc"><a class="kb num" href="tel:+77008000016" data-icon="phone">+7 700 800 00 16</a><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div>
 </div>
 <div class="cmpbar" id="cmpBar" role="region" aria-label="Сравнение"></div>
@@ -196,7 +196,7 @@
   nav.addEventListener('mouseleave', () => { if (!mega.classList.contains('open')) markCur(); });
   layoutFns.push(markCur);
   const msheet = $('#msheet');
-  $('#burger').onclick = () => { $('#kchat')?.classList.remove('on'); msheet.classList.add('on'); }; $('#mClose').onclick = () => msheet.classList.remove('on');
+  $('#burger').onclick = () => { $('#kchat')?.classList.remove('on'); msheet.classList.add('on'); if (window.BQTidy && BQTidy.menu) BQTidy.menu(); }; $('#mClose').onclick = () => msheet.classList.remove('on');
   function closeMenus() { closeMega(); msheet.classList.remove('on'); closeCtx(); hideTip(true); }
   // разделы меню и ответы на вопросы раскрываются плавно: высота растёт за 260 мс (ease-out), при «меньше движения» — сразу.
   // Клик мышью или пальцем не оставляет рамку фокуса, с клавиатуры она остаётся
@@ -209,7 +209,7 @@
     e.preventDefault();
     const open = !d.open || d.classList.contains('closing'), from = d.open ? body.getBoundingClientRect().height : 0;
     if (d._an) d._an.cancel();
-    d.classList.toggle('closing', !open); if (open) d.open = true;
+    d.classList.toggle('closing', !open); if (open) { d.open = true; if (window.BQTidy && BQTidy.menu) BQTidy.menu(); }
     const cs = getComputedStyle(body), pt = cs.paddingTop, pb = cs.paddingBottom, H = body.offsetHeight;
     body.style.overflow = 'hidden'; body.style.boxSizing = 'border-box';
     const shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }, full = { height: H + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 };
@@ -553,6 +553,11 @@
     const shrink = () => { const base = parseFloat(getComputedStyle(a).fontSize), floor = Math.max(12, base * .75); let f = base; while (bad() && f > floor) { f = Math.max(floor, f - .5); a.style.fontSize = f + 'px'; a.dataset.tidy = '1'; } };
     shrink(); if (bad()) { a.classList.add('fx-noicon'); a.style.fontSize = ''; shrink(); }
   };
+  // меню на телефоне: адрес ЖК с ориентиром — в одну строку, шрифт одинаковый у всех ЖК, до 12 px; не вышло — у всех ориентир встаёт под адресом (класс ma-st)
+  const fitMenu = () => { for (const ml of document.querySelectorAll('.msheet details[open] .ml')) { const xs = [...ml.querySelectorAll('.ma')].filter(shown); if (!xs.length) continue;
+    const wide = () => xs.some(x => x.scrollWidth > x.clientWidth + .5); ml.classList.remove('ma-st'); set(xs, null); if (!wide()) continue;
+    let f = parseFloat(getComputedStyle(xs[0]).fontSize); while (wide() && f > 12) { f = Math.max(12, f - .5); set(xs, f); }
+    if (wide()) { set(xs, null); ml.classList.add('ma-st'); } } };
   // плашки со значком (класс жилья, срок сдачи): каждая в одну строку. Не помещается — шрифт у всех до 14 px, потом у всех прячется значок
   const fitTags = box => {
     const xs = [...box.children].filter(shown); if (!xs.length) return;
@@ -599,6 +604,7 @@
     for (const b of main.querySelectorAll('button, .kb')) { if (!ok(b)) continue; for (const x of [b, ...b.querySelectorAll('*')]) { if (done.has(x) || x.dataset.tidy) continue; const t = own(x); if (t.length < 2 || t.length > BTN_MAX || !shown(x) || x.closest('svg')) continue; if (lines(x) > 1) fitAll([x], 14, .8); } }
     for (const a of main.querySelectorAll('.fx-addr, .addr')) { if (!ok(a) || a.children.length > 6) continue; fitAddr(a); }
     for (const b of main.querySelectorAll('.fx-tags')) if (ok(b)) fitTags(b);
+    fitMenu();
     for (const b of main.querySelectorAll('.fx-mini')) if (ok(b)) fitIcons(b);
     // 3) обрезанное многоточием
     for (const e of main.querySelectorAll('*')) {
@@ -617,5 +623,6 @@
   new MutationObserver(recs => { if (!recs.some(r => { const e = r.target.nodeType === 1 ? r.target : r.target.parentElement; return e && !e.closest(QUIET); })) return; ver++; plan(); }).observe(site, { childList: true, characterData: true, subtree: true });
   document.addEventListener('click', () => setTimeout(() => plan(true), 320)); // открылись вкладка, список или окно
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => plan(true));
-  window.BQTidy = { run, plan };
+  document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.msheet details') && e.target.open) fitMenu(); }, true);
+  window.BQTidy = { run, plan, menu: fitMenu };
 })();

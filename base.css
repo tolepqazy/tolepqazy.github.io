@@ -569,7 +569,7 @@ a{color:inherit}
   .toast{bottom:96px}
 }
 @keyframes fxin{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:0s!important;transition-delay:0s!important}}
 
 /* === добавлено: язык, сравнение, просмотренные, шахматка, стройка, документы, FAQ === */
 .lang{height:44px;padding:0 12px;border-radius:14px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font:600 14px var(--body);color:var(--ink2);letter-spacing:.04em}

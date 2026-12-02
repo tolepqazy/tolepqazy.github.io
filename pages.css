@@ -2837,3 +2837,26 @@ main[data-page="project"]{padding-bottom:84px}
 /* меню на телефоне: рамка фокуса (только с клавиатуры) рисуется внутри строки и не обрезается краями; стрелка поворачивается сразу при закрытии */
 .msheet summary:focus-visible{outline-offset:-4px;border-radius:12px}
 .msheet details.closing summary .rm,.faq details.closing summary .rm{transform:rotate(180deg)}
+
+/* ----- пачка 12 (02.12.2026) — пункты меню на телефоне. Слова владелицы по скриншоту: «тут теперь в меню фото и текста по говняному ИИшному».
+   Было: маленькое фото 56 × 48 посреди высокого пункта, подпись из трёх фактов рвалась на три строки с большим интервалом.
+   Стало: фото на всю высоту пункта, по 6 px от краёв, радиус 16 − 6 = 10; у ЖК факты двумя ровными строками (класс и число квартир, ниже срок), интервал плотный ----- */
+.msheet .ml{gap:8px}
+.msheet .ml a{align-items:stretch;gap:12px;padding:6px;border-radius:16px}
+.msheet .ml .mi{width:64px;height:auto;min-height:72px;align-self:stretch;border-radius:10px}
+.msheet .ml a>div{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1;padding:6px 6px 6px 0}
+.msheet .ml b{font:600 16px/1.25 var(--body);letter-spacing:-.01em;color:var(--ink)}
+.msheet .ml a>div>span{display:block;font-size:14px;line-height:1.35;color:var(--ink2);text-wrap:balance}
+.msheet .ml a:active{transform:scale(.97)}
+.msheet .ml a{transition:transform .16s ease-out}
+.msheet .ml a:focus-visible{outline-offset:2px;border-radius:16px}
+@media (prefers-reduced-motion:reduce){.msheet .ml a{transition:none}}
+/* адрес ЖК с ориентиром: одна строка (шрифт ужимает shell.js, до 12 px); совсем узко — ориентир под адресом, без точки */
+.msheet .ml .ma{white-space:nowrap;overflow:hidden}
+.msheet .ml .ma>span{font-size:inherit;color:inherit}
+.msheet .ml .ma>i{font-style:normal}
+.msheet .ml.ma-st .ma{white-space:normal;overflow:visible}
+.msheet .ml.ma-st .ma>span{display:block}
+.msheet .ml.ma-st .ma>i{display:none}
+/* телефоны уже 380 px: фото и поля меньше, чтобы подпись и адрес помещались в одну строку */
+@container site (max-width:380px){.msheet .ml{padding-inline:12px}.msheet .ml .mi{width:56px}.msheet .ml a{gap:10px}}
