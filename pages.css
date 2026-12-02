@@ -2824,3 +2824,16 @@ main[data-page="project"]{padding-bottom:84px}
 @container site (max-width:760px){.xf .wy .wi{border-radius:10px}}
 /* значок в пункте меню и во вкладке ипотеки: 14 − 8 */
 .msheet .ml .mi,.mtabs img{border-radius:6px}
+
+/* ----- пачка 11 (02.12.2026) — вопросы владелицы по скриншотам: «тут что» (плитка с планом в «Выгодно сейчас»),
+   «что значит с 10 до 20» (часы работы), про меню на телефоне: «обводка и плюс резко все открывается» ----- */
+/* «Выгодно сейчас». Было: плитка в 10 px от левого края и в 20 px сверху и снизу, радиус 12 при карточке 18, широкий план упирался в края.
+   Стало: плитка на всю высоту карточки (92 px) — по 10 px со всех трёх сторон, радиус 18 − 10 = 8, у плана внутри поле 6 px */
+.dl{grid-template-columns:92px minmax(0,1fr);gap:16px}
+.dl img{width:92px;align-self:stretch;height:auto;min-height:92px;box-sizing:border-box;padding:6px;border-radius:8px}
+@container site (min-width:661px) and (max-width:1180px){.dl{grid-template-columns:minmax(0,1fr);gap:10px}.dl img{width:100%;align-self:auto;height:112px;min-height:0;padding:8px}}
+/* на узком телефоне текст рядом с плиткой не помещается — карточка столбиком, как на планшете */
+@container site (max-width:350px){.dl{grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;padding:10px 10px 14px}.dl img{width:100%;align-self:auto;height:112px;min-height:0;padding:8px}.dl>div{padding-inline:4px}}
+/* меню на телефоне: рамка фокуса (только с клавиатуры) рисуется внутри строки и не обрезается краями; стрелка поворачивается сразу при закрытии */
+.msheet summary:focus-visible{outline-offset:-4px;border-radius:12px}
+.msheet details.closing summary .rm,.faq details.closing summary .rm{transform:rotate(180deg)}

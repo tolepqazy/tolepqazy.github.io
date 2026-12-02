@@ -61,7 +61,7 @@
       ${[['projects', 'Проекты'], ['flats', 'Квартиры'], ['commerce', 'Помещения'], ['buy', 'Покупка'], ['about', 'О компании']].map(([k, t]) => `<button data-menu="${k}" aria-expanded="false" ${k === NAVP ? 'class="cur"' : ''}>${t} <i class="caret rm"></i></button>`).join('')}
     </nav>
     <div class="hdr-r">
-      <a class="phone num" href="tel:+77008000016" data-icon="phone" aria-label="Позвонить в отдел продаж" data-tip="Отдел продаж · Пн–Сб 10–20"><span>+7 700 800 00 16</span><em class="ph-n" aria-hidden="true">+7 700 800 00 16</em></a>
+      <a class="phone num" href="tel:+77008000016" data-icon="phone" aria-label="Позвонить в отдел продаж" data-tip="Отдел продаж · Пн–Сб 10:00–20:00"><span>+7 700 800 00 16</span><em class="ph-n" aria-hidden="true">+7 700 800 00 16</em></a>
       <div class="langw" data-noi18n><button class="lang" id="lang" aria-haspopup="true" aria-expanded="false" aria-label="Язык сайта">${icon('globe')}<b>РУС</b><i class="caret rm"></i></button><div class="langm" id="langM" hidden></div></div>
       <button class="ico" id="favBtn" aria-label="Избранное" data-icon="heart"><span class="badge" id="favN">0</span></button>
       <button class="ico burger" id="burger" aria-label="Меню" data-icon="menu"></button>
@@ -75,7 +75,7 @@
   <div class="wrap">
     <div class="f-top">
       <div><p class="say"><em>Жить счастливо</em><span class="say-kz" lang="kk">Бақытты өмір сүр</span></p></div>
-      <div class="f-cta"><a class="tel num" href="tel:+77008000016">+7 700 800 00 16</a><span>Пн–Сб 10–20, Вс 11–16</span><div class="row"><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div></div>
+      <div class="f-cta"><a class="tel num" href="tel:+77008000016">+7 700 800 00 16</a><span>Пн–Сб 10:00–20:00, Вс 11:00–16:00</span><div class="row"><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div></div>
     </div>
     <div class="fgrid">
       <div><h4><i class="rm"></i>Проекты</h4><ul>${ORDER.map(b => `<li><a href="project.html#${b}">${ZK[b].name}</a></li>`).join('')}<li><a href="zhk.html#map">Все ЖК на карте</a></li></ul></div>
@@ -198,6 +198,24 @@
   const msheet = $('#msheet');
   $('#burger').onclick = () => { $('#kchat')?.classList.remove('on'); msheet.classList.add('on'); }; $('#mClose').onclick = () => msheet.classList.remove('on');
   function closeMenus() { closeMega(); msheet.classList.remove('on'); closeCtx(); hideTip(true); }
+  // разделы меню и ответы на вопросы раскрываются плавно: высота растёт за 260 мс (ease-out), при «меньше движения» — сразу.
+  // Клик мышью или пальцем не оставляет рамку фокуса, с клавиатуры она остаётся
+  document.addEventListener('click', e => {
+    const sum = e.target.closest && e.target.closest('summary'); if (!sum) return;
+    const d = sum.parentElement, body = sum.nextElementSibling;
+    if (!d || !d.matches('.msheet details,.faq details') || !body || body.nextElementSibling) return;
+    if (e.detail > 0) sum.blur();
+    if (!body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const open = !d.open || d.classList.contains('closing'), from = d.open ? body.getBoundingClientRect().height : 0;
+    if (d._an) d._an.cancel();
+    d.classList.toggle('closing', !open); if (open) d.open = true;
+    const cs = getComputedStyle(body), pt = cs.paddingTop, pb = cs.paddingBottom, H = body.offsetHeight;
+    body.style.overflow = 'hidden'; body.style.boxSizing = 'border-box';
+    const shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }, full = { height: H + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 };
+    const an = d._an = body.animate(open ? [from ? { height: from + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 } : shut, full] : [{ height: from + 'px', paddingTop: pt, paddingBottom: pb, opacity: 1 }, shut], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    an.onfinish = () => { body.style.overflow = body.style.boxSizing = ''; if (!open) { d.open = false; d.classList.remove('closing'); } d._an = null; };
+  });
 
   /* избранное */
   const fav = new Set(K.store('bq-fav'));
@@ -373,7 +391,7 @@
     el.innerHTML = `<div class="lead lead2"><div class="bgc" data-roof="80" data-roof-m="48" data-roof-rm="28"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"></div>
       <div class="l-txt"><span class="eyebrow"><i class="rm"></i>${el.dataset.kick || 'Подбор'}</span><h2>${el.dataset.h || 'Подберём квартиру за вас'}</h2><p>${el.dataset.p || 'Пришлём в WhatsApp варианты под ваш бюджет. Бесплатно.'}</p>
         <ol class="l-steps"><li><b>Оставляете номер</b></li><li><b>Менеджер пишет в WhatsApp</b></li><li><b>Смотрите вживую или онлайн</b></li></ol></div>
-      <figure class="l-pic" data-roof="46" data-roof-m="30" data-roof-r="14" data-roof-rm="14"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"><figcaption><i class="dot"></i><span><b>Менеджеры на связи</b>Пн–Сб 10–20, Вс 11–16</span></figcaption></figure>
+      <figure class="l-pic" data-roof="46" data-roof-m="30" data-roof-r="14" data-roof-rm="14"><img src="${el.dataset.img || 'img/g/lead2.webp'}" alt="" loading="lazy"><figcaption><i class="dot"></i><span><b>Менеджеры на связи</b>Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></figcaption></figure>
       <form class="lform l-card" novalidate><h3>${q ? 'Что подобрать?' : 'Оставьте контакт'}</h3>
         ${q ? chips('Комнат', ['1', '2', '3', '4+'], 'r') + chips('Бюджет, млн ₸', ['до 25', '25–40', '40–60', '60+'], 'b') : ''}
         <div class="lq"><span>Как связаться</span><div class="l-seg">${[['wa', 'WhatsApp'], ['call', 'Звонок'], ['tg', 'Telegram']].map(([k, t], i) => `<button type="button" data-c="${t}" aria-pressed="${!i}">${icon(k === 'call' ? 'phone' : k)}${t}</button>`).join('')}</div></div>

@@ -320,7 +320,7 @@
               <button class="kb" data-fx-share>${icon('share')}<span>Поделиться</span></button>
             </div>
           </div>
-          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10–20, Вс 11–16</span></div><a class="kb sm" href="https://wa.me/77008000016?text=${encodeURIComponent(`Здравствуйте! Интересует ${roomsWord(f.r)} ${area(f.a)} м², кв. ${f.n} в ${z.name}`)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
+          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div><a class="kb sm" href="https://wa.me/77008000016?text=${encodeURIComponent(`Здравствуйте! Интересует ${roomsWord(f.r)} ${area(f.a)} м², кв. ${f.n} в ${z.name}`)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
         </div>
       </div>
       <section class="fx-sec" id="fxCalc"><h2>Сколько платить</h2><p class="fx-sub">Сравните три способа покупки: платёж, сумму сразу и выгоду.</p>${payCards(f)}</section>
@@ -459,7 +459,7 @@
     new MutationObserver(() => show(inp.classList.contains('bad'))).observe(inp, { attributes: true, attributeFilter: ['class'] });
   }
   function form(kind, f, note) {
-    const T = { lead: ['Оставить заявку', 'Менеджер перезвонит в рабочее время, ответит на вопросы и подберёт квартиру.', 'send', 'Отправить заявку'], book: ['Бронирование квартиры', 'Менеджер позвонит, подтвердит бронь и расскажет, какие документы нужны.', 'key', 'Забронировать'], visit: ['Запись на показ', 'Покажем дом, двор и шоурум. Выберите удобный день.', 'cal', 'Записаться'], call: ['Заказать звонок', 'Перезвоним в рабочее время: Пн–Сб 10–20, Вс 11–16.', 'phone', 'Жду звонка'] }[kind];
+    const T = { lead: ['Оставить заявку', 'Менеджер перезвонит в рабочее время, ответит на вопросы и подберёт квартиру.', 'send', 'Отправить заявку'], book: ['Бронирование квартиры', 'Менеджер позвонит, подтвердит бронь и расскажет, какие документы нужны.', 'key', 'Забронировать'], visit: ['Запись на показ', 'Покажем дом, двор и шоурум. Выберите удобный день.', 'cal', 'Записаться'], call: ['Заказать звонок', 'Перезвоним в рабочее время: Пн–Сб 10:00–20:00, Вс 11:00–16:00.', 'phone', 'Жду звонка'] }[kind];
     const days = kind === 'visit' ? (() => { const out = []; const d = new Date(); for (let i = 1; out.length < 5; i++) { const x = new Date(d.getTime() + i * 864e5); out.push(x); } return `<div class="km-days">${out.map((x, i) => `<button type="button" aria-pressed="${!i}">${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][x.getDay()]}<b>${x.getDate()}</b></button>`).join('')}</div>`; })() : '';
     const m = modal(`<div class="km-ic">${icon(T[2])}</div><h3>${T[0]}</h3><p>${f ? `${ZK[f.b].name}, кв. ${f.n} · ${roomsWord(f.r)}, ${area(f.a)} м² · ${mln(f.p)} ₸<br>` : note ? `<b>${note}</b><br>` : ''}${T[1]}</p>${days}
       <form class="km-f" novalidate><input placeholder="Имя" aria-label="Имя"><input placeholder="+7 7__ ___ __ __" inputmode="tel" aria-label="Телефон" class="ph"><button class="kb pri" type="submit">${icon(T[2])}${T[3]}</button><small>В прототипе заявка никуда не отправляется. На сайте она уйдёт в CRM.</small></form>`);
