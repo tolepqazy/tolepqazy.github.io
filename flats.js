@@ -64,6 +64,19 @@
   $('#pmode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.pmode = b.dataset.v; st.price = [...PR]; st.month = [...MR]; $$('#pmode button').forEach(x => x.setAttribute('aria-pressed', x === b)); priceRange(); apply(); });
   dual($('#rArea'), 'area', AR, 1, $('#vArea'), v => v);
   dual($('#rFloor'), 'floor', FLR, 1, $('#vFloor'), v => v);
+  /* быстрые подборки одним нажатием (как у Самолёта и Брусники): сбрасывают фильтр и ставят одно готовое условие; повторное нажатие снимает */
+  const BUD = (() => { const s = FL.map(f => f.p).sort((a, b) => a - b); return Math.max(PR[0] + 5, Math.ceil(s[Math.floor(s.length * .3)] / 5e6) * 5); })();
+  const PRE = [
+    ['lrt', 'Рядом ЛРТ', 'route', () => { st.near.add('lrt'); }],
+    ['bud', `До ${BUD} млн ₸`, 'wallet', () => { st.price = [PR[0], Math.min(PR[1], BUD)]; }],
+    ['fam', 'От 3 комнат', 'kid', () => { st.rooms = new Set([3, 4]); }],
+    ['deal', 'Цена ниже средней', 'tag', () => { st.deal = true; }]];
+  const sig = () => JSON.stringify([st.zk, [...st.rooms].sort(), st.pmode, st.price, st.month, st.area, st.floor, st.notFirst, st.notLast, st.ready, st.pay, [...st.near].sort(), [...st.has].sort(), st.deal]);
+  const blank = () => Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], notFirst: false, notLast: false, ready: 'any', pay: 'any', deal: false, rooms: new Set(), near: new Set(), has: new Set() });
+  const preInfo = (() => { const keep = { ...st, rooms: new Set(st.rooms), near: new Set(st.near), has: new Set(st.has) }; const out = {}; for (const [k, , , fn] of PRE) { blank(); fn(); out[k] = { s: sig(), n: FL.filter(matchF).length }; } Object.assign(st, keep); return out; })();
+  $('#qpre').innerHTML = PRE.filter(([k]) => preInfo[k].n).map(([k, t, i]) => `<button type="button" data-pre="${k}" aria-pressed="false">${icon(i)}<span>${t}</span><small class="num">${preInfo[k].n}</small></button>`).join('');
+  const syncPre = () => { const s = sig(); $$('#qpre [data-pre]').forEach(b => b.setAttribute('aria-pressed', preInfo[b.dataset.pre].s === s)); };
+  $('#qpre').addEventListener('click', e => { const b = e.target.closest('[data-pre]'); if (!b) return; const on = b.getAttribute('aria-pressed') === 'true'; resetF(); qz.reset(); if (!on) PRE.find(p => p[0] === b.dataset.pre)[3](); syncAll(); apply(); });
   function resetF() { Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], notFirst: false, notLast: false, ready: 'any', pay: 'any', sort: 'mix', ai: null, deal: false }); st.rooms = new Set(); st.near = new Set(); st.has = new Set(); $('#got').classList.remove('on'); }
   function syncAll() {
     syncSeg($('#fZk'), 'zk'); syncSeg($('#fReady'), 'ready'); syncSeg($('#fPay'), 'pay');
@@ -190,13 +203,14 @@
     $('#cntW').textContent = plural(n, 'квартира', 'квартиры', 'квартир');
     $('#cntG').textContent = st.sort === 'plan' && n ? `· ${cards.length} ${plural(cards.length, 'планировка', 'планировки', 'планировок')}` : '';
     $('#showN').innerHTML = n ? `${icon('search')}Показать ${n} ${plural(n, 'квартиру', 'квартиры', 'квартир')}` : 'Ничего не найдено'; $('#showN').disabled = !n;
-    const ac = activeChips(); $('#fN').textContent = ac.length ? ' · ' + ac.length : '';
+    syncPre(); const ac = activeChips(); $('#fN').textContent = ac.length ? ' · ' + ac.length : '';
     $('#chipsOn').innerHTML = ac.length ? ac.map(([k, t]) => `<button class="tg" data-drop="${k}">${t}${icon('close')}</button>`).join('') + `<button class="lnk" data-drop="*">Сбросить всё</button>` : '';
     const g = $('#grid'), from = append ? $$('.card', g).length : 0; g.classList.toggle('ai-on', !!st.ai);
     if (!append) g.innerHTML = '';
     if (!n) g.innerHTML = `<div class="empty">Таких квартир сейчас нет. Уберите одно условие или <button class="kb" data-call style="margin-left:6px">${icon('phone')}оставьте заявку</button></div>`;
     else g.insertAdjacentHTML('beforeend', cards.slice(from, st.limit).map((f, i) => S_.card(f, i, score(f))).join(''));
     if (st.sort === 'plan') markGroups(g);
+    S_.picLoad(g);
     if (deskTab()) $$('.price a', g).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
     avail();
     const left = cards.length - Math.min(st.limit, cards.length); $('#more').hidden = left <= 0; $('#more').lastChild.textContent = `Показать ещё ${Math.min(12, left)} из ${left}`;

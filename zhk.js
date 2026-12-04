@@ -250,7 +250,7 @@
   function landHTML(b) {
     const z = ZK[b], m = META[b], phs = PHS[b];
     return `
-      <nav class="zd-nav" id="zdNav" aria-label="Разделы проекта"><a class="kb nv-back" href="${R.url('zhk.html')}" aria-label="Назад к проектам">${icon('back')}</a><button type="button" class="kb nv-menu" aria-expanded="false" aria-label="Разделы страницы"><span class="nv-cur">Квартиры</span><i class="caret rm"></i></button><div class="nv-list">${[['zCheap', 'Квартиры'], ['zUsp', 'Преимущества'], ['zGal', 'Галерея'], ['zLoc', 'Рядом'], ['zchess', 'По этажам'], ['zUnder', 'Под домом']].map(([id, t], i) => `<a href="#${id}" data-to="${id}" class="${i ? '' : 'on'}">${t}</a>`).join('')}</div>${navBuild(b)}<button class="kb pri sm" data-lead-form="${SHORT[b]}">${icon('send')}Оставить заявку</button></nav>
+      <nav class="zd-nav" id="zdNav" aria-label="Разделы проекта"><a class="kb nv-back" href="${R.url('zhk.html')}" aria-label="Назад к проектам">${icon('back')}</a><button type="button" class="kb nv-menu" aria-expanded="false" aria-label="Разделы страницы"><span class="nv-cur">Квартиры</span><i class="caret rm"></i></button><div class="nv-list">${[['zCheap', 'Квартиры'], ['zPlans', 'Планировки'], ['zUsp', 'Преимущества'], ['zGal', 'Галерея'], ['zLoc', 'Рядом'], ['zchess', 'По этажам'], ['zUnder', 'Под домом']].map(([id, t], i) => `<a href="#${id}" data-to="${id}" class="${i ? '' : 'on'}">${t}</a>`).join('')}</div>${navBuild(b)}<button class="kb pri sm" data-lead-form="${SHORT[b]}">${icon('send')}Оставить заявку</button></nav>
       <section class="zl-sec" id="zUsp"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Преимущества</span><h2>Почему выбирают ${SHORT[b]}</h2></div><p>${z.benefits.slice(0, 4).join(' · ')}</p></div>
         <div class="usp">${USP[b].map(([e, t, d, n, pts], i) => `<article class="us ${i % 2 ? 'flip' : ''}"><div class="us-pic" data-roof="40" data-roof-m="24"><img src="${ph(b, n)}" alt="${t}" loading="lazy"><span class="us-n num">0${i + 1}</span></div>
           <div class="us-t"><span class="us-e">${e}</span><h3>${t}</h3><p>${d}</p><div class="us-pts">${pts.map(p => `<span>${icon(K.benefitIcon(p))}${p}</span>`).join('')}</div></div></article>`).join('')}</div></section>
@@ -399,6 +399,51 @@
   }
   if (window.ResizeObserver && $('#zd')) new ResizeObserver(() => requestAnimationFrame(() => fitSheet())).observe($('#zd'));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitSheet(true));
+  /* «Выберите планировку» (Брусника, Самолёт): мини-подбор прямо на странице ЖК — комнаты и бюджет, живое «Показать N квартир»;
+     ниже все планировки, что подходят: большая картинка и строка «площадь · этажи · от … · в ипотеку от …» */
+  const pz = { r: 0, bud: 0, k: null };
+  const plansOf = b => { const G = new Map(); FL.filter(f => f.b === b).sort((x, y) => x.p - y.p).forEach(f => { const k = K.planKey(f), g = G.get(k); if (g) { g.n++; g.lo = Math.min(g.lo, f.fl); g.hi = Math.max(g.hi, f.fl); } else G.set(k, { k, f, n: 1, lo: f.fl, hi: f.fl }); }); return [...G.values()].sort((x, y) => x.f.r - y.f.r || x.f.a - y.f.a); };
+  const budMax = b => Math.ceil(Math.max(...FL.filter(f => f.b === b).map(f => f.p)) / 1e6), budMin = b => Math.ceil(Math.min(...FL.filter(f => f.b === b).map(f => f.p)) / 1e6);
+  const pzOk = f => (!pz.r || Math.min(f.r, 4) === pz.r) && f.p <= pz.bud * 1e6;
+  function plansHTML(b) {
+    if (plansOf(b).length < 3) return ''; // одна-две планировки в продаже — выбирать не из чего, блок не нужен
+    pz.r = 0; pz.bud = budMax(b); pz.k = null;
+    const rooms = [1, 2, 3, 4].filter(r => FL.some(f => f.b === b && Math.min(f.r, 4) === r));
+    return `<div class="zd-sec" id="zPlans"><div class="sec-h"><div><h2>Выберите планировку</h2></div><p>Отметьте комнаты и бюджет: покажем, какие планировки подходят и сколько таких квартир в продаже.</p></div>
+      <div class="zpl">
+        <div class="zpl-bar">
+          <div class="chipset" id="zpR" role="group" aria-label="Комнат">${[[0, 'Все'], ...rooms.map(r => [r, r === 4 ? '4к+' : r + 'к'])].map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="${!r}">${t}</button>`).join('')}</div>
+          <label class="zpl-bud"><span class="zpl-bl"><span>Бюджет</span><b class="num" id="zpBv"></b></span><input type="range" id="zpB" min="${budMin(b)}" max="${budMax(b)}" step="1" value="${budMax(b)}"></label>
+          <a class="kb pri" id="zpGo" href="#"></a>
+        </div>
+        <div class="zpl-main"><figure class="zpl-big" id="zpBig"></figure><div class="zpl-list" id="zpList" role="group" aria-label="Планировки"></div></div>
+      </div></div>`;
+  }
+  function plansPaint(b, keepPick) {
+    const root = $('#zPlans'); if (!root) return;
+    const n = FL.filter(f => f.b === b && pzOk(f)).length, P = plansOf(b).map(g => ({ ...g, m: FL.filter(f => f.b === b && K.planKey(f) === g.k && pzOk(f)) })).filter(g => g.m.length);
+    $('#zpBv').textContent = pz.bud >= budMax(b) ? 'любой' : `до ${pz.bud} млн ₸`;
+    const go = $('#zpGo'), q = `flats.html?zk=${b}${pz.r ? '&r=' + pz.r : ''}${pz.bud < budMax(b) ? '&p=0-' + pz.bud : ''}`;
+    go.href = R.url(q); go.innerHTML = n ? `${icon('search')}Показать ${n} ${plural(n, 'квартиру', 'квартиры', 'квартир')}` : 'Ничего не найдено'; go.classList.toggle('off', !n); go.setAttribute('aria-disabled', !n);
+    $$('#zpR [data-r]').forEach(x => { const r = +x.dataset.r, c = FL.filter(f => f.b === b && (!r || Math.min(f.r, 4) === r) && f.p <= pz.bud * 1e6).length; x.setAttribute('aria-pressed', r === pz.r); x.disabled = !c && r !== pz.r; });
+    if (!P.length) { $('#zpBig').innerHTML = `<div class="zpl-empty">${icon('info')}<p>Под этот бюджет планировок нет. Увеличьте бюджет или выберите другие комнаты.</p><button type="button" class="kb" data-zp-reset>Сбросить</button></div>`; $('#zpList').innerHTML = ''; return; }
+    if (!keepPick || !P.some(g => g.k === pz.k)) pz.k = P[0].k;
+    $('#zpList').innerHTML = P.map(g => `<button type="button" class="zpl-t" data-k="${g.k}" aria-pressed="${g.k === pz.k}"><img src="${g.f.pl}" alt="" loading="lazy"><b class="num">${area(g.f.a)} м²</b><span class="num">от ${mln(g.m[0].p)} ₸</span></button>`).join('');
+    const g = P.find(x => x.k === pz.k), f = g.m[0], lo = Math.min(...g.m.map(x => x.fl)), hi = Math.max(...g.m.map(x => x.fl));
+    $('#zpBig').innerHTML = `<div class="zpl-img"><img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}, ${area(f.a)} м²"></div>
+      <figcaption><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><span class="zpl-f"><span>${lo === hi ? lo + ' этаж' : `этажи ${lo}–${hi}`}</span><span class="num">от ${mln(f.p)} ₸</span><span class="num">Ипотека · ${fmt(monthly(f.p, f.b))} ₸ в месяц</span>${g.m.length > 1 ? `<span class="num">${kv(g.m.length)}</span>` : ''}</span>
+      <a class="kb" href="${R.url('flat.html#flat-' + f.id)}">${icon('home')}Открыть квартиру</a></figcaption>`;
+  }
+  function plansBind(b) {
+    const root = $('#zPlans'); if (!root) return;
+    $('#zpR').onclick = e => { const x = e.target.closest('[data-r]'); if (!x || x.disabled) return; pz.r = +x.dataset.r; plansPaint(b); };
+    $('#zpB').oninput = e => { pz.bud = +e.target.value; plansPaint(b, true); };
+    $('#zpList').onclick = e => { const x = e.target.closest('[data-k]'); if (!x) return; pz.k = x.dataset.k; plansPaint(b, true); };
+    root.addEventListener('click', e => { if (e.target.closest('[data-zp-reset]')) { pz.r = 0; pz.bud = budMax(b); $('#zpB').value = pz.bud; plansPaint(b); } if (e.target.closest('#zpGo.off')) e.preventDefault(); });
+    plansPaint(b);
+  }
+  /* шахматка: переходы к подъездам с числом квартир в продаже */
+  const entsHTML = b => { const G = [...new Set(FL.filter(f => f.b === b).map(f => f.q + '-' + f.e))].sort((x, y) => x.localeCompare(y, 'ru', { numeric: true })); return G.length > 1 ? `<div class="zents" id="zEnts">${G.map(g => { const [q, e] = g.split('-').map(Number), n = FL.filter(f => f.b === b && f.q === q && f.e === e).length; return `<button type="button" data-ent="${g}">${META[b].queues ? q + ' очередь · ' : ''}Подъезд ${e}<small class="num">${n}</small></button>`; }).join('')}</div>` : ''; };
   function select(b) {
     if (!ZK[b]) return; cur = b; const z = ZK[b], m = META[b], s = ST[b], st = K.status(b);
     document.title = SHORT[b] + ' · Baqyt'; $('#crumbN').textContent = SHORT[b];
@@ -414,7 +459,8 @@
 ${landHTML(b)}
       <!-- ход строительства (проценты, «фото со стройки») скрыт 27.11.2026: настоящих фото и данных о готовности нет. Вернуть: buildHTML(b) -->
       <div class="zd-sec zd-docs" id="zDocs"><div class="zdoc"><div><h3>Документы проекта</h3><p>${z.dev ? `Застройщик — ${z.dev}. ` : ''}Разрешение на строительство, проектную декларацию и образец договора покажем в офисе продаж.</p></div><button class="kb" data-call>${icon('phone')}Запросить документы</button></div></div>
-      <div class="zd-sec" id="zchess"><div class="sec-h"><div><h2>Все квартиры по этажам</h2></div><p>Выберите этаж и окна, которые нравятся: у каждой квартиры есть планировка, цена и расчёт платежа.</p></div>
+${plansHTML(b)}
+      <div class="zd-sec" id="zchess"><div class="sec-h"><div><h2>Все квартиры по этажам</h2></div><p>Выберите этаж и окна, которые нравятся: у каждой квартиры есть планировка, цена и расчёт платежа.</p></div>${entsHTML(b)}
         <div class="chs-top"><div class="chipset" id="zR">${[[0, 'Все'], [1, '1к'], [2, '2к'], [3, '3к'], [4, '4к+']].map(([r, t]) => `<button aria-pressed="${r === chs.r}" data-r="${r}">${t}</button>`).join('')}</div>
           <div class="chs-leg"><span><i style="background:#EFE7FF"></i>1к</span><span><i style="background:#DCCBFF"></i>2к</span><span><i style="background:#C2A6FA"></i>3к</span><span><i style="background:#A27EF0"></i>4к+</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>продана</span></div></div>
         <div class="chs-wrap" id="zChess">${K.chess(b, chs.r)}</div></div>
@@ -423,8 +469,10 @@ ${landHTML(b)}
       <div class="zd-sec" id="zCheap"><div class="sec-h"><div><h2>Самые доступные по комнатности</h2></div><a class="kb" href="flats.html#zk-${b}">${icon('arrow')}${s.n === 1 ? '' : 'Все '}${kv(s.n)}</a></div><div class="grid" id="zFlats">${cheap.map((f, i) => S_.card(f, i)).join('')}</div></div>`;
     $('#zR').onclick = e => { const x = e.target.closest('[data-r]'); if (!x) return; chs.r = +x.dataset.r; $$('#zR button').forEach(y => y.setAttribute('aria-pressed', +y.dataset.r === chs.r)); $('#zChess').innerHTML = K.chess(cur, chs.r); };
     mountLand($('#zd'));
+    plansBind(b); if (!$('#zPlans')) { const a = $('#zdNav [data-to="zPlans"]'); if (a) a.remove(); }
+    { const z = $('#zEnts'); if (z) z.onclick = e => { const x = e.target.closest('[data-ent]'); if (!x) return; const t = $(`#zChess .kch-e[data-ent="${x.dataset.ent}"]`); if (!t) return; const w = $('#zChess .kch'); w.scrollTo({ left: t.offsetLeft - 8, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }; }
     sheet();
-    { const zc = $('#zCheap'), nav = $('#zdNav'); if (zc && nav) nav.after(zc); } // главный товар — сразу после шапки (27.11.2026)
+    { const zc = $('#zCheap'), nav = $('#zdNav'), zp = $('#zPlans'); if (zc && nav) { nav.after(zc); if (zp) zc.after(zp); } } // главный товар — сразу после шапки (27.11.2026)
     requestAnimationFrame(() => S_.layout());
   }
   S_.bindChess($('#zd'));

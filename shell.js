@@ -271,7 +271,7 @@
     const m = monthly(f.p, f.b), d = K.delta(f), same = K.samePlan(f), stt = K.status(f.b);
     return `<article class="card" data-id="${f.id}" style="--i:${i}" tabindex="0" aria-label="${roomsWord(f.r)}, ${area(f.a)} м², ${SHORT[f.b]}">
       <div class="ch"><b>${SHORT[f.b]}</b><div class="pays">${META[f.b].pay.map(p => `<span class="tg ${p === 'inst' ? 'tg-cls' : 'tg-status'}">${K.PAYN[p]}</span>`).join('')}</div></div>
-      <div class="pic">${sc ? `<span class="match">${icon('spark')}${sc}%</span>` : ''}${d <= -8 ? `<span class="deal">${icon('tag')}−${-d}% к средней</span>` : ''}<img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}" loading="lazy"><button class="pfav" type="button" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
+      <div class="pic">${sc ? `<span class="match">${icon('spark')}${sc}%</span>` : ''}${d <= -8 ? `<span class="deal">${icon('tag')}−${-d}% к средней</span>` : ''}<img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}" loading="lazy">${K.floorMini(f)}<button class="pfav" type="button" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
       <div class="body">
         <div class="price num"><a href="${R.url('flat.html#flat-' + f.id)}" style="color:inherit;text-decoration:none">${fmt(f.p)} ₸</a>${d <= -8 ? `<span class="dealm">−${-d}%</span>` : ''}</div>
         <div class="czk">${SHORT[f.b]}</div>
@@ -285,6 +285,13 @@
         </div>
         <div class="acts"><button class="kb pri" data-book="${f.id}">${icon('key')}Забронировать</button><button class="kb ic" data-cmp="${f.id}" aria-pressed="${K.cmp.has(f.id)}" aria-label="Сравнить" title="Сравнить">${icon('compare')}</button><button class="kb ic" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
       </div></article>`;
+  }
+  // картинка карточки: пока грузится — заглушка, не загрузилась — подпись вместо пустого места
+  function picLoad(root) {
+    root.querySelectorAll('.card .pic img:not([data-ld])').forEach(im => {
+      im.dataset.ld = '1'; const pic = im.parentElement, ok = () => pic.classList.remove('wait'), bad = () => { pic.classList.remove('wait'); pic.classList.add('err'); if (!pic.querySelector('.pic-err')) im.insertAdjacentHTML('afterend', '<span class="pic-err">Планировка не загрузилась</span>'); };
+      if (im.complete) { if (!im.naturalWidth) bad(); } else { pic.classList.add('wait'); im.addEventListener('load', ok, { once: true }); im.addEventListener('error', bad, { once: true }); }
+    });
   }
   // клики, правая кнопка и долгое нажатие на карточках
   let suppress = false;
@@ -466,7 +473,7 @@
 
   const BQS = window.BQS = {
     $, $$, PAGE, PHOTO, DEAL, ROOFM, byId, roomStat, toast, fillIcons, isPhone, inFrame, scroller, scrollToEl, roundPoly, roofClip, layout, go, ss, api,
-    fav, favToggle, card, bindGrid, bindChess, openFlat, openCtx, scrim, onScrim: fn => scrimFns.push(fn), onLayout: fn => layoutFns.push(fn), onScroll: fn => scrollFns.push(fn),
+    fav, favToggle, card, picLoad, bindGrid, bindChess, openFlat, openCtx, scrim, onScrim: fn => scrimFns.push(fn), onLayout: fn => layoutFns.push(fn), onScroll: fn => scrollFns.push(fn),
     setRoute: fn => { routeFn = fn; }, lead, seoH1, R,
     // запустить страницу: иконки, режим, переход по хэшу.
     // done = true: страница уже сама показала состояние из адреса (ЖК, квартира, вкладка) — второй раз не рисуем, чтобы не мигало
