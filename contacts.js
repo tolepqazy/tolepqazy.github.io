@@ -18,6 +18,6 @@
       </dl>
       <div class="ct-a"><button class="kb pri" data-visit>${icon('cal')}Записаться на показ</button><button class="kb" data-call>${icon('phone')}Заказать звонок</button></div>
     </div>`;
-  $('#ctZkL').innerHTML = ORDER.map(b => `<a href="project.html#${b}"><img src="${PHOTO[b]}" alt="" loading="lazy"><span><b>${ZK[b].name}</b><small>${ZK[b].addr}, ${ZK[b].area}</small><small class="num">${kv(ST[b].n)} в продаже</small></span>${icon('arrow')}</a>`).join('');
+  $('#ctZkL').innerHTML = ORDER.map(b => `<a href="project.html#${b}"><img src="${PHOTO[b]}" alt="" loading="lazy"><span><b>${ZK[b].name}</b><small class="addr">${ZK[b].addr}, ${ZK[b].area}</small><small class="num">${kv(ST[b].n)} в продаже</small></span>${icon('arrow')}</a>`).join('');
   S_.start();
 })();

@@ -603,7 +603,12 @@
     // 2) кнопки и адреса — в одну строку
     for (const b of main.querySelectorAll('button, .kb')) { if (!ok(b)) continue; for (const x of [b, ...b.querySelectorAll('*')]) { if (done.has(x) || x.dataset.tidy) continue; const t = own(x); if (t.length < 2 || t.length > BTN_MAX || !shown(x) || x.closest('svg')) continue; if (lines(x) > 1) fitAll([x], 14, .8); } }
     for (const a of main.querySelectorAll('.fx-addr, .addr')) { if (!ok(a) || a.children.length > 6) continue; fitAddr(a); }
-    for (const b of main.querySelectorAll('.fx-tags')) if (ok(b)) fitTags(b);
+    // карточки «Наших проектов»: адреса стоят рядом — у всех один размер, по самому длинному
+    { const ps = [...main.querySelectorAll('.panel .addr')].filter(shown); if (ps.length > 1) { const f = Math.min(...ps.map(x => parseFloat(getComputedStyle(x).fontSize))); set(ps.filter(x => parseFloat(getComputedStyle(x).fontSize) > f), f); } }
+    for (const b of main.querySelectorAll('.fx-tags, .panel .chips')) if (ok(b)) fitTags(b);
+    // плашки «Наших проектов»: у всех трёх карточек один размер, значки прячутся у всех сразу
+    { const cs = [...main.querySelectorAll('.panel .chips')].filter(shown); if (cs.some(c => c.classList.contains('fx-noicon'))) cs.forEach(c => c.classList.add('fx-noicon'));
+      const ts = cs.flatMap(c => [...c.children].filter(shown)); if (ts.length > 1) { const f = Math.min(...ts.map(t => parseFloat(getComputedStyle(t).fontSize))); set(ts.filter(t => parseFloat(getComputedStyle(t).fontSize) > f), f); } }
     fitMenu();
     for (const b of main.querySelectorAll('.fx-mini')) if (ok(b)) fitIcons(b);
     // 3) обрезанное многоточием

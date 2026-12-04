@@ -2860,3 +2860,117 @@ main[data-page="project"]{padding-bottom:84px}
 .msheet .ml.ma-st .ma>i{display:none}
 /* телефоны уже 380 px: фото и поля меньше, чтобы подпись и адрес помещались в одну строку */
 @container site (max-width:380px){.msheet .ml{padding-inline:12px}.msheet .ml .mi{width:56px}.msheet .ml a{gap:10px}}
+
+/* ----- пачка 13 (04.12.2026) — мелкие места из проверки «не слетает и адаптивно» (tools/sitecheck.mjs).
+   Выбор владелицы: «13 мест вёрстки». Здесь — восемь мелких; два блока с текстом поверх фото («Наши проекты», «Почему Baqyt») переделываются отдельно ----- */
+/* программы покупки на главной: три факта стояли в три узкие колонки по 100 px — «Скидка за оплату сразу» в две строки, соседи в одну.
+   Теперь факты списком, как на телефоне: значок слева, текст в одну строку */
+.pg-f{grid-template-columns:minmax(0,1fr);gap:6px}
+.pg-f span{flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+/* места рядом на странице квартиры, экран до 360 px: значок категории убран (категория и так написана под названием) —
+   название в одну строку, и «ЛРТ и транспорт · 4,9 км» больше не наезжает на минуты */
+@container site (max-width:360px){.nm-r{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-left:12px}.nm-r>i{display:none}}
+/* список ЖК у карты, экран до 360 px: стрелка убрана (нажимается вся строка) — «Alatau Plaza Residence» в одну строку, как соседи */
+@container site (max-width:360px){.zi{grid-template-columns:44px minmax(0,1fr)}.zi>.i{display:none}.zi b{white-space:nowrap;overflow:visible}}
+/* подсказки ИИ-подбора на главной, экран до 360 px: подсказки одной строкой с прокруткой вбок — длинная казахская не рвётся на две */
+@container site (max-width:360px){#hEx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}#hEx::-webkit-scrollbar{display:none}#hEx button{flex:none;white-space:nowrap}}
+/* состав квартиры (зоны), экран до 360 px: без значка зоны (номер зоны остаётся) — «Кіреберіс және холл» в одну строку */
+@container site (max-width:360px){.hc-zh{gap:8px;padding-inline:12px}.hc-zh>.i{display:none}}
+/* история компании на телефоне: карточки шире, название 16 px — «Медициналық бұйымдар зауыты» в одну строку, как соседние */
+@container site (max-width:760px){.hi:not(.own){flex-basis:244px}.hi b{font-size:16px}}
+/* карьера, экран 761–900 px: фото сверху, четыре направления под ним в два столбца — описания в одну строку у всех */
+@container site (min-width:761px) and (max-width:900px){.car{grid-template-columns:minmax(0,1fr)}.car-l{min-height:220px}}
+/* контакты, наши ЖК: в ряд из трёх и на телефоне фото сверху во всю ширину карточки, текст под ним — адрес с ориентиром
+   помещается в одну строку (раньше рядом с фото 72 px он рвался на две). Стрелка убрана: нажимается вся карточка.
+   Экран 761–1100 px: карточки во всю ширину, фото слева, как было. Фото в 10 px от краёв, радиус 18 − 10 = 8 */
+@container site (min-width:1101px),(max-width:760px){#ctZkL a{flex-direction:column;align-items:stretch;gap:12px;padding:10px 10px 16px}#ctZkL img{width:100%;height:auto;aspect-ratio:2/1}#ctZkL span{padding-inline:6px}#ctZkL a>.i{display:none}}
+
+/* ----- пачка 14 (04.12.2026), пробный вариант — «Наши проекты» на странице ЖК: фото чистое, текст под фото.
+   Правило владелицы от 30.11.2026: «текст поверх фото не класть и фото текстом не перекрывать». Было: плашки, название, адрес и цена
+   лежали на фото с тёмным затемнением снизу; на 768 px плашка «Сдача…» обрезалась, название и адрес рвались на 2–3 строки.
+   Стало: верх карточки — фото (крыша из трёх карточек сохранена), низ — светлая часть с плашками, названием, адресом и ценой.
+   Карточки больше не расширяются при наведении (в сжатых соседях рвались адрес и цена), таблица цен по комнатам убрана:
+   под фото ей не хватает высоты на ноутбуке (ряд 500 px при экране 800 px), цены по комнатам есть на странице самого ЖК ----- */
+.panel{display:flex;flex-direction:column;background:var(--soft);color:var(--ink)}
+.panel::before,.panel::after{content:none}
+.panel>img{position:static;inset:auto;flex:1 1 0;min-height:0;width:100%;height:auto;z-index:auto;transition:transform .3s ease-out}
+/* текстовая часть лежит над фото: приближенное при наведении фото не заходит на плашки */
+.panel .chips{position:relative;z-index:1;order:1;padding:18px 22px 0;left:auto;right:auto;top:auto;background:var(--soft)}
+.panel .pin{position:relative;z-index:1;order:2;padding:12px 22px 22px;left:auto;right:auto;bottom:auto;background:var(--soft)}
+.panel .tg{background:var(--surface);color:var(--ink)}
+.panel .tg-cls{background:var(--surface);color:var(--ink)}
+.panel .addr{color:var(--mute)}
+.panel .from{color:var(--ink2)}
+.panel .from b{color:var(--ink)}
+.panel .peek{display:none}
+/* число квартир — строкой под ценой, без точки: в одну строку с ценой помещается не везде, а висячая точка некрасива */
+.panel .from .from-n{flex-basis:100%}
+.panel .from .from-n::before{content:none}
+/* состояния карточки-ссылки: наведение — фото чуть приближается; нажатие — карточка чуть сжимается; фокус с клавиатуры — рамка внутри */
+.roofs:hover .panel,.roofs .panel:hover{flex-grow:1}
+.panel{transition:transform .15s ease-out}
+.panel:active{transform:scale(.99)}
+.panel:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.panel:hover>img{transform:none}.panel:active{transform:none}}
+/* название — в одну строку у всех трёх: размер от ширины ряда (самое длинное, Alatau Plaza Residence, ≈ 12,4 размера шрифта) */
+.roofs{container:roofs / inline-size}
+.panel h2{font-size:min(36px,calc(((100cqi - 20px) / 3 - 44px) / 12.4))}
+/* плашка не обрезается: сначала ужимается шрифт (до 14 px) и прячутся значки — у всех трёх карточек одинаково (shell.js, «Подгонка строк») */
+.panel .chips.fx-noicon .tg .i{display:none}
+.panel .tg{max-width:100%}
+/* до 1264 px три карточки в ряд узкие: казахская плашка «Пайдалануға беру: 2027 ж. 3-тоқсан» не помещается и при 14 px.
+   Видно две карточки, третья листается вбок (планшет, маленький ноутбук) */
+@container site (min-width:761px) and (max-width:1264px){
+  .roofs{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:560px}
+  .roofs::-webkit-scrollbar{display:none}
+  .roofs .roofline{display:none}
+  .roofs .panel,.roofs:hover .panel,.roofs .panel:hover{flex:0 0 calc(50% - 5px);scroll-snap-align:start}
+  .panel h2{font-size:min(30px,calc((50cqi - 5px - 44px) / 12.4))}
+}
+/* телефон: поля 18 px */
+@container site (max-width:760px){
+  .panel .chips{padding:16px 18px 0}
+  .panel .pin{padding:10px 18px 18px}
+  .panel h2{font-size:min(26px,calc((86cqi - 36px) / 12.4))}
+}
+/* телефоны до 420 px: карточка шире — видно краешек следующей (18 px), а адрес с ориентиром влезает в одну строку на 360–375 px и по-казахски */
+@container site (max-width:420px){
+  .panel{flex-basis:calc(100% - 28px)}
+  .panel h2{font-size:min(26px,calc((100cqi - 64px) / 12.4))}
+}
+/* до 360 px и на планшете 761–900 px казахская плашка срока не помещается и при 14 px: переносится ровно, по словам («Пайдалануға беру:» / «2027 ж. 3-тоқсан») */
+@container site (max-width:360px){.panel .tg{white-space:normal;text-wrap:balance}}
+@container site (min-width:761px) and (max-width:900px){.panel .tg{white-space:normal;text-wrap:balance}}
+/* до 340 px: карточки стоят одна под другой во всю ширину, поля 12 px */
+@container site (max-width:340px){
+  .roofs{flex-direction:column;height:auto;overflow:visible;scroll-snap-type:none;margin-inline:0;padding-inline:0;gap:12px}
+  .roofs .panel,.roofs:hover .panel,.roofs .panel:hover{flex:none;width:100%}
+  .panel>img{flex:none;aspect-ratio:16/10}
+  .panel .chips{padding:12px 12px 0}
+  .panel .pin{padding:10px 12px 12px}
+  .panel h2{font-size:calc((100cqi - 24px) / 12.4)}
+}
+/* фото на одном уровне (владелица, 04.12.2026: «можно ли на одном уровне фото?»): ряд — сетка, у карточек общие строки
+   «фото / плашки / текст». Высота плашек — по карточке, где их больше; плашки прижаты к названию, лишний воздух — над ними, под фото */
+@container site (min-width:341px){
+  .roofs{display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:10px;row-gap:0}
+  .roofs .panel{grid-row:1 / span 3;display:grid;grid-template-rows:subgrid;row-gap:0}
+  .panel>img{height:100%;min-height:0}
+  .panel .chips{align-content:end}
+}
+@container site (min-width:761px) and (max-width:1264px){.roofs{grid-auto-columns:calc(50% - 5px)}}
+@container site (min-width:421px) and (max-width:760px){.roofs{grid-auto-columns:86%}}
+@container site (min-width:341px) and (max-width:420px){.roofs{grid-auto-columns:calc(100% - 28px)}}
+/* плашки у всех трёх в две строки — последняя плашка всегда с новой строки (Life и Plaza: «Комфорт+ / Сдача…», Eco Park: «Комфорт+ Дом построен / Последняя квартира»).
+   Иначе у карточек с одной строкой плашек под фото оставался пустой просвет */
+.panel .chips::before{content:"";flex-basis:100%;order:1;height:0}
+/* отступ между строками плашек — снизу у каждой плашки, а не промежутком строк: пустая строка-разрыв не добавляет лишних 6 px */
+.panel .chips{row-gap:0}
+.panel .chips>.tg{margin-bottom:6px}
+/* последняя видимая: плашки акций (.tg-pay) скрыты и не считаются */
+.panel .chips>.tg:not(.tg-pay):not(:first-child):not(:has(~ .tg:not(.tg-pay))){order:2}
+/* планшет 761–900 px: карточка 60% ряда (видно одну целиком и часть следующей) — при половине ряда плашки Eco Park вставали в три строки */
+@container site (min-width:761px) and (max-width:900px){
+  .roofs{grid-auto-columns:60%}
+  .panel h2{font-size:min(30px,calc((60cqi - 44px) / 12.4))}
+}
