@@ -606,6 +606,8 @@
     // карточки «Наших проектов»: адреса стоят рядом — у всех один размер, по самому длинному
     { const ps = [...main.querySelectorAll('.panel .addr')].filter(shown); if (ps.length > 1) { const f = Math.min(...ps.map(x => parseFloat(getComputedStyle(x).fontSize))); set(ps.filter(x => parseFloat(getComputedStyle(x).fontSize) > f), f); } }
     for (const b of main.querySelectorAll('.fx-tags, .panel .chips')) if (ok(b)) fitTags(b);
+    // «Почему Baqyt»: названия плиток (кроме крупной) — в одну строку, размер один у всех, до 14 px
+    { const bs = [...main.querySelectorAll('.bento .bt:not(.w2.h2) b')].filter(shown); if (bs.some(x => lines(x) > 1)) fitAll(bs, 14); }
     // плашки «Наших проектов»: у всех трёх карточек один размер, значки прячутся у всех сразу
     { const cs = [...main.querySelectorAll('.panel .chips')].filter(shown); if (cs.some(c => c.classList.contains('fx-noicon'))) cs.forEach(c => c.classList.add('fx-noicon'));
       const ts = cs.flatMap(c => [...c.children].filter(shown)); if (ts.length > 1) { const f = Math.min(...ts.map(t => parseFloat(getComputedStyle(t).fontSize))); set(ts.filter(t => parseFloat(getComputedStyle(t).fontSize) > f), f); } }
