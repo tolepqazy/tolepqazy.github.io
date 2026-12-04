@@ -1,4 +1,4 @@
-# Перенос адресов старого сайта baqytgroup.kz (сборка 2026-12-03). Формат Netlify / Cloudflare Pages.
+# Перенос адресов старого сайта baqytgroup.kz (сборка 2026-12-04). Формат Netlify / Cloudflare Pages.
 /marketplace /kvartiry/ 301
 /360 /zhk/ 301
 /about /o-kompanii/ 301
@@ -33,7 +33,7 @@
 /property/7071252 /parking/ 301
 /property/7071253 /parking/ 301
 /property/7071254 /parking/ 301
-/property/7071255 /parking/ 301
+/property/7071255 /kvartiry/ 301
 /property/7071256 /parking/ 301
 /property/7071257 /parking/ 301
 /property/7071258 /parking/ 301
@@ -219,7 +219,7 @@
 /property/7235012 /kladovye/ 301
 /property/7235024 /kladovye/ 301
 /property/7235021 /kladovye/ 301
-/property/7235020 /kladovye/ 301
+/property/7235020 /kvartiry/ 301
 /property/7235016 /kvartiry/ 301
 /property/7235014 /kladovye/ 301
 /property/7235026 /kladovye/ 301
