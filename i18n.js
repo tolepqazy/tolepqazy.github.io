@@ -21,7 +21,10 @@
     const t = (window.BQ_KZ || {})[k];
     if (t == null) { missing.add(k); return null; }
     const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0];
-    return lead + t.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? '') + trail;
+    // числа подставляем в том виде, как они стоят в русском тексте: с неразрывными пробелами внутри («440 000» не рвётся на две строки) (04.12.2026)
+    const orig = s.match(/\d+(?:[\s\u00a0\u202f\u2009]\d{3})*(?:[.,]\d+)?/g) || [], same = orig.length === nums.length && orig.every((x, i) => x.replace(/\D/g, '') === nums[i].replace(/\D/g, ''));
+    const num = i => same ? orig[i].replace(/[\s\u2009]/g, '\u202f') : nums[i];
+    return lead + t.replace(/\{(\d+)\}/g, (_, i) => nums[i] == null ? '' : num(+i)) + trail;
   }
 
   const RU = new WeakMap();   // текстовый узел → русский оригинал

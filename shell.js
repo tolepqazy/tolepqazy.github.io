@@ -280,7 +280,7 @@
         <div class="rows">
           <div>${icon(stt.k === 'done' ? 'key' : 'clock')}${stt.k === 'done' ? 'Готовность' : 'Срок сдачи'}<b>${stt.t.replace('Сдача: ', '')}</b></div>
           <div>${icon('tag')}Цена за м²<b class="${d <= -1 ? 'good' : ''}">${d <= -1 ? `на ${-d}% ниже средней` : d >= 1 ? `на ${d}% выше средней` : 'средняя по ЖК'}</b></div>
-          <div>${icon('layers')}Такая планировка<b>${same > 1 ? `ещё ${same - 1}` : 'одна'}</b></div>
+          <div>${icon('layers')}Такая планировка<b class="c-same">${same > 1 ? `ещё ${same - 1}` : 'одна'}</b></div>
           <div>${icon('building')}Подъезд и квартира<b>${f.e} · № ${f.n}</b></div>
         </div>
         <div class="acts"><button class="kb pri" data-book="${f.id}">${icon('key')}Забронировать</button><button class="kb ic" data-cmp="${f.id}" aria-pressed="${K.cmp.has(f.id)}" aria-label="Сравнить" title="Сравнить">${icon('compare')}</button><button class="kb ic" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
@@ -288,6 +288,7 @@
   }
   // клики, правая кнопка и долгое нажатие на карточках
   let suppress = false;
+  const deskTab = () => !isPhone() && matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches;
   function bindGrid(grid, opts = {}) {
     grid.addEventListener('click', e => {
       if (e.target.closest('[data-call]') || suppress) return;
@@ -295,7 +296,8 @@
       const h = e.target.closest('[data-fav]'); if (h) { favToggle(+h.dataset.fav); return; }
       const cm = e.target.closest('[data-cmp]'); if (cm) { const on = K.cmpToggle(+cm.dataset.cmp); toast(on ? 'Добавили к сравнению' : 'Убрали из сравнения'); return; }
       const bk = e.target.closest('[data-book]'); if (bk) { K.form('book', byId(bk.dataset.book)); return; }
-      const c = e.target.closest('.card'); if (c) openFlat(+c.dataset.id);
+      // в каталоге на компьютере квартира открывается в новой вкладке — подбор остаётся на месте (как у Самолёта и Брусники)
+      const c = e.target.closest('.card'); if (c) { const id = +c.dataset.id; if ((opts.newTab && deskTab()) || e.metaKey || e.ctrlKey) { window.open(R.url('flat.html#flat-' + id), '_blank', 'noopener'); return; } openFlat(id); }
     });
     grid.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('card')) openFlat(+e.target.dataset.id); });
     grid.addEventListener('contextmenu', e => { const c = e.target.closest('.card'); if (!c) return; e.preventDefault(); openCtx(+c.dataset.id, e.clientX, e.clientY, opts.similar); });

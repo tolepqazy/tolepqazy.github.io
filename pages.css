@@ -3019,3 +3019,115 @@ main[data-page="project"]{padding-bottom:84px}
 /* телефоны до 380 px: фото в строке 56 × 56 — тексту на 16 px больше места; до 340 px заголовок крупной плитки 17 px — «Закрытый двор без машин» в одну строку */
 @container site (max-width:380px){.bt img{width:56px;height:56px}}
 @container site (max-width:340px){.bt.w2.h2 b{font-size:17px}}
+/* ---------- страница квартиры: та же планировка на других этажах, «Поделиться», PDF-лист (04.12.2026, взято у Брусники, Самолёта и BI) ---------- */
+.fx-top .fx-pdf{margin-left:auto;padding:10px 14px;border-radius:12px;font-size:15px}
+.fx-top .fx-pdf .i{width:18px;height:18px}
+.fx-side{position:relative}
+/* «3 из 9 ⌄» — кнопка того же размера и цвета, что соседние цифры; стрелка показывает, что этаж можно сменить */
+.fx-flb{display:inline-flex;align-items:center;gap:4px;margin:0 0 0 -6px;padding:0 6px;border:0;border-radius:8px;background:none;font:inherit;color:inherit;cursor:pointer;transition:background .2s ease-out,transform .15s ease-out}
+.fx-flb .i{width:18px;height:18px;color:var(--brand);transition:transform .2s ease-out}
+.fx-flb:hover,.fx-flb[aria-expanded="true"]{background:var(--soft)}
+.fx-flb:active{transform:scale(.97)}
+.fx-flb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.fx-flb[aria-expanded="true"] .i{transform:rotate(180deg)}
+/* выпадающая панель: растёт от своей кнопки; радиус строк = 18 − 8 */
+.kdrop{position:absolute;z-index:30;width:min(380px,100%);background:#fff;border-radius:18px;padding:8px;box-shadow:0 0 0 1px var(--line),0 18px 40px -18px rgba(18,18,22,.3);opacity:0;transform:scale(.95);transition:opacity .2s ease-out,transform .2s ease-out}
+.kdrop.on{opacity:1;transform:none}
+.kdrop-h{display:flex;flex-direction:column;gap:2px;padding:8px 10px 10px}
+.kdrop-h b{font-size:16px;line-height:1.3}
+.kdrop-h small{font-size:14px;color:var(--mute)}
+.kdrop .flr{max-height:min(380px,55vh);overflow:auto;overscroll-behavior:contain}
+.flr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.flr-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;color:var(--ink);text-decoration:none;transition:background .2s ease-out,transform .15s ease-out}
+a.flr-r:hover{background:var(--surface)}
+a.flr-r:active{transform:scale(.98)}
+a.flr-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.flr-r.cur{background:var(--brand-l)}
+.flr-f,.flr-p{display:flex;flex-direction:column;gap:2px;min-width:0}
+.flr-p{align-items:flex-end;text-align:right}
+.flr b{font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flr small{font-size:14px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.flr small.good{color:#137A4B}
+.flr-r.cur .flr-p small{color:var(--brand-d);font-weight:600}
+/* «Поделиться» на компьютере: три пункта */
+.kdrop-sh{width:240px}
+.kdrop-m{display:flex;flex-direction:column;gap:2px}
+.kdrop-m>*{display:flex;align-items:center;gap:10px;padding:11px 10px;border:0;border-radius:10px;background:none;font:500 15px/1.2 var(--body);color:var(--ink);text-decoration:none;text-align:left;cursor:pointer;transition:background .2s ease-out,transform .15s ease-out}
+.kdrop-m>*:hover{background:var(--surface)}
+.kdrop-m>*:active{transform:scale(.97)}
+.kdrop-m>*:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.kdrop-m .i{width:20px;height:20px;color:var(--brand);flex:none}
+/* «Такая планировка ещё в N квартирах» — раскрывается списком этажей */
+details.fx-same{display:block}
+.fx-same summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;border-radius:10px;transition:color .2s ease-out}
+.fx-same summary::-webkit-details-marker{display:none}
+.fx-same summary .i{color:var(--brand);flex:none}
+.fx-same summary:hover{color:var(--ink)}
+.fx-same summary:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.fx-same .fx-same-c{margin-left:auto;transition:transform .2s ease-out}
+.fx-same[open] .fx-same-c{transform:rotate(180deg)}
+.fx-same .flr{margin-top:10px;padding:6px;background:var(--surface);border-radius:16px;max-height:372px;overflow:auto;overscroll-behavior:contain}
+.fx-ex .lnk{margin-left:auto;flex:none;font-size:14px}
+@media (prefers-reduced-motion:reduce){.kdrop,.fx-flb .i,.fx-same .fx-same-c{transition:none}}
+/* квартирный лист: на экране не виден; при печати (кнопка «PDF-лист» или ⌘P) печатается только он, на один лист A4 */
+.psheet{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html.has-pr body>*:not(.psheet){display:none!important}
+  html.has-pr,html.has-pr body{background:#fff!important}
+  html.has-pr .psheet{display:block;color:#121216;font:14px/1.4 var(--body);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ps-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;border-bottom:1px solid #E4E4E9}
+  .ps-h img{height:12mm}
+  .ps-h div{display:flex;flex-direction:column;align-items:flex-end;gap:1mm}
+  .ps-h b{font-size:16px}
+  .ps-h span{color:#6B6B75}
+  .psheet .ps-h{font:500 26px/1.15 var(--disp);letter-spacing:-.02em;margin:5mm 0 1.5mm}
+  .ps-zk{margin:0;color:#3E3E46}
+  .ps-main{display:grid;grid-template-columns:minmax(0,1fr) 60mm;gap:6mm;margin-top:5mm;align-items:start}
+  .ps-plan{margin:0;height:86mm;display:flex;align-items:center;justify-content:center;border:1px solid #E4E4E9;border-radius:4mm}
+  .ps-plan img{max-width:96%;max-height:82mm;object-fit:contain}
+  .ps-dl{margin:0}
+  .ps-dl div{display:flex;justify-content:space-between;gap:3mm;padding:2mm 0;border-bottom:1px dashed #E4E4E9}
+  .ps-dl dt{color:#6B6B75}
+  .ps-dl dd{margin:0;font-weight:600;text-align:right}
+  .ps-money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6mm;margin-top:5mm;padding:4mm 0;border-top:1px solid #E4E4E9;border-bottom:1px solid #E4E4E9}
+  .ps-money div{display:flex;flex-direction:column;gap:1mm}
+  .ps-money small,.ps-fl>small,.ps-notes small{color:#6B6B75}
+  .ps-money b{font-size:22px;font-weight:600}
+  .ps-money span{color:#3E3E46}
+  .ps-money em{font-style:normal;white-space:nowrap}
+  .ps-fl{margin-top:4mm}
+  .ps-fl .fp{padding:2mm 0 0}
+  .ps-fl .fp-cell{min-height:13mm;padding:2mm 2.5mm;border-radius:2mm}
+  .ps-fl .fp-cell b{font-size:14px}
+  .ps-fl .fp-cell span,.ps-fl .fp-cell small{font-size:12px}
+  .ps-fl .fp-cell.cur{background:#7F42E1;color:#fff}
+  .ps-fl .fp-hall{margin-top:1.5mm;padding:2mm;background:#F5F5F7;font-size:12px}
+  .ps-notes{margin-top:4mm}
+  .ps-notes i{display:block;height:6.5mm;border-bottom:1px solid #E4E4E9}
+  .ps-f{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;margin-top:4mm;break-inside:avoid}
+  .ps-f>div:first-child{display:flex;flex-direction:column;gap:1mm}
+  .ps-f small{color:#6B6B75;font-size:12px;margin-top:1mm}
+  .ps-q{display:flex;flex-direction:column;align-items:center;gap:1mm;flex:none}
+  .ps-q svg{width:26mm;height:26mm}
+}
+/* подбор без тупиков: вариант, который дал бы 0 квартир, — бледный и не нажимается (04.12.2026, как у Самолёта и Брусники) */
+.seg button:disabled,.multi button:disabled,.chipset button:disabled{color:var(--mute);opacity:.45;cursor:not-allowed}
+.multi button:disabled:hover,.chipset button:disabled:hover{background:var(--soft)}
+.multi button:disabled:active,.chipset button:disabled:active{transform:none}
+#cntG{color:var(--mute)}
+/* режим «По планировкам»: под характеристиками — сколько таких квартир и на каких этажах */
+.card .grpn{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;line-height:1.3;color:var(--ink2)}
+.card .grpn .i{width:16px;height:16px;color:var(--brand);flex-shrink:0}
+.card .grpn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* телефон: «Подбор» — по ширине надписи, сортировка — на остаток строки, чтобы её варианты не обрезались (рус и каз);
+   на экранах уже 400 px обе — во всю ширину, каждая своей строкой */
+@container site (max-width:760px){
+  .fl-main .rbar #openF{flex:0 0 auto;padding-inline:16px}
+  .fl-main .rbar #sort{flex:1 1 0;min-width:0;padding-left:12px;padding-right:32px;background-position:right 12px center}
+}
+@container site (max-width:400px){
+  .fl-main .rbar #openF,.fl-main .rbar #sort{flex:1 1 100%}
+}
+/* телефон: «Посмотреть» — под текстом про машиноместа, с отступом как у текста (значок 20 + промежуток 10) */
+@container site (max-width:760px){.fx-ex{flex-wrap:wrap}.fx-ex>span{flex:1 1 0;min-width:0}.fx-ex .lnk{margin-left:30px;flex-basis:100%}}

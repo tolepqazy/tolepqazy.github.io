@@ -102,6 +102,7 @@
   }
   function filtered() {
     const L = FL.filter(matchF);
+    if (st.sort === 'plan') return L.sort((x, y) => x.p - y.p);
     if (st.sort === 'mix') { const g = {}; L.sort((x, y) => x.p - y.p).forEach(f => (g[f.b + Math.min(f.r, 4)] ||= []).push(f)); const keys = ORDER.flatMap(b => [1, 2, 3, 4].map(r => b + r)).filter(k => g[k]), out = []; while (out.length < L.length) for (const k of keys) if (g[k].length) out.push(g[k].shift()); return out; }
     const k = st.sort.replace('-', ''), dir = st.sort[0] === '-' ? -1 : 1, key = { price: 'p', area: 'a', floor: 'fl', m2: 'm2' }[k];
     return L.sort((x, y) => (x[key] - y[key]) * dir || x.p - y.p);
@@ -161,28 +162,49 @@
     if (['done', 'build'].includes(u.get('ready'))) st.ready = u.get('ready');
     if (['mort', 'inst'].includes(u.get('pay'))) st.pay = u.get('pay');
     st.near = list(u.get('near'), x => NEAR.some(n => n[0] === x)); st.has = list(u.get('has'), x => x in HAS);
-    if (/^-?(price|area|floor|m2)$/.test(u.get('sort') || '')) st.sort = u.get('sort');
+    if (/^(-?(price|area|floor|m2)|plan)$/.test(u.get('sort') || '')) st.sort = u.get('sort');
     syncAll(); return true;
   }
+  const G = new Map();
+  function byPlan(L) { G.clear(); const out = []; for (const f of L) { const k = K.planKey(f), g = G.get(k); if (g) { g.n++; g.lo = Math.min(g.lo, f.fl); g.hi = Math.max(g.hi, f.fl); } else { G.set(k, { n: 1, lo: f.fl, hi: f.fl }); out.push(f); } } return out; }
+  // в карточке группы — сколько таких квартир и на каких этажах (строка под характеристиками, видна и на компьютере)
+  function markGroups(g) { $$('.card', g).forEach(c => { const f = byId(+c.dataset.id), x = f && G.get(K.planKey(f)), sp = $('.spec', c); if (!x || !sp || $('.grpn', c)) return; const t = x.n > 1 ? `${x.n} ${plural(x.n, 'квартира', 'квартиры', 'квартир')}, ${x.lo === x.hi ? x.lo + ' этаж' : `этажи ${x.lo}–${x.hi}`}` : 'Одна в продаже'; sp.insertAdjacentHTML('afterend', `<div class="grpn">${icon('layers')}<span>${t}</span></div>`); const b = $('.c-same', c); if (b) b.textContent = x.n > 1 ? `ещё ${x.n - 1}` : 'одна'; }); }
+  /* подбор без тупиков: вариант, с которым не останется ни одной квартиры, сереет и не нажимается (выбранный можно снять всегда) */
+  function countWith(mod) { const keep = { zk: st.zk, rooms: st.rooms, ready: st.ready, pay: st.pay, near: st.near, has: st.has, notFirst: st.notFirst, notLast: st.notLast }; mod(); let n = 0; for (const f of FL) if (matchF(f)) n++; Object.assign(st, keep); return n; }
+  function avail() {
+    const off = (b, n, on) => { const dead = !n && !on; b.disabled = dead; if (dead) b.title = 'Нет квартир с этим условием'; else b.removeAttribute('title'); };
+    $$('#fZk button').forEach(b => off(b, countWith(() => { st.zk = b.dataset.v; }), st.zk === b.dataset.v));
+    $$('#fReady button').forEach(b => off(b, countWith(() => { st.ready = b.dataset.v; }), st.ready === b.dataset.v));
+    $$('#fPay button').forEach(b => off(b, countWith(() => { st.pay = b.dataset.v; }), st.pay === b.dataset.v));
+    $$('#fRooms button').forEach(b => { const r = +b.dataset.r; off(b, countWith(() => { st.rooms = new Set([r]); }), st.rooms.has(r)); });
+    $$('#fNear button').forEach(b => { const k = b.dataset.k; off(b, countWith(() => { st.near = new Set([...st.near, k]); }), st.near.has(k)); });
+    $$('#fHas button').forEach(b => { const k = b.dataset.k; off(b, countWith(() => { st.has = new Set([...st.has, k]); }), st.has.has(k)); });
+    $$('#fFloorX button').forEach(b => { const k = b.dataset.k; off(b, countWith(() => { st[k] = true; }), !!st[k]); });
+  }
+  const deskTab = () => !isPhone() && matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches;
   let applyT; function apply() { clearTimeout(applyT); applyT = setTimeout(() => { st.limit = 12; render(); }, 40); }
   let list = [], shownN = -1;
   function render(append) {
-    list = filtered(); const n = list.length, cnt = $('#cnt');
+    list = filtered(); const n = list.length, cnt = $('#cnt'), cards = st.sort === 'plan' ? byPlan(list) : list;
     if (n !== shownN) { cnt.textContent = n; cnt.classList.remove('flip'); void cnt.offsetWidth; cnt.classList.add('flip'); shownN = n; }
     $('#cntW').textContent = plural(n, 'квартира', 'квартиры', 'квартир');
+    $('#cntG').textContent = st.sort === 'plan' && n ? `· ${cards.length} ${plural(cards.length, 'планировка', 'планировки', 'планировок')}` : '';
     $('#showN').innerHTML = n ? `${icon('search')}Показать ${n} ${plural(n, 'квартиру', 'квартиры', 'квартир')}` : 'Ничего не найдено'; $('#showN').disabled = !n;
     const ac = activeChips(); $('#fN').textContent = ac.length ? ' · ' + ac.length : '';
     $('#chipsOn').innerHTML = ac.length ? ac.map(([k, t]) => `<button class="tg" data-drop="${k}">${t}${icon('close')}</button>`).join('') + `<button class="lnk" data-drop="*">Сбросить всё</button>` : '';
     const g = $('#grid'), from = append ? $$('.card', g).length : 0; g.classList.toggle('ai-on', !!st.ai);
     if (!append) g.innerHTML = '';
     if (!n) g.innerHTML = `<div class="empty">Таких квартир сейчас нет. Уберите одно условие или <button class="kb" data-call style="margin-left:6px">${icon('phone')}оставьте заявку</button></div>`;
-    else g.insertAdjacentHTML('beforeend', list.slice(from, st.limit).map((f, i) => S_.card(f, i, score(f))).join(''));
-    const left = n - Math.min(st.limit, n); $('#more').hidden = left <= 0; $('#more').lastChild.textContent = `Показать ещё ${Math.min(12, left)} из ${left}`;
+    else g.insertAdjacentHTML('beforeend', cards.slice(from, st.limit).map((f, i) => S_.card(f, i, score(f))).join(''));
+    if (st.sort === 'plan') markGroups(g);
+    if (deskTab()) $$('.price a', g).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    avail();
+    const left = cards.length - Math.min(st.limit, cards.length); $('#more').hidden = left <= 0; $('#more').lastChild.textContent = `Показать ещё ${Math.min(12, left)} из ${left}`;
     qz.count(n);
     if (!append) writeURL();
     if (!$('#chessV').hidden) renderChess();
   }
-  S_.bindGrid($('#grid'), { similar: f => { resetF(); st.zk = f.b; st.rooms = new Set([Math.min(f.r, 4)]); syncAll(); render(); S_.scrollToEl($('.rbar')); } });
+  S_.bindGrid($('#grid'), { newTab: true, similar: f => { resetF(); st.zk = f.b; st.rooms = new Set([Math.min(f.r, 4)]); syncAll(); render(); S_.scrollToEl($('.rbar')); } });
 
   /* квиз: каждый ответ сразу настраивает фильтр, счётчик живой */
   const Q = [
