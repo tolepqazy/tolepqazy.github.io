@@ -235,6 +235,21 @@
           const x = 50 + kmX(P[i].l[3]) / span * 100, y = 50 + kmY(P[i].l[2]) / spanY * 100, on = sel.has(P[i].c) && x > 2 && x < 98 && y > 4 && y < 96;
           pn.style.left = x + '%'; pn.style.top = y + '%'; pn.classList.toggle('on', on); pn.classList.toggle('lb', on && (nearest.has(i) || i === act)); pn.classList.toggle('act', i === act); pn.classList.toggle('l', x > 64);
         });
+        /* подписи не наезжают друг на друга, на дом и на значки (05.12.2026, проверка сайта на телефоне):
+           считаем по конечным координатам (точки едут с анимацией), ближние и выбранная — первыми */
+        { const mr = map.getBoundingClientRect(), box = r => ({ l: r.left - mr.left, t: r.top - mr.top, r: r.right - mr.left, b: r.bottom - mr.top });
+          const at = i => [parseFloat(pins[i].style.left) / 100 * W, parseFloat(pins[i].style.top) / 100 * H];
+          const on = pins.map((pn, i) => i).filter(i => pins[i].classList.contains('on'));
+          const busy = [box(q('.nm-home', el).getBoundingClientRect())]; const hb = q('.nm-home b', el); if (hb) busy.push(box(hb.getBoundingClientRect())); ['.nm-zoom', '.osm-c'].forEach(c => { const z = q(c, el); if (z) busy.push(box(z.getBoundingClientRect())); });
+          on.forEach(i => { const [x, y] = at(i); busy.push({ l: x - 16, t: y - 16, r: x + 16, b: y + 16, own: i }); });
+          const hit = (a, k) => a.l < k.r + 3 && a.r > k.l - 3 && a.t < k.b + 2 && a.b > k.t - 2;
+          on.filter(i => pins[i].classList.contains('lb')).sort((a, b) => (b === act) - (a === act) || P[a].km - P[b].km).forEach(i => {
+            const e = q('em', pins[i]), [x, y] = at(i), w = e.offsetWidth, h = e.offsetHeight, L = pins[i].classList.contains('l');
+            const r = { l: L ? x + 15 - 38 - w : x - 15 + 38, t: y - h / 2 };
+            r.r = r.l + w; r.b = r.t + h;
+            const out = r.l < 2 || r.r > W - 2 || r.t < 2 || r.b > H - 2;
+            if (i !== act && (out || busy.some(k => k.own !== i && hit(r, k)))) pins[i].classList.remove('lb'); else busy.push(r);
+          }); }
         q('.nm-svg', el).setAttribute('viewBox', `0 0 ${W} ${H}`);
         if (act >= 0 && sel.has(P[act].c)) { const p = pins[act]; line.setAttribute('x1', W / 2); line.setAttribute('y1', H / 2); line.setAttribute('x2', parseFloat(p.style.left) / 100 * W); line.setAttribute('y2', parseFloat(p.style.top) / 100 * H); line.classList.add('on'); } else line.classList.remove('on');
         q('.nm-list', el).innerHTML = vis.slice().sort((x, y) => P[x].km - P[y].km).slice(0, 9).map(i => { const p = P[i]; return `<button type="button" class="nm-r c-${p.c} ${i === act ? 'on' : ''}" data-p="${i}"><i>${icon(p.l[4])}</i><span><b>${p.l[1]}</b><small>${NCN[p.c]} · ${p.km.toFixed(1).replace('.', ',')} км</small></span><em class="num">${carMin(p.km)} мин</em></button>`; }).join('') || `<p class="nm-none">${icon('info')}Выберите, что показать на карте</p>`;
@@ -589,6 +604,7 @@
   function mountFlat(root, f, api) {
     seenAdd(f.id);
     root.innerHTML = flatHTML(f, api.isFav(f.id));
+    root.querySelectorAll('.fx-pane[data-pane="plan"] > img').forEach(fitPlan); /* 05.12.2026: на телефоне планировка была мелкой, с пустым полем вокруг */
     mountNear(root);
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
     $$('[data-tab]').forEach(b => b.onclick = () => { $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); $$('[data-pane]').forEach(p => p.classList.toggle('on', p.dataset.pane === b.dataset.tab)); });

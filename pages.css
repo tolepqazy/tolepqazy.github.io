@@ -3388,3 +3388,66 @@ details.fx-same{display:block}
 @media (prefers-reduced-motion:reduce){.kcall button,.kcall-s .km-days button,.kcall-h button{transition:none}}
 /* PDF-лист готовится (ждём картинки): кнопка занята, повторно не нажимается */
 .kb[aria-busy="true"]{cursor:progress;opacity:.7}
+
+/* Проверка всего сайта на телефоне (05.12.2026): правило «текст поверх фото не класть» и ровные края */
+/* карточки проектов на главной: на телефоне плашки «Комфорт+», «Сдача…» — под адресом, а не на фото.
+   На компьютере пока на фото: под адресом они встают столбиком и сбивают названия по высоте (решить отдельно) */
+.pc .pb .chips.pc-tg{display:none}
+@container site (max-width:760px){.pc .pimg .chips{display:none}.pc .pb .chips.pc-tg{display:flex}}
+.pc .pb .chips.pc-tg{position:static;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.pc .pb .chips.pc-tg .tg,.pc .pb .chips.pc-tg .tg-cls{background:var(--bg);color:var(--ink)}
+.pc .pb .chips.pc-tg .tg-hot{background:#FFE9D6;color:#9A4A00}
+/* галерея ЖК: подписи на фото убраны — раздел и так подписан заголовком */
+.gi-c{display:none!important}
+/* «Приезжайте посмотреть»: плашка с названием ЖК лежала на фото и наезжала на вставленный снимок */
+.vis-tag{display:none}
+/* уведомление над списком помещений — без бежевого фона (запрет владелицы) */
+.xnote{background:var(--bg);color:var(--ink2)}
+.xnote .i{color:var(--brand)}
+@container site (max-width:760px){
+  /* подвал: контакты на всю ширину, адрес в одну строку */
+  .fgrid>div:last-child{grid-column:1 / -1}
+  .fgrid>div:last-child a[href*="2gis"]{white-space:nowrap}
+  /* «Под домом и на первом этаже»: первая карточка с того же края, что и заголовок */
+  .under{scroll-padding-inline:22px}
+  /* переключатель «Паркинг / Кладовые / Коммерция» — в границах страницы */
+  #xtabs.tabsx.slide{margin-inline:0;max-width:100%}
+  #xtabs.tabsx.slide button{padding-inline:10px}
+  /* сортировка на «Помещениях» не обрезается */
+  .xm .rbar>.kb,.xm .rbar>.sort{flex:1 1 0;min-width:0}
+  .xm .rbar>.sort{padding-left:12px;padding-right:30px;background-position:right 12px center}
+}
+/* планировка в карточке квартиры увеличивается скриптом fitPlan — лишнее не вылезает */
+.fx-pane[data-pane="plan"]{overflow:hidden}
+/* карточки соцсетей: текст занимает всё место, стрелка у правого края у всех одинаково */
+.so>div{flex:1;min-width:0}
+/* подсказка на карте ЖК — одной плашкой, даже если перенеслась */
+.maphint span{display:inline-block}
+/* график платежа: легенда «долг · проценты» не рвётся */
+.gchart .gh{flex-wrap:wrap;gap:2px 12px}
+.gchart .gh>span:last-child{white-space:nowrap}
+@container site (max-width:760px){
+  /* «Отдел продаж» в карточке квартиры: кнопка WhatsApp под текстом, часы не сжимаются в столбик */
+  .fx-mgr{flex-wrap:wrap}
+  .fx-mgr .kb{flex:1 1 100%;margin-left:30px}
+  /* «О жилом комплексе» на телефоне: карточка шире, описание не столбиком в 6 строк */
+  .zkt-t button{flex-basis:86%}
+  /* программы ипотеки: название шире, ставка не отжимает его в 3 строки */
+  .pg-h{gap:12px}
+  /* страница ЖК: цифры под заголовком — столбиком, каждая в свою строку */
+  .pgh .hero-meta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@container site (max-width:760px){
+  /* переключатель помещений: пункты заполняют ряд, справа нет пустого хвоста */
+  #xtabs.tabsx.slide button{flex:1 1 auto;justify-content:center}
+  /* «Все программы рядом»: ставка «10,5–14,5%» в одну строку */
+  .mcmp td:nth-child(2){white-space:nowrap}
+}
+@container site (max-width:760px){
+  /* вкладки галереи ЖК: на телефоне не прячутся за краем рамки, а переносятся плашками */
+  .gtabs{flex-wrap:wrap;overflow:visible;background:none;box-shadow:none;padding:0;gap:6px}
+  .gtabs button{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:9px 13px}
+  .gtabs button[aria-pressed="true"]{box-shadow:none}
+}
+/* «Другие дома Baqyt»: миниатюры одного размера, названия начинаются с одного края */
+.zo img{flex:none}

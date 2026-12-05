@@ -139,7 +139,7 @@
     const z = ZK[b], s = ST[b];
     return `<div class="pc" data-go="project.html#${b}" tabindex="0">
       <div class="pimg"><img src="${PHOTO[b]}" alt="${z.name}" loading="lazy"><div class="chips">${tagHTML(b)}</div></div>
-      <div class="pb"><h3>${{ life: 'Alatau Life', plaza: 'Alatau Plaza Residence', eco: 'Alatau Eco Park' }[b]}</h3><div class="addr">${icon('pin')}${z.addr}</div>
+      <div class="pb"><h3>${{ life: 'Alatau Life', plaza: 'Alatau Plaza Residence', eco: 'Alatau Eco Park' }[b]}</h3><div class="addr">${icon('pin')}${z.addr}</div><div class="chips pc-tg">${tagHTML(b)}</div>
         <div class="sum num"><span>от ${area(s.amin)} м²</span><em>${kv(s.n)}</em><b>от ${mln(s.min)} ₸</b></div>
         <div class="tbl"><table class="num"><caption>${kv(s.n)} <span>в продаже</span></caption>${s.rows.map(([r, x]) => `<tr><td>${r === 0 ? 'Студия' : r >= 4 ? '4+ комн.' : r + '-комн.'}<small>от ${area(x.a)} м²</small></td><td><b>от ${mln(x.p)} ₸</b></td></tr>`).join('')}</table>
         <div class="pbtn"><a class="kb ic" href="project.html#${b}" aria-label="О комплексе" title="О комплексе">${icon('building')}</a><a class="kb" href="flats.html#zk-${b}">${icon('arrow')}Квартиры</a></div></div>
