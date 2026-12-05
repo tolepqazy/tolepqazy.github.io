@@ -3451,3 +3451,32 @@ details.fx-same{display:block}
 }
 /* «Другие дома Baqyt»: миниатюры одного размера, названия начинаются с одного края */
 .zo img{flex:none}
+
+/* Проверка всего сайта на компьютере (06.12.2026) */
+@container site (min-width:761px){
+  /* страница квартиры — по тем же полям, что шапка и подвал; кнопка ИИ больше не лежит на правой колонке */
+  .fxp .fx{max-width:none;padding-inline:max(clamp(28px,11.1vw,160px),calc((100% - 1200px) / 2))}
+  /* подъезды на странице ЖК — переносятся, а не уходят за край */
+  .zents{flex-wrap:wrap;overflow:visible}
+  /* «Самые доступные»: этаж всегда второй строкой у всех карточек, ничего не обрезано */
+  #zFlats .card .spec{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px;white-space:nowrap}
+  #zFlats .card .spec i:nth-of-type(2){display:block;flex:0 0 100%;width:auto;height:0;margin:0;background:none}
+  /* программы ипотеки сверху — переносятся, последняя не обрезана */
+  .mtabs{flex-wrap:wrap;overflow:visible}
+  /* калькулятор на главной: кнопки по ширине надписи, «Квартиры до 30 млн ₸» целиком */
+  .calc2 .acts{display:flex;flex-wrap:wrap}
+  .calc2 .acts .kb{flex:1 1 auto;overflow:visible;text-overflow:clip}
+  /* «О компании»: четыре цифры в один ряд */
+  /* «Помещения»: факты столбиком — каждая цифра в свою строку, ряд не рвётся */
+  .xh-n{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  /* «Коммерция»: две кнопки не влезают в ряд — столбиком одной ширины, а не лесенкой */
+  .xh-t .xh-a{display:grid;grid-template-columns:max-content}
+  .xh-t .xh-a .kb{justify-content:center}
+  /* «Контакты»: фото по высоте колонки с адресами, без пустоты под ним */
+  .ct{align-items:stretch}
+  .ct-pic{aspect-ratio:auto;min-height:360px}
+}
+/* Баннер главной, компьютер (06.12.2026): значок у плашки «Комфорт+» был белым на белом — пустое место слева */
+.sv .lab.hot .i{color:var(--brand)}
+/* «О компании»: четыре цифры в один ряд — только где хватает ширины (на 768 подписи рвались вразнобой) */
+@container site (min-width:1000px){.hstats{flex-wrap:nowrap;justify-content:space-between;column-gap:20px}}
