@@ -3455,7 +3455,7 @@ details.fx-same{display:block}
 /* Проверка всего сайта на компьютере (06.12.2026) */
 @container site (min-width:761px){
   /* страница квартиры — по тем же полям, что шапка и подвал; кнопка ИИ больше не лежит на правой колонке */
-  .fxp .fx{max-width:none;padding-inline:max(clamp(28px,11.1vw,160px),calc((100% - 1200px) / 2))}
+  .fxp .fx{max-width:none;padding-inline:max(clamp(28px,calc(18.45vw - 106px),160px),calc((100% - 1200px) / 2))}
   /* подъезды на странице ЖК — переносятся, а не уходят за край */
   .zents{flex-wrap:wrap;overflow:visible}
   /* «Самые доступные»: этаж всегда второй строкой у всех карточек, ничего не обрезано */
@@ -3480,3 +3480,67 @@ details.fx-same{display:block}
 .sv .lab.hot .i{color:var(--brand)}
 /* «О компании»: четыре цифры в один ряд — только где хватает ширины (на 768 подписи рвались вразнобой) */
 @container site (min-width:1000px){.hstats{flex-wrap:nowrap;justify-content:space-between;column-gap:20px}}
+/* Проверка всего сайта на планшете (06.12.2026) */
+@container site (min-width:761px) and (max-width:1100px){
+  .fgrid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}            /* подвал: 5 узких колонок → 3, почта и значки соцсетей не вылезают */
+  .un b{font-size:16px}                                                          /* «Коммерция на первом этаже» в одну строку, как соседи */
+  .zpl-f{order:3;flex:1 1 100%}                                                  /* строка «этажи · цена · ипотека» под названием целиком, точки не уезжают в начало строк */
+  .mcmp{min-width:0}.mcmp th,.mcmp td{padding-inline:12px}                       /* таблица ипотеки помещается без прокрутки… */
+  .mcmp td:nth-child(4),.mcmp td:nth-child(5){white-space:nowrap}                /* …и «до 25 лет», «170 000 ₸/мес» не рвутся */
+  .soc{grid-template-columns:minmax(0,1fr)}                                      /* «О компании»: Instagram на всю ширину, без пустоты под фото… */
+  .socs{grid-template-rows:none;grid-template-columns:repeat(3,minmax(0,1fr))}   /* …TikTok, YouTube, WhatsApp — рядом под ним */
+  .so{flex-direction:column;align-items:flex-start;gap:12px;position:relative}
+  .so>.i{position:absolute;top:22px;right:22px}
+  .lq>div:has(> button:nth-child(4):last-child){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))} /* форма заявки: «до 25 … 60+» ровно в ширину карточки */
+  .l-in{grid-template-columns:minmax(0,1fr)}                                     /* имя и телефон — по строке, плейсхолдер телефона не обрезан */
+}
+@container site (min-width:761px){
+  .ct-a{display:grid;grid-template-columns:max-content max-content}             /* «Контакты»: кнопки рядом; если не влезут — ниже правило */
+}
+@container site (min-width:761px) and (max-width:900px){
+  .ct-a{grid-template-columns:max-content}.ct-a .kb{justify-content:center}     /* столбиком одной ширины, а не лесенкой */
+}
+@container site (min-width:761px){
+  .zkt-t{display:grid;grid-auto-rows:1fr}                                        /* вкладки «О ЖК» одной высоты — фото у активной не выше соседних */
+}
+/* Карта на «Наших проектах» (06.12.2026, планшет): подсказка не наезжает на подпись «© OpenStreetMap» — переносится, а не тянется под неё */
+.maphint{max-width:calc(100% - 190px)}
+.maphint span{display:inline-block;line-height:1.35}
+/* Таблица ипотеки на узком планшете (06.12.2026): шесть колонок без прокрутки — картинки у программ прячутся, отступы меньше */
+@container site (min-width:761px) and (max-width:900px){ .mc-n img{display:none} .mcmp th,.mcmp td{padding-inline:9px} }
+/* «О компании», планшет (06.12.2026): три соцсети в ряд рвут подписи на две строки (на казахском и на 1024) — здесь они друг под другом, каждая в одну строку */
+@container site (min-width:761px) and (max-width:1100px){
+  .socs{grid-template-columns:minmax(0,1fr)}
+  .so{flex-direction:row;align-items:center;gap:16px}
+}
+/* Планшет (06.12.2026): вкладки квартиры в один ряд, «Отдел продаж» не сжат кнопкой WhatsApp, карта ЖК на узком планшете — во всю ширину */
+@container site (min-width:761px) and (max-width:1100px){
+  .fx-tabs{flex-wrap:nowrap;gap:2px}
+  .fx-tabs>*{flex:1 1 auto;padding-inline:8px;gap:5px}
+  .fx-mgr{flex-wrap:wrap}
+  .fx-mgr .kb{flex:1 1 100%;margin-left:30px}
+}
+@container site (min-width:761px) and (max-width:900px){
+
+  .mapx{grid-template-columns:minmax(0,1fr)}
+}
+/* Карта на «Наших проектах» (06.12.2026): подсказка на самой карте наезжала на карточки ЖК; та же подсказка есть под картой — на карте только на телефоне */
+@container site (min-width:761px){ #mapA .maphint{display:none} }
+/* ЖК, планшет (06.12.2026): шесть фактов — две ровные строки по три, без одиночки во второй строке */
+@container site (min-width:761px) and (max-width:1100px){
+  .zd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .zd-facts>div:nth-child(3n+1){border-left:0;padding-left:0}
+}
+/* Планшет (06.12.2026): «Самые доступные» в ЖК и «Похожие квартиры» — по две карточки в ряд, четыре встают ровно 2×2, без одиночки */
+@container site (min-width:761px) and (max-width:1100px){
+  #zFlats.grid,.fx-sim{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Планшет (06.12.2026): две кнопки, которые не влезают в ряд, — столбиком одной ширины, а не лесенкой («Ипотека», «О компании») */
+@container site (min-width:761px) and (max-width:1100px){
+  .mp-cta,.ah-acts{display:grid;grid-template-columns:max-content;justify-content:start}
+  .mp-cta .kb,.ah-acts .kb{justify-content:center}
+}
+/* «О компании», 761–1300 px (06.12.2026): цифра над подписью, а не в одной строке — подписи не рвутся «купли- / продажи» */
+@container site (min-width:761px) and (max-width:1300px){ .hstats>div{display:grid;gap:4px} .hstats b{display:block} }
+@container site (min-width:761px) and (max-width:1300px){ .hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;row-gap:18px} }
+@container site (min-width:761px) and (max-width:999px){ .hstats{grid-template-columns:repeat(2,minmax(0,1fr))} }

@@ -10,7 +10,7 @@
       <h2>Отдел продаж и шоурум</h2>
       <dl class="ct-l">
         ${row('Адрес', `<a href="${map('Мәңгілік Ел 54')}" target="_blank" rel="noopener">пр-т Мәңгілік Ел, 54, НП&nbsp;9</a><small>Открыть в 2ГИС</small>`)}
-        ${row('Телефон', `<a class="ct-tel num" href="tel:+77008000016">+7 700 800 00 16</a>`)}
+        ${row('Телефон', `<a class="ct-tel num" href="tel:+77008000016">+7 700 800 00 16</a>`)}
         ${row('Часы работы', `Пн–Сб 10:00–20:00<br>Вс 11:00–16:00`)}
         ${row('WhatsApp', `<a href="https://wa.me/77008000016" target="_blank" rel="noopener">Написать в WhatsApp</a>`)}
         ${row('Почта', `<a href="mailto:info@baqytgroup.kz">info@baqytgroup.kz</a>`)}

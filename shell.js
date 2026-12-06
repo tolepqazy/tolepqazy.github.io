@@ -61,7 +61,7 @@
       ${[['projects', 'Проекты'], ['flats', 'Квартиры'], ['commerce', 'Помещения'], ['buy', 'Покупка'], ['about', 'О компании']].map(([k, t]) => `<button data-menu="${k}" aria-expanded="false" ${k === NAVP ? 'class="cur"' : ''}>${t} <i class="caret rm"></i></button>`).join('')}
     </nav>
     <div class="hdr-r">
-      <a class="phone num" href="tel:+77008000016" data-icon="phone" aria-label="Позвонить в отдел продаж" data-tip="Отдел продаж · Пн–Сб 10:00–20:00"><span>+7 700 800 00 16</span><em class="ph-n" aria-hidden="true">+7 700 800 00 16</em></a>
+      <a class="phone num" href="tel:+77008000016" data-icon="phone" aria-label="Позвонить в отдел продаж" data-tip="Отдел продаж · Пн–Сб 10:00–20:00"><span>+7 700 800 00 16</span><em class="ph-n" aria-hidden="true">+7 700 800 00 16</em></a>
       <div class="langw" data-noi18n><button class="lang" id="lang" aria-haspopup="true" aria-expanded="false" aria-label="Язык сайта">${icon('globe')}<b>РУС</b><i class="caret rm"></i></button><div class="langm" id="langM" hidden></div></div>
       <button class="ico" id="favBtn" aria-label="Избранное" data-icon="heart"><span class="badge" id="favN">0</span></button>
       <button class="ico burger" id="burger" aria-label="Меню" data-icon="menu"></button>
@@ -75,7 +75,7 @@
   <div class="wrap">
     <div class="f-top">
       <div><p class="say"><em>Жить счастливо</em><span class="say-kz" lang="kk">Бақытты өмір сүр</span></p></div>
-      <div class="f-cta"><a class="tel num" href="tel:+77008000016">+7 700 800 00 16</a><span>Пн–Сб 10:00–20:00, Вс 11:00–16:00</span><div class="row"><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div></div>
+      <div class="f-cta"><a class="tel num" href="tel:+77008000016">+7 700 800 00 16</a><span>Пн–Сб 10:00–20:00, Вс 11:00–16:00</span><div class="row"><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div></div>
     </div>
     <div class="fgrid">
       <div><h4><i class="rm"></i>Проекты</h4><ul>${ORDER.map(b => `<li><a href="project.html#${b}">${ZK[b].name}</a></li>`).join('')}<li><a href="zhk.html#map">Все ЖК на карте</a></li></ul></div>
@@ -99,7 +99,7 @@
 <div class="msheet" id="msheet" aria-label="Меню">
   <div class="mh"><a class="logo" href="./"><img src="img/logo.svg" alt="Baqyt Group" style="height:32px;width:auto"></a><button class="ico" id="mClose" aria-label="Закрыть" data-icon="close"></button></div>
   <div>${Object.entries({ projects: 'Проекты', flats: 'Квартиры', commerce: 'Помещения', buy: 'Покупка', about: 'О компании' }).map(([k, t]) => `<details ${k === (NAVP || 'projects') ? 'open' : ''}><summary>${t}<i class="rm"></i></summary><div class="ml">${MEGA[k].map(x => `<a href="${x.href}"><span class="mi">${x.plan ? icon(x.i) : `<img src="${x.img}" alt="" loading="lazy">`}</span><div><b>${x.t}</b>${x.s1 ? `<span>${x.s1}</span><span class="ma"><span>${x.a1}</span><i> · </i><span>${x.a2}</span></span>` : `<span>${x.s}</span>`}</div></a>`).join('')}</div></details>`).join('')}</div>
-  <div class="mc"><a class="kb num" href="tel:+77008000016" data-icon="phone">+7 700 800 00 16</a><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div>
+  <div class="mc"><a class="kb num" href="tel:+77008000016" data-icon="phone">+7 700 800 00 16</a><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div>
 </div>
 <div class="cmpbar" id="cmpBar" role="region" aria-label="Сравнение"></div>
 <div class="stip" id="stip" role="tooltip"></div>
@@ -505,10 +505,14 @@
   const RE = new RegExp('(^|[\\s(«„"])(' + W + ') (?=\\S)', 'giu');
   const OFF = 'SCRIPT,STYLE,NOSCRIPT,TEXTAREA,CODE,PRE,TITLE';
   const ru = () => !(document.documentElement.lang || '').startsWith('kk') && !(window.BQI && window.BQI.lang === 'kz');
+  /* 06.12.2026, планшет: не рвутся телефон «+7 700 800 00 16», часы «10:00–20:00» и «7-20-25».
+     После тире и дефиса между цифрами — невидимый «склеиватель» U+2060; словарь перевода его не замечает (i18n.js, key).
+     Только русский текст: казахский склеивает сам i18n.js при переводе (если трогать его здесь, перевод и эта правка зацикливаются). */
+  const NB = t => t.replace(/\+7 (\d{3}) (\d{3}) (\d{2}) (\d{2})/g, '+7\u00a0$1\u00a0$2\u00a0$3\u00a0$4').replace(/(\d)([–-])(?=\d)/g, '$1$2\u2060').replace(/(^|[\s(])([А-ЯЁӘӨҮҰҚҒІҺа-яёәөүұқғіһ]{2})–(?=[А-ЯЁӘӨҮҰҚҒІҺа-яёәөүұқғіһ]{2})/g, '$1$2–\u2060');
   const fix = n => {
-    const t = n.data; if (t.length < 4 || t.indexOf(' ') < 0) return;
+    const t = n.data; if (t.length < 4) return;
     const p = n.parentElement; if (!p || p.closest(OFF) || p.isContentEditable) return;
-    const r = t.replace(RE, '$1$2 ').replace(RE, '$1$2 '); // два прохода: «и в доме»
+    const r = NB(t.replace(RE, '$1$2\u00a0').replace(RE, '$1$2\u00a0')); // два прохода: «и в доме»
     if (r !== t) n.data = r;
   };
   const walk = root => {

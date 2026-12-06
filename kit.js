@@ -414,7 +414,7 @@
   }
 
   /* квартирный лист для печати и PDF: собирается из страницы, на экране не виден (pages.css, @media print) */
-  const SALES = { tel: '+7 700 800 00 16', hours: 'Пн–Сб 10:00–20:00, Вс 11:00–16:00', addr: 'пр-т Мәңгілік Ел, 54' };
+  const SALES = { tel: '+7 700 800 00 16', hours: 'Пн–Сб 10:00–20:00, Вс 11:00–16:00', addr: 'пр-т Мәңгілік Ел, 54' };
   // лист из пяти страниц (04.12.2026, «допустим пдф там нет рендера и прочее»): квартира, ЖК, место, дом, заметки — как у Брусники и BI, из наших материалов
   const PSN = 5;
   const psTop = f => `<header class="ps-t"><img src="img/logo.svg" alt="Baqyt Group"><span><span>${ZK[f.b].name}</span><span>кв. ${f.n}</span><span>${roomsWord(f.r)}, ${area(f.a)} м²</span></span></header>`;
@@ -536,7 +536,7 @@
             </div>
           </div>
           <div class="fx-memo-w" data-memo-w>${memoHTML(f)}</div>
-          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div><a class="kb sm" href="https://wa.me/77008000016?text=${encodeURIComponent(`Здравствуйте! Интересует ${roomsWord(f.r)} ${area(f.a)} м², кв. ${f.n} в ${z.name}`)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
+          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div><a class="kb sm" href="https://wa.me/77008000016?text=${encodeURIComponent(`Здравствуйте! Интересует ${roomsWord(f.r)} ${area(f.a)} м², кв. ${f.n} в ${z.name}`)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
         </div>
       </div>
       <section class="fx-sec" id="fxCalc"><h2>Сколько платить</h2><p class="fx-sub">Сравните три способа покупки: платёж, сумму сразу и выгоду.</p>${payCards(f)}</section>

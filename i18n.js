@@ -7,7 +7,7 @@
   const CYR = /[А-Яа-яЁё]/;
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE']); // поле ввода не пропускаем: у него переводится подсказка
   const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
-  const key = s => { const nums = []; const k = s.replace(/\s+/g, ' ').trim().replace(NUM, m => (nums.push(m), '{' + (nums.length - 1) + '}')); return [k, nums]; };
+  const key = s => { const nums = []; const k = s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim().replace(NUM, m => (nums.push(m), '{' + (nums.length - 1) + '}')); return [k, nums]; };
   const missing = new Set();
   let lang = 'ru';
   const R = window.BQX && window.BQX.R;
@@ -24,7 +24,9 @@
     // числа подставляем в том виде, как они стоят в русском тексте: с неразрывными пробелами внутри («440 000» не рвётся на две строки) (04.12.2026)
     const orig = s.match(/\d+(?:[\s\u00a0\u202f\u2009]\d{3})*(?:[.,]\d+)?/g) || [], same = orig.length === nums.length && orig.every((x, i) => x.replace(/\D/g, '') === nums[i].replace(/\D/g, ''));
     const num = i => same ? orig[i].replace(/[\s\u2009]/g, '\u202f') : nums[i];
-    return lead + t.replace(/\{(\d+)\}/g, (_, i) => nums[i] == null ? '' : num(+i)) + trail;
+    // телефон и диапазоны цифр («10:00–20:00», «7-20-25») не рвутся на две строки — как в русском тексте (shell.js, 06.12.2026)
+    return (lead + t.replace(/\{(\d+)\}/g, (_, i) => nums[i] == null ? '' : num(+i)) + trail)
+      .replace(/\+7 (\d{3}) (\d{3}) (\d{2}) (\d{2})/g, '+7\u00a0$1\u00a0$2\u00a0$3\u00a0$4').replace(/(\d)([–-])(?=\d)/g, '$1$2\u2060').replace(/(^|[\s(])([А-ЯЁӘӨҮҰҚҒІҺа-яёәөүұқғіһ]{2})–(?=[А-ЯЁӘӨҮҰҚҒІҺа-яёәөүұқғіһ]{2})/g, '$1$2–\u2060');
   }
 
   const RU = new WeakMap();   // текстовый узел → русский оригинал

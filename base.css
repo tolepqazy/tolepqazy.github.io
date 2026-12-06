@@ -37,7 +37,7 @@ a{color:inherit}
 .stage[data-mode="phone"] .site{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .stage[data-mode="phone"] .site::-webkit-scrollbar{display:none}
 .site{container-type:inline-size;container-name:site;background:var(--bg);position:relative}
-.wrap{padding-inline:max(clamp(28px,11.1vw,160px),calc((100% - 1200px) / 2))} /* поля: до 160px на ноутбуке; на широких экранах содержимое не шире 1200px и стоит по центру; на телефоне 22px */
+.wrap{padding-inline:max(clamp(28px,calc(18.45vw - 106px),160px),calc((100% - 1200px) / 2))} /* поля: 160px на 1440, на планшете уже (36px на 768, 83px на 1024 — 06.12.2026); на широких экранах содержимое не шире 1200px и стоит по центру; на телефоне 22px */
 
 /* мотив лого */
 .rm{display:inline-block;width:18px;height:8px;background:currentColor;flex:none;
