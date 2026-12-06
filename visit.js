@@ -33,7 +33,7 @@
     f.onsubmit = e => {
       e.preventDefault(); const ok = ph.value.replace(/\D/g, '').length === 11; ph.classList.toggle('bad', !ok); if (!ok) { ph.focus(); return; }
       const d = day(v.d), fm = FMT.find(x => x[0] === v.f)[2];
-      f.innerHTML = `<div class="vis-ok">${icon('check')}<b>Вы записаны</b><p>${fm}, ${SHORT[b]}: ${d.getDate()} ${MON[d.getMonth()]}, ${v.t}. Менеджер подтвердит запись в WhatsApp.</p><small>В прототипе запись никуда не отправляется.</small></div>`;
+      f.innerHTML = `<div class="vis-ok">${icon('check')}<b>Вы записаны</b><p>${fm}, ${SHORT[b]}: ${d.getDate()} ${MON[d.getMonth()]}, ${v.t}. Менеджер подтвердит запись в WhatsApp.</p></div>`;
     };
     sum(); S_.layout();
   };

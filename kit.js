@@ -10,6 +10,7 @@
   /* ---------- иконки (линейные, 24×24) ---------- */
   /* иконки: Lucide (ISC) и логотипы соцсетей Simple Icons (CC0) */
   const P = {"yt": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\"/> <path d=\"m10 9 5 3-5 3z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/> <path d=\"M2 12h20\"/>", "arrow": "<path d=\"M5 12h14\"/> <path d=\"m12 5 7 7-7 7\"/>", "back": "<path d=\"m12 19-7-7 7-7\"/> <path d=\"M19 12H5\"/>", "close": "<path d=\"M18 6 6 18\"/> <path d=\"m6 6 12 12\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "phone": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"5\"/> <path d=\"M20 21a8 8 0 0 0-16 0\"/>", "users": "<path d=\"M18 21a8 8 0 0 0-16 0\"/> <circle cx=\"10\" cy=\"8\" r=\"5\"/> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>", "chat": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "cal": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"M8 14h.01\"/> <path d=\"M12 14h.01\"/> <path d=\"M16 14h.01\"/> <path d=\"M8 18h.01\"/> <path d=\"M12 18h.01\"/> <path d=\"M16 18h.01\"/>", "key": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "building": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/> <path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/> <path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/> <path d=\"M10 6h4\"/> <path d=\"M10 10h4\"/> <path d=\"M10 14h4\"/> <path d=\"M10 18h4\"/>", "ruler": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/> <path d=\"m14.5 12.5 2-2\"/> <path d=\"m11.5 9.5 2-2\"/> <path d=\"m8.5 6.5 2-2\"/> <path d=\"m17.5 15.5 2-2\"/>", "stairs": "<path d=\"m3 8 4-4 4 4\"/> <path d=\"M7 4v16\"/> <path d=\"M11 12h10\"/> <path d=\"M11 16h7\"/> <path d=\"M11 20h4\"/>", "door": "<path d=\"M13 4h3a2 2 0 0 1 2 2v14\"/> <path d=\"M2 20h3\"/> <path d=\"M13 20h9\"/> <path d=\"M10 12v.01\"/> <path d=\"M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "ceil": "<polyline points=\"8 18 12 22 16 18\"/> <polyline points=\"8 6 12 2 16 6\"/> <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"22\"/>", "bank": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\"/> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\"/> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\"/> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\"/> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\"/> <polygon points=\"12 2 20 7 4 7\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/> <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "percent": "<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/> <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>", "calc": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/> <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/> <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/> <path d=\"M16 10h.01\"/> <path d=\"M12 10h.01\"/> <path d=\"M8 10h.01\"/> <path d=\"M12 14h.01\"/> <path d=\"M8 14h.01\"/> <path d=\"M12 18h.01\"/> <path d=\"M8 18h.01\"/>", "share": "<circle cx=\"18\" cy=\"5\" r=\"3\"/> <circle cx=\"6\" cy=\"12\" r=\"3\"/> <circle cx=\"18\" cy=\"19\" r=\"3\"/> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>", "file": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M12 18v-6\"/> <path d=\"m9 15 3 3 3-3\"/>", "compare": "<circle cx=\"5\" cy=\"6\" r=\"3\"/> <path d=\"M12 6h5a2 2 0 0 1 2 2v7\"/> <path d=\"m15 9-3-3 3-3\"/> <circle cx=\"19\" cy=\"18\" r=\"3\"/> <path d=\"M12 18H7a2 2 0 0 1-2-2V9\"/> <path d=\"m9 15 3 3-3 3\"/>", "spark": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/> <path d=\"M20 3v4\"/> <path d=\"M22 5h-4\"/> <path d=\"M4 17v2\"/> <path d=\"M5 18H3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "filter": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/> <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/> <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/> <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/> <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/> <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/> <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/> <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/> <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/>", "grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "box": "<path d=\"m7.5 4.27 9 5.15\"/> <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/> <path d=\"m3.3 7 8.7 5 8.7-5\"/> <path d=\"M12 22V12\"/>", "shop": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\"/> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\"/> <path d=\"M2 7h20\"/> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\"/>", "school": "<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\"/> <path d=\"m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2\"/> <path d=\"M18 5v17\"/> <path d=\"m4 6 8-4 8 4\"/> <path d=\"M6 5v17\"/> <circle cx=\"12\" cy=\"9\" r=\"2\"/>", "mall": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/> <path d=\"M3 6h18\"/> <path d=\"M16 10a4 4 0 0 1-8 0\"/>", "mosque": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9\"/> <path d=\"M20 3v4\"/> <path d=\"M22 5h-4\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "face": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/> <path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/> <path d=\"M9 9h.01\"/> <path d=\"M15 9h.01\"/>", "lock": "<circle cx=\"12\" cy=\"16\" r=\"1\"/> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "cam": "<path d=\"M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97\"/> <path d=\"M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z\"/> <path d=\"M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15\"/> <path d=\"M2 21v-4\"/> <path d=\"M7 9h.01\"/>", "lift": "<path d=\"m3 16 4 4 4-4\"/> <path d=\"M7 20V4\"/> <path d=\"m21 8-4-4-4 4\"/> <path d=\"M17 4v16\"/>", "mute": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/> <line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/> <line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>", "tree": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/> <path d=\"M7 16v6\"/> <path d=\"M13 19v3\"/> <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>", "sofa": "<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/> <path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/> <path d=\"M4 18v2\"/> <path d=\"M20 18v2\"/> <path d=\"M12 4v9\"/>", "film": "<path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\"/> <path d=\"m6.2 5.3 3.1 3.9\"/> <path d=\"m12.4 3.4 3.1 4\"/> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\"/>", "kid": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "doc": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <polyline points=\"12 6 12 12 16 14\"/>", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/> <path d=\"M12 8v13\"/> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\"/>", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "cube": "<path d=\"M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 6.477 7 12s2.239 10 5 10c.342 0 .677-.069 1-.2\"/> <path d=\"m15.194 13.707 3.814 1.86-1.86 3.814\"/> <path d=\"M19 15.57c-1.804.885-4.274 1.43-7 1.43-5.523 0-10-2.239-10-5s4.477-5 10-5c4.838 0 8.873 1.718 9.8 4\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/> <path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "star": "<polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/>", "vote": "<path d=\"M7 10v12\"/> <path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/> <path d=\"m21.854 2.147-10.94 10.939\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 16v-4\"/> <path d=\"M12 8h.01\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "route": "<circle cx=\"6\" cy=\"19\" r=\"3\"/> <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/> <circle cx=\"18\" cy=\"5\" r=\"3\"/>", "quiz": "<path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/> <path d=\"M13 6h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 18h8\"/>", "sparkle": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/>", "trend": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\"/> <polyline points=\"16 17 22 17 22 11\"/>", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "coins": "<circle cx=\"8\" cy=\"8\" r=\"6\"/> <path d=\"M18.09 10.37A6 6 0 1 1 10.34 18\"/> <path d=\"M7 6h1v4\"/> <path d=\"m16.71 13.88.7.71-2.82 2.82\"/>", "briefcase": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>", "hammer": "<path d=\"m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9\"/> <path d=\"m18 15 4-4\"/> <path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/> <path d=\"m21 3 1 11h-2\"/> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/> <path d=\"M3 4h8\"/>", "warehouse": "<path d=\"M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z\"/> <path d=\"M6 18h12\"/> <path d=\"M6 14h12\"/> <rect width=\"12\" height=\"12\" x=\"6\" y=\"10\"/>", "parking": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M9 17V7h4a3 3 0 0 1 0 6H9\"/>", "insta": "F<path d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/>", "tiktok": "F<path d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/>", "pen": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>", "expand": "<polyline points=\"15 3 21 3 21 9\"/> <polyline points=\"9 21 3 21 3 15\"/> <line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"/> <line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/> <path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>", "tg": "F<path d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z\"/>", "wa": "F<path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/>"};
+  P.more = '<circle cx="12" cy="12" r="1.4"/> <circle cx="19" cy="12" r="1.4"/> <circle cx="5" cy="12" r="1.4"/>'; // «•••» меню карточки (Lucide ellipsis), 06.12.2026
   const icon = (n, cls = '') => { const p = P[n] || P.info, f = p[0] === 'F'; return `<svg class="i ${f ? 'fill ' : ''}${cls}" viewBox="0 0 24 24" aria-hidden="true">${f ? p.slice(1) : p}</svg>`; };
   const ROOF = '<svg class="roof" viewBox="0 0 493 147" aria-hidden="true"><path d="M246.5 0L0 117V146.4L246.5 29.3L493 146.4V117Z"/></svg>';
   const benefitIcon = t => /face/i.test(t) ? 'face' : /замк|touch/i.test(t) ? 'lock' : /двор/i.test(t) ? 'tree' : /шум/i.test(t) ? 'mute' : /камер|видео/i.test(t) ? 'cam' : /лифт/i.test(t) ? 'lift' : /паркинг/i.test(t) ? 'car' : /потол/i.test(t) ? 'ceil' : /холл/i.test(t) ? 'sofa' : /кино/i.test(t) ? 'film' : /дет/i.test(t) ? 'kid' : /ддс|ддц|дду|договор/i.test(t) ? 'doc' : /рассроч/i.test(t) ? 'wallet' : /отделк/i.test(t) ? 'home' : 'check';
@@ -18,10 +19,17 @@
   /* ---------- метки ЖК (считаются сами из данных и сегодняшней даты) ---------- */
   const META = {
     life: { cls: 'Комфорт+', pay: ['mort'], service: '2027-09-30', floors: 9, ceil: '3 м', pano: 'https://kuula.co/share/LTnfw?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1' },
-    plaza: { cls: 'Бизнес', pay: ['inst', 'mort'], service: '2027-06-30', floors: 17, ceil: null, queues: 2, pano: 'https://qubedev.aerials.qubehub.ai/pano/28' },
+    plaza: { cls: 'Бизнес', pay: ['inst', 'mort'], service: '2027-06-30', floors: 17, entFloors: { 1: 12, 2: 12, 3: 17, 4: 15, 5: 17, 6: 6 }, ceil: null, queues: 2, pano: 'https://qubedev.aerials.qubehub.ai/pano/28' },
     eco: { cls: 'Комфорт+', pay: ['mort'], service: null, built: true, floors: 9, ceil: '3 м', pano: null }
   };
   const PAYN = { mort: 'Ипотека', inst: 'Рассрочка', full: '100% оплата' };
+  /* срок сдачи кварталом — для фильтра каталога и списка (06.12.2026): ключ «2027-3» или «done», подпись «3 кв. 2027» */
+  function due(b) {
+    const s = status(b); if (s.k === 'done') return { k: 'done', t: 'Дом сдан', o: 0 };
+    if (!META[b].service) return { k: 'q-' + b, t: s.t, o: 1e6 };
+    const d = new Date(META[b].service), q = Math.floor(d.getMonth() / 3) + 1;
+    return { k: d.getFullYear() + '-' + q, t: `${q} кв. ${d.getFullYear()}`, o: d.getFullYear() * 10 + q };
+  }
   const countB = b => FL.filter(f => f.b === b).length;
   function status(b, now = new Date()) {
     const m = META[b];
@@ -48,7 +56,8 @@
   // одна планировка — имя из Макро без номера подъезда в конце: «К1-38.54-2» и «К1-38.54-3» одинаковы по площади и комнатам
   const planKey = f => f.b + '|' + String(f.pn || f.id).replace(/-\d+$/, '');
   const samePlan = f => FL.filter(x => planKey(x) === planKey(f)).length;
-  const floorsOf = f => f.b === 'plaza' && f.q === 2 ? null : META[f.b].floors;
+  // этажность по подъезду (блоку), если дома разной высоты: Plaza — блоки 1–2 по 12 этажей, 3 и 5 — 17, 4 — 15, 6 — 6 (буклет ЖК от застройщика, tools/liflet/booklet/plaza.mjs; 06.12.2026)
+  const floorsOf = f => (META[f.b].entFloors ? META[f.b].entFloors[f.e] : META[f.b].floors) || null;
   const stats = b => {
     const L = FL.filter(f => f.b === b), rows = {};
     for (const f of L) { const r = Math.min(f.r, 4); const x = rows[r] ||= { a: 1e9, p: 1e12, n: 0 }; x.a = Math.min(x.a, f.a); x.p = Math.min(x.p, f.p); x.n++; }
@@ -89,7 +98,7 @@
     return m;
   };
   function parse(text) {
-    const t = ' ' + text.toLowerCase().replace(/ё/g, 'е') + ' ', q = {}, got = [];
+    const t = ' ' + window.BQX.kk(text) + ' ', q = {}, got = [];
     if (/life|лайф/.test(t)) { q.zk = 'life'; got.push('Alatau Life'); }
     else if (/плаз|plaza/.test(t)) { q.zk = 'plaza'; got.push('Alatau Plaza Residence'); }
     else if (/эко|eco/.test(t)) { q.zk = 'eco'; got.push('Eco Park'); }
@@ -102,7 +111,8 @@
     if (/не перв|не на перв/.test(t)) { q.notFirst = true; got.push('не первый этаж'); }
     if (/высок|вид|верхн|последн/.test(t)) { q.floorMin = 6; got.push('этаж повыше'); }
     for (const [k, re] of Object.entries({ school: /школ|ребен|дет[еяи]/, uni: /универ|вуз|студент|учеб/, lrt: /лрт|метро|станци/, mall: /мега|mega|трц|торгов/, med: /больниц|поликлиник|клиник|медиц/, park: /парк|сквер/, mosque: /мечет/, airport: /аэропорт/ })) if (re.test(t)) { q.near = k; got.push('рядом ' + NEARN[k]); break; }
-    if (/рассроч/.test(t)) { q.pay = 'inst'; got.push('рассрочка'); } else if (/ипотек/.test(t)) { q.pay = 'mort'; got.push('ипотека'); }
+    if (/рассроч/.test(t)) { q.pay = 'inst'; got.push('рассрочка'); } else if (/ипотек|7\s*-\s*20\s*-\s*25/.test(t)) { q.pay = 'mort'; got.push('ипотека'); }
+    if (/7\s*-\s*20\s*-\s*25/.test(t) && !q.zk) { q.zk = 'eco'; got.push('Eco Park'); } // госпрограмма 7-20-25 есть только в Eco Park (PROGS)
     if (/готов|сдан|построен|сразу заех|въехать сейчас/.test(t)) { q.ready = true; got.push('готовый дом'); }
     if (/дешев|недорог|эконом|бюджет/.test(t)) { q.sort = 'price'; got.push('сначала дешевле'); }
     if (/инвест/.test(t)) { q.sort = 'm2'; got.push('ниже цена за м²'); }
@@ -127,24 +137,41 @@
   const sortBy = (L, s) => s === 'm2' ? L.sort((a, b) => a.m2 - b.m2) : L.sort((a, b) => a.p - b.p);
   // ответы ассистента — только из базы, без выдумок
   // фразы ответа — отдельными кусками, чтобы переключатель языка нашёл каждую в словаре
+  const mlnS = v => (v >= 1e6 ? mln(v) : fmt(v)) + ' ₸'; // как на страницах: от миллиона — «N млн ₸», меньше — полная сумма
   const sp = x => `<span>${x}</span>`, gotS = got => sp('Понял:') + ' ' + got.map(sp).join(', ') + '.';
-  function answer(text) {
-    const t = text.toLowerCase().replace(/ё/g, 'е');
+  function answer(text0) {
+    const text = window.BQX.kk(text0), t = text, zN = parse(text).q.zk; // казахский вопрос сводится к русским опорным словам (common.js)
     if (/^(привет|салем|здравствуй|hi|hello)/.test(t.trim())) return { text: `Здравствуйте! Я подбираю квартиры по базе Baqyt Group: ${FL.length} квартир в трёх ЖК. Напишите, например: «двушка до 30 млн рядом со школой».` };
-    if (/паркинг|машиномест/.test(t)) return { text: `Паркинг: ${EX['Parking place'].n} мест, ${area(EX['Parking place'].amin)}–${area(EX['Parking place'].amax)} м², от ${mln(EX['Parking place'].min)} ₸.` };
-    if (/кладов/.test(t)) return { text: `Кладовые: ${EX.Storeroom.n} шт., ${area(EX.Storeroom.amin)}–${area(EX.Storeroom.amax)} м², от ${fmt(EX.Storeroom.min)} ₸.` };
-    if (/коммерц|офис|помещени/.test(t)) return { text: 'Коммерческих помещений в базе сайта сейчас нет. Оставьте заявку, и менеджер расскажет о планах.' };
-    if (/когда|сдач|срок/.test(t) && !/рассроч/.test(t)) return { text: ORDER.map(b => `${ZK[b].name}: ${sp(status(b).t)}${status(b).sub ? ' (' + sp(status(b).sub) + ')' : ''}`).join('. ') + '.' };
-    if (/рассроч/.test(t) && !/(\d)/.test(t) && parse(text).got.length === 1) return { text: sp(`Рассрочка от застройщика есть в Alatau Plaza Residence: ${kv(ST.plaza.n)} в продаже, от ${mln(ST.plaza.min)} ₸.`) + ' ' + sp('Условия рассчитает менеджер.') };
+    if (zN && /паркинг|машиномест|кладов/.test(t)) { const r = ctxAnswer(text, { zk: zN }); if (r) return r; }
+    const wP = /паркинг|машиномест/.test(t), wS = /кладов/.test(t); // и паркинг, и кладовые в одном вопросе — отвечаем на оба
+    if (wP || wS) return { text: [wP && `<span>Паркинг: ${EX['Parking place'].n} мест, ${area(EX['Parking place'].amin)}–${area(EX['Parking place'].amax)} м², от ${mlnS(EX['Parking place'].min)}.</span>`, wS && `<span>Кладовые: ${EX.Storeroom.n} шт., ${area(EX.Storeroom.amin)}–${area(EX.Storeroom.amax)} м², от ${fmt(EX.Storeroom.min)} ₸.</span>`].filter(Boolean).join(' ') };
+    if (/коммерц|офис|помещени|под бизнес|нежил/.test(t)) { // коммерция — из данных (data.js, items.commerce)
+      const C = IT.commerce || [], bs = ORDER.filter(b => (!zN || b === zN) && C.some(x => x.b === b));
+      if (!bs.length) return { text: sp('Коммерческих помещений в этом ЖК в базе сейчас нет.') + ' ' + sp('Оставьте заявку, и менеджер расскажет о планах.') };
+      const line = b => {
+        const l = C.filter(x => x.b === b), pr = l.filter(x => x.p > 0), fls = [...new Set(l.map(x => x.fl).filter(v => v != null))].sort((x, y) => x - y), as = l.map(x => x.a);
+        const price = pr.length ? sp('от ' + mlnS(Math.min(...pr.map(x => x.p))).replace(/ ₸$/, '') + ' ₸') + (pr.length < l.length ? ', ' + sp('цену остальных назовёт менеджер') : '') : sp('цену назовёт менеджер');
+        return `<b>${ZK[b].name}</b>: ${sp('помещений — ' + l.length)}, ${sp('площадь ' + area(Math.min(...as)) + '–' + area(Math.max(...as)) + ' м²')}, ${price}${fls.length ? ', ' + fls.map(v => sp(v < 0 ? 'этаж -' + -v : 'этаж ' + v)).join(', ') : ''}`;
+      };
+      const tot = bs.reduce((s, b) => s + C.filter(x => x.b === b).length, 0);
+      return { text: `${sp('Коммерческих помещений в продаже: ' + tot)}. ` + bs.map(line).join('. ') + '.', href: R.url('extra.html' + (zN ? '?zk=' + zN : '') + '#commerce'), hrefT: 'Показать' };
+    }
+    if (/когда|сдач|срок/.test(t) && !/рассроч/.test(t)) return { text: ORDER.filter(b => !zN || b === zN).map(b => `${ZK[b].name}: ${sp(status(b).t)}${status(b).sub ? ' (' + sp(status(b).sub) + ')' : ''}`).join('. ') + '.' };
+    if (/рассроч/.test(t) && !/(\d)/.test(t) && parse(text).got.length === 1) return { text: sp(`Рассрочка от застройщика есть в Alatau Plaza Residence: ${kv(ST.plaza.n)} в продаже, от ${mlnS(ST.plaza.min)}.`) + ' ' + sp('Условия рассчитает менеджер.') };
     if (/адрес|где наход|где этот/.test(t)) return { text: ORDER.map(b => `${ZK[b].name}: ${sp(ZK[b].addr)}, ${sp(ZK[b].area)}`).join('. ') + '.' };
+    // детских садов в базе нет: не подменяем школой, честно говорим и отвечаем на остальное
+    if (/детск[а-я]* сад|детсад|садик/.test(t)) { const r = answer(text.replace(/детск[а-я]* сад[а-я]*|детсад[а-я]*|садик[а-я]*/g, ' ')); r.text = sp('Данных о детских садах рядом пока нет.') + ' ' + (r.got && r.got.length ? r.text : sp('Уточните комнаты или бюджет, и я подберу квартиры.')); return r; }
+    if (/что рядом|что вокруг|инфраструктур|что поблизости/.test(t)) return { text: ORDER.filter(b => !zN || b === zN).map(b => ctxAnswer(text, { zk: b }).text).join('<br>') };
     const { q, got } = parse(text);
+    // «сколько стоит» без комнат и условий — цены по ЖК из базы (всех или названного)
+    if (/сколько стоит|цена|цены|стоимост|почем/.test(t) && Object.keys(q).every(k => k === 'zk')) return { text: ORDER.filter(b => !q.zk || b === q.zk).map(b => `<b>${ZK[b].name}</b>: ${sp('от ' + mlnS(ST[b].min) + '')} (${ST[b].rows.map(([r, x]) => `${sp(rName(r))} — ${sp('от ' + mlnS(x.p) + '')}`).join(', ')})`).join('. ') + '.', got: ['цены'] };
     let L = FL.filter(f => match(f, q)); sortBy(L, q.sort);
     if (!got.length) return { text: sp('Не понял, что искать. Напишите комнаты, бюджет или что должно быть рядом.') + ' ' + sp('Например: «3 комнаты, платёж до 500 000, рядом школа».'), got };
     if (!L.length) return { text: gotS(got) + ' ' + sp('Таких квартир сейчас нет.') + ' ' + sp('Попробуйте поднять бюджет или убрать одно условие.'), got, q };
     const by = ORDER.filter(b => L.some(f => f.b === b)).map(b => `${SHORT[b]} — ${L.filter(f => f.b === b).length}`).join(', ');
     // в карточках — разные планировки: одинаковые квартиры с соседних этажей не повторяем
     const pl = new Set(), show = L.filter(f => { const k = f.b + f.r + "-" + f.a; return !pl.has(k) && pl.add(k); }).slice(0, q.n || 3);
-    const top = q.sort === 'm2' ? `Самая низкая цена за м² — ${fmt(L[0].m2)} ₸ (${mln(L[0].p)} ₸ за квартиру).` : `Самая доступная — ${mln(L[0].p)} ₸, ${fmt(monthly(L[0].p, L[0].b))} ₸ в месяц.`;
+    const top = q.sort === 'm2' ? `Самая низкая цена за м² — ${fmt(L[0].m2)} ₸ (${mlnS(L[0].p)} за квартиру).` : `Самая доступная — ${mlnS(L[0].p)}, ${fmt(monthly(L[0].p, L[0].b))} ₸ в месяц.`;
     return { text: `${gotS(got)} ${sp('Подходящих квартир: ' + L.length)} (${by}). ${sp(top)}`, got, q, flats: show, n: L.length };
   }
 
@@ -266,6 +293,13 @@
   }
   /* три способа покупки: ипотека (программы во вкладках), рассрочка, полная оплата */
   const FULLD = [[25, 3], [50, 5], [100, 10]];
+  /* «Подать заявку в банки» (06.12.2026): анкета предодобрения на «Ипотеке» с этой квартирой — ЖК, цена, программа, взнос и срок из расчёта.
+     Поля подставляет блок «Анкета с квартиры» в конце файла (страница ипотеки читает ?zk=&cost=&prog=&dp=&term=) */
+  const applyURL = (f, g, d, y) => { const u = new URLSearchParams({ zk: f.b, cost: Math.round(f.p), flat: f.id }); if (g) { u.set('prog', g.k); u.set('dp', d); u.set('term', y); } return 'mortgage.html?' + u + '#apply'; };
+  /* перевод фразы, которая уходит наружу (WhatsApp, Telegram, заявка в кабинет): на казахском — по словарю, иначе как есть */
+  const TR = s => (window.BQI && BQI.lang === 'kz' && BQI.tr(s)) || s;
+  const shareText = f => `${ZK[f.b].name} — ${TR(roomsWord(f.r))}, ${area(f.a)} м², ${mln(f.p)} ₸`;
+  const waMgr = f => 'https://wa.me/77008000016?text=' + encodeURIComponent(`${TR('Здравствуйте! Интересует квартира')}: ${ZK[f.b].name}, ${TR('кв. ' + f.n)}, ${TR(roomsWord(f.r))}, ${area(f.a)} м²`);
   function payCards(f) {
     const mp = PROGS.filter(g => !g.full && g.u === 'y' && g.zk.includes(f.b)), inst = PROGS.find(g => g.k === 'inst'), hasI = inst.zk.includes(f.b);
     return `<div class="pc3">
@@ -273,13 +307,15 @@
         <div class="pc3-t" role="tablist">${mp.map((g, i) => `<button type="button" role="tab" data-pg="${g.k}" aria-selected="${!i}">${{ 7: '7-20-25', market: 'Банк', otbasy: 'Отбасы' }[g.k]}</button>`).join('')}</div>
         <div class="pc3-big"><small>Платёж в месяц</small><b class="num" data-o="mm"></b><span class="num" data-o="mr"></span></div>
         <div class="kr"><label>Первый взнос <b data-o="md"></b></label><input type="range" step="5" data-r="md"></div>
+        <div class="multi pc3-qd" role="group" aria-label="Первый взнос одним нажатием">${[20, 30, 50].map(v => `<button type="button" class="num" data-qd="${v}" aria-pressed="false">${v}%</button>`).join('')}</div>
         <div class="kr"><label>Срок <b data-o="my"></b></label><input type="range" step="1" data-r="my"></div>
         <p class="pc3-n" data-o="mn"></p>
-        <button class="kb pri" data-fx-book>${icon('doc')}Подать заявку в банки</button></div>
+        ${mp.length > 1 ? `<details class="pc3-all"><summary><span data-o="mall"></span>${icon('down', 'fx-all-c')}</summary><p class="pc3-n" data-o="mall2"></p><div class="pc3-al" role="group" aria-label="Все программы" data-o="all"></div></details>` : ''}
+        <a class="kb pri" data-fx-apply href="${R.url(applyURL(f))}">${icon('doc')}Подать заявку в банки</a></div>
       <div class="pc3-c ${hasI ? '' : 'off'}" data-pc="inst"><div class="pc3-h"><span class="pc3-i">${icon('calc')}</span><div><b>Рассрочка</b><small>от застройщика, без банка</small></div></div>
         ${hasI ? `<p class="pc3-n">Взнос, срок и график рассрочки менеджер рассчитает под эту квартиру.</p>
         <ul class="pc3-ul"><li>${icon('check')}Без справок о доходе</li><li>${icon('check')}Без банковских процентов</li></ul>
-        <button class="kb" data-fx-book>${icon('key')}Оформить рассрочку</button>`
+        <button class="kb" data-fx-inst>${icon('calc')}Оформить рассрочку</button>`
         : `<div class="pc3-no">${icon('info')}<p>В ${SHORT[f.b]} рассрочки нет. Она доступна в ${inst.zk.map(b => SHORT[b]).join(', ')}.</p><a class="kb" href="flats.html#zk-${inst.zk[0]}">${icon('search')}Квартиры с рассрочкой</a></div>
         <ul class="pc3-ul"><li>${icon('check')}Без справок о доходе</li><li>${icon('check')}Без банковских процентов</li></ul>`}</div>
       <div class="pc3-c dark" data-pc="full"><div class="pc3-h"><span class="pc3-i">${icon('wallet')}</span><div><b>Наличными</b><small>скидка за оплату</small></div></div>
@@ -325,15 +361,18 @@
   /* выпадающая панель у кнопки: закрывается по Esc, по клику мимо и после выбора; фокус уходит внутрь и возвращается на кнопку */
   const S = () => window.BQS || {};
   function closeDrops(back) { document.querySelectorAll('.kdrop').forEach(d => { d._btn.setAttribute('aria-expanded', 'false'); if (back) d._btn.focus({ preventScroll: true }); d.remove(); }); }
-  function drop(btn, html, cls = '') {
-    const host = btn.closest('[data-drop-host]') || btn.parentElement, was = [...document.querySelectorAll('.kdrop')].some(d => d._btn === btn);
+  // o.host — куда вставить (карточка каталога обрезает всё, что вылезает, поэтому меню «•••» живёт в #site); o.pad — отступ от краёв; o.flip — не хватает места снизу → открыть вверх
+  function drop(btn, html, cls = '', o = {}) {
+    const host = o.host || btn.closest('[data-drop-host]') || btn.parentElement, was = [...document.querySelectorAll('.kdrop')].some(d => d._btn === btn);
     closeDrops(); if (was) return null;
     const d = document.createElement('div'); d.className = 'kdrop ' + cls; d.setAttribute('role', 'dialog'); d.innerHTML = html; d._btn = btn;
     host.appendChild(d);
-    const hb = host.getBoundingClientRect(), bb = btn.getBoundingClientRect(), w = d.offsetWidth;
-    let left = bb.left - hb.left; if (left + w > hb.width) left = bb.right - hb.left - w;
-    d.style.left = Math.max(0, Math.min(left, hb.width - w)) + 'px'; d.style.top = (bb.bottom - hb.top + 8) + 'px';
-    d.style.transformOrigin = `${bb.left + bb.width / 2 - hb.left - parseFloat(d.style.left)}px 0`;
+    const hb = host.getBoundingClientRect(), bb = btn.getBoundingClientRect(), w = d.offsetWidth, pad = o.pad || 0;
+    let left = bb.left - hb.left; if (left + w > hb.width - pad) left = bb.right - hb.left - w;
+    d.style.left = Math.max(pad, Math.min(left, hb.width - w - pad)) + 'px'; d.style.top = (bb.bottom - hb.top + (host.scrollTop || 0) + 8) + 'px';
+    if (o.flip) { const low = [...document.querySelectorAll('.fx-stick.on,.tabbar')].filter(x => x.offsetHeight && getComputedStyle(x).display !== 'none').reduce((m, x) => Math.min(m, x.getBoundingClientRect().top), innerHeight);
+      if (bb.bottom + 8 + d.offsetHeight > low - 8 && bb.top - 8 - d.offsetHeight > 70) { d.style.top = (bb.top - hb.top + (host.scrollTop || 0) - 8 - d.offsetHeight) + 'px'; d.classList.add('up'); } }
+    d.style.transformOrigin = `${bb.left + bb.width / 2 - hb.left - parseFloat(d.style.left)}px ${d.classList.contains('up') ? '100%' : '0'}`;
     // список не заходит под закреплённую полосу внизу экрана (на телефоне она видна всегда): высота — до неё; если места мало, страница подъезжает
     const bar = [...document.querySelectorAll('.fx-stick,.tabbar')].filter(x => x.offsetHeight && x.getBoundingClientRect().top < innerHeight).reduce((m, x) => Math.max(m, innerHeight - x.getBoundingClientRect().top), 0);
     const list = d.querySelector('.flr');
@@ -445,16 +484,20 @@
         ${psFoot(5)}</section>`;
   }
   function sheetHTML(f, root) {
-    const z = ZK[f.b], m = META[f.b], fls = floorsOf(f), q = s => root.querySelector(s), txt = s => (q(s) || {}).textContent || '';
-    const tab = q('[data-pg][aria-selected="true"]'), g = tab && PROGS.find(x => x.k === tab.dataset.pg);
-    const url = R.PRETTY ? location.origin + location.pathname : location.href;
+    // root — страница квартиры (берём выбранный расчёт ипотеки); без root (каталог, «Похожие») — расчёт по первой программе ЖК (06.12.2026)
+    const z = ZK[f.b], m = META[f.b], fls = floorsOf(f), q = s => root ? root.querySelector(s) : null, txt = s => (q(s) || {}).textContent || '';
+    const tab = q('[data-pg][aria-selected="true"]'), g = tab ? PROGS.find(x => x.k === tab.dataset.pg) : PROGS.find(g => !g.full && g.u === 'y' && g.zk.includes(f.b));
+    const dflt = !tab && g && (() => { const D = f.p * g.d[2] / 100, M = annuity(f.p - D, g.y[2], g.rate / 100); return { mm: fmt(Math.round(M / 100) * 100) + ' ₸', mr: `ставка ${g.rate}%${g.fixed ? ', фиксированная' : g.ex ? ', ориентировочно' : ''}`, md: `${g.d[2]}% · ${mln(D)} ₸`, my: `${g.y[2]} ${plural(g.y[2], 'год', 'года', 'лет')}` }; })();
+    const val = k => dflt ? dflt[k] : txt(`[data-o="${k}"]`);
+    const url = root ? (R.PRETTY ? location.origin + location.pathname : location.href) : new URL(R.url('flat.html#flat-' + f.id), location.href).href;
+    const today = new Date(), dd = `${String(today.getDate()).padStart(2, '0')}.${String(today.getMonth() + 1).padStart(2, '0')}.${today.getFullYear()}`;
     const rows = [['Этаж', f.fl + (fls ? ' из ' + fls : '')], ['Подъезд', f.e], ['Квартира', '№ ' + f.n], ['Площадь', area(f.a) + ' м²'], ['Комнат', f.r], ['Срок', status(f.b).t.replace('Сдача: ', '')], ['Класс', m.cls]];
     if (m.ceil) rows.push(['Потолки', m.ceil]);
-    return `<section class="ps-pg ps-p1"><header class="ps-h"><img src="img/logo.svg" alt="Baqyt Group"><div><b>Квартирный лист</b><span>Цена на ${window.BQ.updated || ''}</span></div></header>
+    return `<section class="ps-pg ps-p1"><header class="ps-h"><img src="img/logo.svg" alt="Baqyt Group"><div><b>Квартирный лист</b><span>Цена на ${window.BQ.updated || ''}</span><span>Распечатано ${dd}</span></div></header>
       <h2 class="ps-h">${roomsWord(f.r)}, ${area(f.a)} м²</h2><p class="ps-zk">${z.name} · ${z.addr} · ${z.area}</p>
       <div class="ps-main"><figure class="ps-plan"><img src="${f.pl}" alt=""></figure><dl class="ps-dl">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
       <div class="ps-money"><div><small>Цена</small><b>${fmt(f.p)} ₸</b><span>${fmt(f.m2)} ₸ за м²</span></div>
-        ${g ? `<div><small>${g.t}</small><b>${txt('[data-o="mm"]')} в месяц</b><span><em>${txt('[data-o="mr"]')}</em> · <em>взнос ${txt('[data-o="md"]')}</em> · <em>${txt('[data-o="my"]')}</em></span></div>` : ''}</div>
+        ${g ? `<div><small>${g.t}</small><b>${val('mm')} в месяц</b><span><em>${val('mr')}</em> · <em>взнос ${val('md')}</em> · <em>${val('my')}</em></span></div>` : ''}</div>
       <div class="ps-fl"><small>На этаже</small>${floorPlan(f)}</div>
       <div class="ps-off"><small>Заполняет менеджер</small><div><span>Ваш менеджер</span><i></i></div><div><span>Телефон менеджера</span><i></i></div><div><span>Бронь до</span><i></i></div><div><span>Цена со скидкой</span><i></i></div></div>
       <footer class="ps-f"><div><b>Отдел продаж Baqyt Group</b><span>${SALES.tel} · ${SALES.hours}</span><span>${SALES.addr}</span><small>Цена и наличие указаны на дату выше. Лист не является публичной офертой.</small></div><div class="ps-q">${qrSvg(url)}<small>Квартира на сайте</small></div></footer></section>
@@ -502,15 +545,164 @@
     m.addEventListener('click', function once(e) { if (e.target === m || e.target.closest('[data-km-x]')) { m.removeEventListener('click', once); document.removeEventListener('keydown', key); if (back) back.focus({ preventScroll: true }); } });
   }
   let sheetNow = null;
-  addEventListener('beforeprint', () => sheetNow && sheetNow());
+  /* печать листа: имя PDF-файла = «ЖК – № квартиры» (браузер берёт его из заголовка вкладки), лист любой квартиры — из каталога и «Похожих» (06.12.2026, сверка с BI) */
+  let prTitle = null, prOver = null, prTitle0 = null;
+  addEventListener('beforeprint', () => { if (!prOver && sheetNow) sheetNow(); const t = prOver ? prOver.title : prTitle; if (t) { prTitle0 = document.title; document.title = t; } });
+  addEventListener('afterprint', () => {
+    if (prTitle0 != null) { document.title = prTitle0; prTitle0 = null; }
+    if (prOver) { if (!prOver.had) document.documentElement.classList.remove('has-pr'); const sh = document.getElementById('prSheet'); if (sh) sh._h = null; prOver = null; }
+  });
+  const ktoast = t => { const f = S().toast; if (f) f(t); };
+  function printSheet(f, btn) {
+    let sh = document.getElementById('prSheet');
+    if (!sh) { sh = document.createElement('div'); sh.id = 'prSheet'; sh.className = 'psheet'; document.body.appendChild(sh); }
+    sh.innerHTML = sheetHTML(f, null); sh._h = null; const nt = sh.querySelector('.ps-mine-t'); if (nt) nt.textContent = noteGet(f.id);
+    prOver = { had: document.documentElement.classList.contains('has-pr'), title: `${ZK[f.b].name} – № ${f.n}` };
+    document.documentElement.classList.add('has-pr');
+    if (btn) { btn.setAttribute('aria-busy', 'true'); btn.disabled = true; }
+    return Promise.race([Promise.all([...sh.querySelectorAll('img')].map(i => new Promise(r => { const x = new Image(); x.onload = x.onerror = r; x.src = i.src; }))), new Promise(r => setTimeout(r, 3000))]) // лист скрыт до печати — картинки грузим отдельно, иначе браузер ждёт их до таймаута
+      .then(() => { if (btn) { btn.removeAttribute('aria-busy'); btn.disabled = false; } window.print(); });
+  }
+  /* скрытые квартиры каталога (как у Брусники): только в этом браузере */
+  const hidGet = () => store('bq-hid'), hidSet = a => store('bq-hid', a);
+  /* последний адрес каталога — для «Вернуться к выбору» (квартира на компьютере открывается в новой вкладке, поэтому и localStorage) */
+  const catSave = u => { try { sessionStorage.setItem('bq-cat', u); localStorage.setItem('bq-cat', u); } catch (e) {} };
+  const catGet = () => { try { return sessionStorage.getItem('bq-cat') || localStorage.getItem('bq-cat') || ''; } catch (e) { return ''; } };
+  const memoCnt = (d, f) => { const ta = d.querySelector('[data-memo-in]'); if (!ta) return; const v = ta.value; d.querySelector('[data-memo-c]').textContent = `${v.length} / ${NOTE_MAX}`; d.querySelector('[data-memo-save]').disabled = v.trim() === noteGet(f.id) || (!v.trim() && !noteGet(f.id)); };
+  /* меню «•••» карточки квартиры: поделиться, заметка, лист PDF, скрыть (Брусника, BI; 06.12.2026) */
+  /* меню действий по киту владелицы (roadmap/components/menu.md): role=menu, ↑↓ по кругу, Home/End, буква — пункт на эту букву,
+     Tab закрывает и уводит фокус дальше, Esc — фокус на кнопку (общий обработчик drop) */
+  function menuKeys(d) {
+    const m = d.querySelector('.kdrop-m'); if (!m) return;
+    m.setAttribute('role', 'menu'); const items = () => [...m.querySelectorAll(':scope>button')]; items().forEach(b => b.setAttribute('role', 'menuitem'));
+    let ta = '', taT;
+    d.addEventListener('keydown', e => {
+      const L = items(), i = L.indexOf(document.activeElement); if (i < 0) return;
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); L[e.key === 'Home' ? 0 : L.length - 1].focus(); return; }
+      if (e.key === 'Tab') { closeDrops(true); return; }
+      if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        clearTimeout(taT); taT = setTimeout(() => ta = '', 1000); ta = ta === e.key.toLowerCase() ? ta : ta + e.key.toLowerCase();
+        const n = L.length, hit = [...Array(n)].map((_, k) => L[(i + 1 + k) % n]).find(b => !b.disabled && b.textContent.trim().toLowerCase().startsWith(ta.length > 1 ? ta : ta[0]));
+        if (hit) { e.preventDefault(); hit.focus(); }
+      }
+    });
+  }
+  function cardMenu(btn, f, o = {}) {
+    const hid = !!o.hide && hidGet().includes(f.id), note = noteGet(f.id);
+    const d = drop(btn, `<div class="kdrop-h"><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><small><span>${SHORT[f.b]}</span> · <span>кв. ${f.n}</span></small></div><div class="kdrop-m">
+      <button type="button" data-cm="share">${icon('share')}Поделиться</button>
+      <button type="button" data-cm="memo">${icon('pen')}${note ? 'Изменить заметку' : 'Заметка'}</button>
+      <button type="button" data-cm="pdf">${icon('printer')}Скачать лист</button>
+      ${o.hide ? `<button type="button" data-cm="hide">${icon(hid ? 'eye' : 'close')}${hid ? 'Вернуть в выдачу' : 'Скрыть'}</button>` : ''}</div>`, 'kdrop-cm', { host: document.getElementById('site') || document.body, pad: 8, flip: true });
+    if (!d) return;
+    menuKeys(d);
+    const url = new URL(R.url('flat.html#flat-' + f.id), location.href).href, txt = shareText(f);
+    d.addEventListener('click', e => {
+      if (e.target.closest('[data-memo-save]')) { const v = d.querySelector('[data-memo-in]').value.trim().slice(0, NOTE_MAX); noteSet(f.id, v); closeDrops(true); ktoast(v ? 'Заметка сохранена' : 'Заметка удалена'); if (o.memo) o.memo(f.id); return; }
+      if (e.target.closest('[data-memo-del]')) { noteSet(f.id, ''); closeDrops(true); ktoast('Заметка удалена'); if (o.memo) o.memo(f.id); return; }
+      const b = e.target.closest('[data-cm]'); if (!b) return; const k = b.dataset.cm;
+      if (k === 'share') {
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) { closeDrops(); navigator.share({ title: txt, text: txt, url }).catch(() => {}); return; }
+        d.innerHTML = `<div class="kdrop-h"><b>Поделиться</b><small><span>${SHORT[f.b]}</span> · <span>кв. ${f.n}</span></small></div><div class="kdrop-m"><button type="button" data-cm="copy">${icon('link')}Скопировать ссылку</button><a href="https://wa.me/?text=${encodeURIComponent(txt + ' ' + url)}" target="_blank" rel="noopener" data-cm="out">${icon('wa')}WhatsApp</a><a href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-cm="out">${icon('tg')}Telegram</a></div>`;
+        d.querySelector('button').focus({ preventScroll: true }); return;
+      }
+      if (k === 'copy') { closeDrops(true); (navigator.clipboard ? navigator.clipboard.writeText(txt + ' ' + url) : Promise.reject()).then(() => ktoast('Ссылка на квартиру скопирована'), () => ktoast(url)); return; }
+      if (k === 'out') { setTimeout(() => closeDrops(), 0); return; }
+      if (k === 'memo') { d.innerHTML = memoDrop(f); d.classList.add('kdrop-memo'); const ta = d.querySelector('[data-memo-in]'); ta.value = noteGet(f.id); memoCnt(d, f); ta.focus({ preventScroll: true }); return; }
+      if (k === 'pdf') { closeDrops(true); printSheet(f, btn); return; }
+      if (k === 'hide') { closeDrops(true); o.hide(f.id, !hid); }
+    });
+    d.addEventListener('input', () => memoCnt(d, f));
+  }
+  /* кнопка «•••» на карточках каталога (карточку рисует shell.js — кнопку добавляем после отрисовки); нажатие не открывает квартиру */
+  function cardMore(root, o = {}) {
+    root.querySelectorAll('.card').forEach(c => {
+      const pic = c.querySelector('.pic'); if (!pic || pic.querySelector('.pmore')) return; const id = +c.dataset.id;
+      pic.insertAdjacentHTML('beforeend', `<button type="button" class="pmore" aria-label="Ещё действия" aria-haspopup="menu" aria-expanded="false" title="Поделиться, заметка, лист${o.hide ? ', скрыть' : ''}">${icon('more')}</button>`);
+      const b = pic.lastElementChild;
+      b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); const f = FL.find(x => x.id === id); if (f) cardMenu(b, f, o); });
+      b.addEventListener('pointerdown', e => e.stopPropagation());
+      b.addEventListener('contextmenu', e => e.stopPropagation());
+    });
+  }
+  /* машиноместо и кладовая к квартире (Брусника: «+ Кладовую», «+ Машино-место»; 06.12.2026). Список — настоящие объекты из Макро (BQ.items) этого ЖК;
+     выбор хранится в браузере; на странице квартиры — сумма «квартира + место». Уровня паркинга в выгрузке нет — показываем, только если появится */
+  const ADDK = { parking: ['Машино-место', 'car', ['машиноместо', 'машиноместа', 'машиномест']], store: ['Кладовая', 'box', ['кладовая', 'кладовые', 'кладовых']] };
+  const addGet = id => { try { return JSON.parse(localStorage.getItem('bq-add-' + id) || '{}'); } catch (e) { return {}; } };
+  const addSet = (id, v) => { try { if (Object.keys(v).length) localStorage.setItem('bq-add-' + id, JSON.stringify(v)); else localStorage.removeItem('bq-add-' + id); } catch (e) {} };
+  const itemsOf = (b, k) => ((window.BQ.items || {})[k] || []).filter(x => x.b === b);
+  // очередь и подъезд места или кладовой (q, e из Макро): номера повторяются по очередям и подъездам (06.12.2026)
+  const whereOf = x => [META[x.b] && META[x.b].queues && x.q ? `<span>${x.q} очередь</span>` : '', x.e ? `<span>Подъезд ${x.e}</span>` : ''].filter(Boolean).join(' · ');
+  const whereTxt = x => [META[x.b] && META[x.b].queues && x.q ? TR(`${x.q} очередь`) : '', x.e ? TR(`Подъезд ${x.e}`) : ''].filter(Boolean).join(' · ');
+  const itemById = (k, id) => ((window.BQ.items || {})[k] || []).find(x => x.id === +id);
+  const addPend = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem('bq-add-pend') || 'null'); if (v) localStorage.setItem('bq-add-pend', JSON.stringify(v)); else localStorage.removeItem('bq-add-pend'); } catch (e) { return null; } };
+  function addPick(f, k, done) {
+    const L = itemsOf(f.b, k).sort((a, b) => a.p - b.p || a.a - b.a || String(a.n).localeCompare(String(b.n), 'ru', { numeric: true })), [t, ic, w] = ADDK[k];
+    let cur = addGet(f.id)[k] || null;
+    if (!L.length) { modal(`<div class="km-ic">${icon(ic)}</div><h3>${t}</h3><p><span>${SHORT[f.b]}</span>: <span>${k === 'parking' ? 'свободных машиномест сейчас нет' : 'свободных кладовых сейчас нет'}</span>. <span>Менеджер скажет, когда появятся.</span></p><div class="km-row"><button class="kb pri" data-call>${icon('phone')}Спросить менеджера</button><button class="kb" data-km-x>Закрыть</button></div>`); return; }
+    const lv = L.some(x => whereOf(x));
+    const m = modal(`<div class="km-ic">${icon(ic)}</div><h3>${k === 'parking' ? 'Машино-место к квартире' : 'Кладовая к квартире'}</h3>
+      <p><span>${SHORT[f.b]}</span>, <span>кв. ${f.n}</span>. <span>В продаже ${L.length} ${plural(L.length, ...w)}.</span> <span>Номер, площадь и цена — из базы отдела продаж, схему покажет менеджер.</span></p>
+      <div class="kadd-h${lv ? ' lv' : ''}" aria-hidden="true"><span>Номер</span><span>Площадь</span>${lv ? '<span>Где</span>' : ''}<span>Цена</span></div>
+      <div class="kadd${lv ? ' lv' : ''}" role="radiogroup" aria-label="${t}">${L.map(x => `<button type="button" role="radio" aria-checked="${x.id === cur}" data-ad="${x.id}"><span class="num">№ ${x.n}</span><span class="num">${area(x.a)} м²</span>${lv ? `<span class="kadd-w">${whereOf(x) || '—'}</span>` : ''}<b class="num">${fmt(x.p)} ₸</b></button>`).join('')}</div>
+      <div class="kadd-f"><p class="num" data-ad-sum></p><div class="km-row">${cur ? `<button class="kb" data-ad-del>${icon('close')}Убрать</button>` : ''}<button class="kb pri" data-ad-ok disabled>${icon('check')}Добавить</button></div></div>`, 'wide kadd-box');
+    const paint = () => { const x = L.find(y => y.id === cur); m.querySelector('[data-ad-sum]').innerHTML = x ? `<span><span>Квартира</span> <span class="num">${fmt(f.p)} ₸</span> + <span>${t.toLowerCase()}</span> <span class="num">№ ${x.n}</span> <span class="num">${fmt(x.p)} ₸</span></span><b>= ${fmt(f.p + x.p)} ₸</b>` : `<span>Выберите ${k === 'parking' ? 'место' : 'кладовую'} в списке</span>`; m.querySelector('[data-ad-ok]').disabled = !x || x.id === addGet(f.id)[k]; m.querySelectorAll('[data-ad]').forEach(b => b.setAttribute('aria-checked', +b.dataset.ad === cur)); };
+    paint();
+    const box = m.querySelector('.km-box');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-ad]'); if (b) { cur = +b.dataset.ad; paint(); return; }
+      if (e.target.closest('[data-ad-ok]')) { const v = addGet(f.id); v[k] = cur; addSet(f.id, v); const p = addPend(); if (p && p.k === k) addPend(null); closeModal(); ktoast(`${t} добавлено к квартире`.replace('Кладовая добавлено', 'Кладовая добавлена')); if (done) done(); return; }
+      if (e.target.closest('[data-ad-del]')) { const v = addGet(f.id); delete v[k]; addSet(f.id, v); closeModal(); ktoast(k === 'parking' ? 'Машино-место убрано' : 'Кладовая убрана'); if (done) done(); }
+    });
+    box.querySelector('.kadd').addEventListener('keydown', e => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const B = [...box.querySelectorAll('[data-ad]')], i = B.indexOf(document.activeElement), n = B[Math.max(0, Math.min(B.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))]; n.focus(); n.click(); });
+    const sel = box.querySelector('[aria-checked="true"]'); if (sel) sel.scrollIntoView({ block: 'center' });
+  }
+  /* блок на странице квартиры: кнопки «+ Машино-место», «+ Кладовая» и итог «квартира + место = сумма» */
+  function addHTML(f) {
+    const ks = Object.keys(ADDK).filter(k => itemsOf(f.b, k).length); if (!ks.length) return '';
+    const v = addGet(f.id), sel = ks.map(k => [k, v[k] && itemById(k, v[k])]).filter(x => x[1]), pend = addPend();
+    const pendX = pend && pend.b === f.b && !v[pend.k] && itemById(pend.k, pend.id);
+    const lo = k => Math.min(...itemsOf(f.b, k).map(x => x.p)), pr = x => (x >= 1e6 ? mln(x) : fmt(x)) + ' ₸';
+    return `<div class="fx-add">
+      ${pendX ? `<div class="fx-add-p">${icon(ADDK[pend.k][1])}<span><span>${pend.k === 'parking' ? 'Вы выбрали машино-место' : 'Вы выбрали кладовую'}</span> <span class="num">№ ${pendX.n}</span> · <span class="num">${fmt(pendX.p)} ₸</span></span><button type="button" class="lnk" data-add-pend>Добавить сюда</button></div>` : ''}
+      ${sel.map(([k, x]) => `<div class="fx-add-r">${icon(ADDK[k][1])}<span><b><span>${ADDK[k][0]}</span> <span class="num">№ ${x.n}</span></b><small class="num">${whereOf(x) ? whereOf(x) + ' · ' : ''}${area(x.a)} м² · ${fmt(x.p)} ₸</small></span><button type="button" class="lnk" data-add="${k}">Изменить</button><button type="button" class="kb sm ic" data-add-x="${k}" aria-label="Убрать" title="Убрать">${icon('close')}</button></div>`).join('')}
+      ${sel.length ? `<div class="fx-add-t"><span>${['Квартира', ...sel.map(([k]) => k === 'parking' ? 'место' : 'кладовая')].map(x => `<span>${x}</span>`).join(' + ')}</span><b class="num">${fmt(f.p + sel.reduce((s, [, x]) => s + x.p, 0))} ₸</b></div>` : ''}
+      <div class="fx-add-b">${ks.filter(k => !v[k]).map(k => `<button type="button" class="kb sm" data-add="${k}">${icon(ADDK[k][1])}<span>+ ${ADDK[k][0]}</span><small class="num">от ${pr(lo(k))}</small></button>`).join('')}</div></div>`;
+  }
+  /* «добавить к квартире» из каталога помещений: к квартире из избранного или просмотренных в этом ЖК; если таких нет — запомнить выбор до выбора квартиры */
+  function addTo(k, id) {
+    const x = itemById(k, id); if (!x) return; const [t, ic] = ADDK[k];
+    const ids = [...new Set([...store('bq-fav'), ...store('bq-seen')])], L = ids.map(i => FL.find(f => f.id === i)).filter(f => f && f.b === x.b).slice(0, 6);
+    const head = `<div class="km-ic">${icon(ic)}</div><h3>${t} № ${x.n} к квартире</h3><p><span>${SHORT[x.b]}</span>${whereOf(x) ? ' · ' + whereOf(x) : ''} · <span class="num">${area(x.a)} м²</span> · <span class="num">${fmt(x.p)} ₸</span>. <span>Одна бронь и один договор с квартирой.</span></p>`;
+    if (!L.length) {
+      const m = modal(`${head}<div class="km-empty">${icon('home')}<span>Сначала выберите квартиру в ${SHORT[x.b]}: мы запомним ${k === 'parking' ? 'это место' : 'эту кладовую'} и предложим добавить ${k === 'parking' ? 'его' : 'её'} на странице квартиры.</span></div>
+        <div class="km-row"><a class="kb pri" href="flats.html#zk-${x.b}" data-add-go>${icon('search')}Выбрать квартиру</a><button class="kb" data-km-x>Отмена</button></div>`);
+      m.querySelector('[data-add-go]').addEventListener('click', () => addPend({ k, id: x.id, b: x.b }), true); return;
+    }
+    const m = modal(`${head}<p class="km-sub">Ваши квартиры в этом ЖК: из избранного и просмотренных</p><div class="kfav">${L.map(f => { const has = addGet(f.id)[k]; return `<div class="kfav-r"><button type="button" class="kfav-o" data-add-to="${f.id}"><i class="kc-pic"><img src="${f.pl}" alt=""></i><span><b>${roomsWord(f.r)}, ${area(f.a)} м²</b>кв. ${f.n} · ${f.fl} этаж · ${mln(f.p)} ₸${has ? `<em>уже есть ${k === 'parking' ? 'место' : 'кладовая'} № ${(itemById(k, has) || {}).n || ''}</em>` : ''}</span></button></div>`; }).join('')}</div>
+      <div class="km-row"><a class="kb" href="flats.html#zk-${x.b}" data-add-go>${icon('search')}Другая квартира</a></div>`, 'wide');
+    m.querySelectorAll('.kc-pic img').forEach(fitPlan);
+    m.querySelector('[data-add-go]').addEventListener('click', () => addPend({ k, id: x.id, b: x.b }), true);
+    m.querySelectorAll('[data-add-to]').forEach(b => b.onclick = () => { const f = FL.find(y => y.id === +b.dataset.addTo), v = addGet(f.id); v[k] = x.id; addSet(f.id, v);
+      m.querySelector('.km-box').innerHTML = `<button class="km-x" data-km-x aria-label="Закрыть">${icon('close')}</button><div class="km-ic ok">${icon('check')}</div><h3>Добавили к квартире</h3><p><span>${t}</span> <span class="num">№ ${x.n}</span> + <span>квартира</span> <span class="num">№ ${f.n}</span>: <b class="num">${fmt(f.p + x.p)} ₸</b>. <span>Менеджер оформит их одной бронью.</span></p><div class="km-row"><a class="kb pri" href="${R.url('flat.html#flat-' + f.id)}">${icon('arrow')}Открыть квартиру</a><button class="kb" data-km-x>Готово</button></div>`; });
+  }
   function flatHTML(f, favOn) {
     const z = ZK[f.b], m = META[f.b], st = status(f.b), d = delta(f), fls = floorsOf(f), same = samePlan(f);
     const facts = [['ruler', 'Площадь', area(f.a) + ' м²'], ['door', 'Комнат', f.r], ['stairs', 'Этаж', f.fl + (fls ? ' из ' + fls : '')], ['building', 'Подъезд', f.e], ['key', 'Квартира', '№ ' + f.n], ['clock', 'Срок', st.t.replace('Сдача: ', '')], ['star', 'Класс', m.cls]];
     if (m.ceil) facts.push(['ceil', 'Потолки', m.ceil]);
+    /* «Все характеристики» (Брусника): всё, что есть в данных квартиры и ЖК, — раскрывается под главным (06.12.2026) */
+    const lrt = nearMin(f.b, 'lrt'), cnt = FL.filter(x => x.b === f.b && x.q === f.q && x.e === f.e && x.fl === f.fl).length, k0 = SLOTS[f.b + '-' + f.e];
+    const more = [['building', 'Жилой комплекс', z.name], ['pin', 'Адрес', z.addr], ['map', 'Район', z.area]];
+    if (m.queues) more.push(['layers', 'Очередь', f.q]);
+    more.push(['wallet', 'Цена', fmt(f.p) + ' ₸'], ['tag', 'Цена за м²', fmt(f.m2) + ' ₸'], ['trend', 'Средняя за м² в ЖК', fmt(Math.round(avgM2(f) / 1000) * 1000) + ' ₸'], ['bank', 'Ипотека от', fmt(monthly(f.p, f.b)) + ' ₸/мес'],
+      ['key', 'Способы покупки', ['full', ...m.pay].map(x => `<span>${PAYN[x]}</span>`).join(', ')], ['doc', 'Код планировки', f.pn || '—'], ['home', 'Таких планировок в продаже', same], ['grid', 'Квартир на этаже', k0 || '—'], ['users', 'В продаже на этаже', cnt]);
+    if (lrt != null) more.push(['route', 'До ЛРТ на машине', lrt + ' мин']);
+    more.push(['cal', 'Цена указана на', window.BQ.updated || '—']);
+    const back = catGet();
     const sim = similar(f);
     return `
     <div class="fx">
-      <div class="fx-top"><button class="fx-back" data-fx-back>${icon('back')}Все квартиры</button><span class="fx-crumb">Главная / ${z.name} / Квартира ${f.n}</span><button type="button" class="kb fx-pdf" data-fx-pdf>${icon('printer')}PDF-лист</button></div>
+      <div class="fx-top"><button class="fx-back" data-fx-back>${icon('back')}${back ? 'Вернуться к выбору' : 'Все квартиры'}</button><span class="fx-crumb">Главная / ${z.name} / Квартира ${f.n}</span><button type="button" class="kb fx-pdf" data-fx-pdf>${icon('printer')}PDF-лист</button></div>
       <div class="fx-main">
         <div class="fx-view">
           <div class="fx-tabs" role="tablist"><button aria-selected="true" data-tab="plan">${icon('home')}Планировка</button><button data-tab="floor">${icon('layers')}На этаже</button><button data-tab="house">${icon('grid')}В подъезде</button>${m.pano ? `<a href="${m.pano}" target="_blank" rel="noopener">${icon('cube')}3D-тур</a>` : ''}</div>
@@ -518,16 +710,20 @@
           <div class="fx-pane" data-pane="floor">${floorPlan(f)}<p class="fx-note">${icon('info')}Схема этажа упрощена: показан порядок квартир в подъезде, без точной геометрии.</p></div>
           <div class="fx-pane" data-pane="house">${entranceGrid(f)}</div>
         </div>
+        <div class="fx-list"><h2>Главное о квартире</h2><dl class="fx-dl">${facts.map(([i, l, v]) => `<div>${icon(i)}<dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <details class="fx-all"><summary><span>Все характеристики</span><small class="num">ещё ${more.length}</small>${icon('down', 'fx-all-c')}</summary><dl class="fx-dl">${more.map(([i, l, v]) => `<div>${icon(i)}<dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
+          ${same > 1 ? `<details class="fx-hint fx-same"><summary>${icon('layers')}<span>Такая планировка ещё в ${same - 1} ${plural(same - 1, 'квартире', 'квартирах', 'квартирах')} этого ЖК, на разных этажах.</span>${icon('down', 'fx-same-c')}</summary>${floorRows(f)}</details>` : `<div class="fx-hint">${icon('layers')}Такая планировка одна в продаже.</div>`}</div>
         <div class="fx-side" data-drop-host>
           <h1>${roomsWord(f.r)}, ${area(f.a)} м²</h1>
           <dl class="fx-key">${sameFloors(f).length > 1 ? `<div><dt>Этаж</dt><dd><button type="button" class="fx-flb num" data-fx-floors aria-expanded="false" aria-haspopup="dialog" title="Эта планировка на других этажах">${f.fl}${fls ? ' из ' + fls : ''}${icon('down')}</button></dd></div>` : `<div><dt>Этаж</dt><dd class="num">${f.fl}${fls ? ' из ' + fls : ''}</dd></div>`}<div><dt>Подъезд</dt><dd class="num">${f.e}</dd></div><div><dt>Квартира</dt><dd class="num">№ ${f.n}</dd></div></dl>
-          <p class="fx-zk">${z.name}</p><p class="fx-addr">${icon('pin')}<span>${z.addr}<span class="zd-area"> · ${z.area}</span></span></p>
+          <a class="fx-zkc" href="${R.url('project.html#' + f.b)}"><img src="${(S().PHOTO || {})[f.b] || ''}" alt="" loading="lazy"><span><b>${z.name}</b><small>Страница жилого комплекса</small></span>${icon('arrow')}</a><p class="fx-addr">${icon('pin')}<span>${z.addr}<span class="zd-area"> · ${z.area}</span></span></p>
           <div class="fx-tags">${tags(f.b).map(t => `<span class="tg tg-${t.k}">${icon(t.i)}${t.t}</span>`).join('')}</div>
           <div class="fx-price"><b class="num">${fmt(f.p)} ₸</b><span class="num">${fmt(f.m2)} ₸ за м²</span>
             ${d <= -1 ? `<em class="good">${icon('tag')}На ${-d}% дешевле средней цены за м² в ${SHORT[f.b]}</em>` : d >= 1 ? `<em>${icon('info')}Цена за м² выше средней по ${SHORT[f.b]} на ${d}%: высокий этаж или удачная планировка</em>` : `<em>${icon('info')}Средняя цена за м² по ${SHORT[f.b]}</em>`}</div>
           <div class="fx-month"><span>${icon('bank')}Ипотека</span><b class="num" data-fx-m>${fmt(monthly(f.p, f.b))} ₸/мес</b><button class="lnk" data-fx-calc>Изменить расчёт</button></div>
+          <div class="fx-add-w" data-add-w>${addHTML(f)}</div>
           <div class="fx-acts">
-            <button class="kb pri" data-fx-book>${icon('key')}Забронировать</button>
+            <div class="fx-main-b"><button class="kb pri" data-fx-book>${icon('key')}Забронировать</button><button class="kb" data-fx-consult>${icon('phone')}Консультация</button></div>
             <button class="kb" data-fx-visit>${icon('cal')}Записаться на показ</button>
             <div class="fx-mini">
               <button class="kb" data-fx-fav aria-pressed="${!!favOn}">${icon('heart')}<span>В избранное</span></button>
@@ -536,16 +732,14 @@
             </div>
           </div>
           <div class="fx-memo-w" data-memo-w>${memoHTML(f)}</div>
-          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div><a class="kb sm" href="https://wa.me/77008000016?text=${encodeURIComponent(`Здравствуйте! Интересует ${roomsWord(f.r)} ${area(f.a)} м², кв. ${f.n} в ${z.name}`)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
+          <div class="fx-mgr">${icon('phone')}<div><b>Отдел продаж</b><span>+7 700 800 00 16 · Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div><a class="kb sm" data-fx-wa href="${waMgr(f)}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a></div>
         </div>
       </div>
       <section class="fx-sec" id="fxCalc"><h2>Сколько платить</h2><p class="fx-sub">Сравните три способа покупки: платёж, сумму сразу и выгоду.</p>${payCards(f)}</section>
-      <section class="fx-sec fx-two"><div class="fx-list"><h2>Главное о квартире</h2><dl class="fx-dl">${facts.map(([i, l, v]) => `<div>${icon(i)}<dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
-        ${same > 1 ? `<details class="fx-hint fx-same"><summary>${icon('layers')}<span>Такая планировка ещё в ${same - 1} ${plural(same - 1, 'квартире', 'квартирах', 'квартирах')} этого ЖК, на разных этажах.</span>${icon('down', 'fx-same-c')}</summary>${floorRows(f)}</details>` : `<div class="fx-hint">${icon('layers')}Такая планировка одна в продаже.</div>`}${extrasHint(f)}</div>
-        <div class="fx-nm"><h2>Что рядом с домом</h2>${nearMap(f.b)}</div></section>
+      <section class="fx-sec fx-nms"><h2>Что рядом с домом</h2>${nearMap(f.b)}</section>
       ${zkTabs(f)}
       ${houseCut(f)}
-      ${sim.length ? `<section class="fx-sec"><h2>Похожие квартиры</h2><div class="fx-sim">${sim.map(x => `<a class="fx-s" data-flat="${x.id}" href="${R.url('flat.html#flat-' + x.id)}" style="text-decoration:none"><img src="${x.pl}" alt="" loading="lazy"><b>${roomsWord(x.r)}, ${area(x.a)} м²</b><span>${SHORT[x.b]} · ${x.fl} этаж</span><em class="num">${mln(x.p)} ₸</em></a>`).join('')}</div>${simAll(f)}</section>` : ''}
+      ${sim.length ? `<section class="fx-sec"><h2>Похожие квартиры</h2><div class="fx-sim">${sim.map(x => `<div class="fx-sw"><a class="fx-s" data-flat="${x.id}" href="${R.url('flat.html#flat-' + x.id)}" style="text-decoration:none"><img src="${x.pl}" alt="" loading="lazy"><b>${roomsWord(x.r)}, ${area(x.a)} м²</b><span>${SHORT[x.b]} · ${x.fl} этаж</span><em class="num">${mln(x.p)} ₸</em></a><button type="button" class="pmore" data-sim-m="${x.id}" aria-label="Ещё действия" aria-haspopup="menu" aria-expanded="false" title="Поделиться, заметка, лист">${icon('more')}</button></div>`).join('')}</div>${simAll(f)}</section>` : ''}
       <div class="fx-stick" id="fxStick"><div class="fx-stick-in"><div class="fx-stick-p"><b class="num">${fmt(f.p)} ₸</b><span><i>${roomsWord(f.r)} · </i>${area(f.a)} м² · ${f.fl} этаж</span></div><a class="kb ic" href="tel:+77008000016" aria-label="Позвонить в отдел продаж">${icon('phone')}</a><button class="kb pri" data-fx-book>${icon('key')}Забронировать</button></div></div>
     </div>`;
   }
@@ -557,19 +751,19 @@
   const seen = () => store('bq-seen').map(id => FL.find(f => f.id === id)).filter(Boolean);
   function compare(onOpen) {
     const L = [...cmp].map(id => FL.find(f => f.id === id)).filter(Boolean);
-    if (L.length < 2) { modal(`<div class="km-ic">${icon('compare')}</div><h3>Сравнение квартир</h3><p>Добавьте хотя бы две квартиры: кнопка ${icon('compare')} есть на карточке и на странице квартиры.</p><button class="kb pri" data-km-x>Понятно</button>`); return; }
+    if (L.length < 2) { modal(`<div class="km-ic">${icon('compare')}</div><h3>Сравнение квартир</h3><p>Добавьте хотя бы две квартиры: кнопка ${icon('compare')} есть на карточке и на странице квартиры.</p><div class="km-row"><a class="kb pri" href="${R.url('flats.html')}">${icon('search')}Выбрать квартиры</a><button class="kb" data-km-x>Понятно</button></div>`); return; }
     const best = (fn, dir) => { const v = L.map(fn); const b = dir > 0 ? Math.max(...v) : Math.min(...v); return v.map(x => x === b && v.some(y => y !== b)); };
-    const R = [
+    const ROWS = [
       ['Цена', f => f.p, f => fmt(f.p) + ' ₸', -1], ['За м²', f => f.m2, f => fmt(f.m2) + ' ₸', -1], ['Платёж в месяц', f => monthly(f.p, f.b), f => fmt(monthly(f.p, f.b)) + ' ₸', -1],
       ['Площадь', f => f.a, f => area(f.a) + ' м²', 1], ['Комнат', f => f.r, f => f.r, 0], ['Этаж', f => f.fl, f => f.fl + (floorsOf(f) ? ' из ' + floorsOf(f) : ''), 0],
       ['Срок', f => 0, f => status(f.b).t.replace('Сдача: ', ''), 0], ['Класс', f => 0, f => META[f.b].cls, 0], ['Потолки', f => 0, f => META[f.b].ceil || '—', 0],
       ['Покупка', f => 0, f => ['full', ...META[f.b].pay].map(x => `<span>${PAYN[x]}</span>`).join(', '), 0], ['Цена к средней', f => delta(f), f => (delta(f) > 0 ? '+' : '') + delta(f) + '%', -1]];
     /* «Только различия» (как у Самолёта и Брусники): одинаковые строки прячутся, выбор запоминается */
-    const same = R.map(([, , t]) => new Set(L.map(f => String(t(f)))).size === 1), sameN = same.filter(Boolean).length;
+    const same = ROWS.map(([, , t]) => new Set(L.map(f => String(t(f)))).size === 1), sameN = same.filter(Boolean).length;
     let diff = false; try { diff = localStorage.getItem('bq-cmp-diff') === '1'; } catch (e) {}
     const m = modal(`<h3>${icon('compare')} Сравнение · ${L.length}</h3><div class="kcmp-top"><p>Лучшее значение в строке подсвечено.</p><label class="kswitch"${sameN ? '' : ' title="Все строки различаются"'}><input type="checkbox" role="switch" data-cmp-diff${diff && sameN ? ' checked' : ''}${sameN ? '' : ' disabled'}><span class="ks-t" aria-hidden="true"></span>Только различия</label></div>
       <div class="kcmp${diff && sameN ? ' diff' : ''}"><table><thead><tr><th></th>${L.map(f => `<th><button data-cmp-open="${f.id}"><img src="${f.pl}" alt=""><b>${SHORT[f.b]}</b><span>кв. ${f.n}</span></button><button class="kcmp-x" data-cmp-x="${f.id}" aria-label="Убрать">${icon('close')}</button></th>`).join('')}</tr></thead>
-      <tbody>${R.map(([n, v, t, d], k) => { const b = d ? best(v, d) : []; return `<tr${same[k] ? ' class="same"' : ''}><td>${n}</td>${L.map((f, i) => `<td class="${b[i] ? 'best' : ''}">${t(f)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
+      <tbody>${ROWS.map(([n, v, t, d], k) => { const b = d ? best(v, d) : []; return `<tr${same[k] ? ' class="same"' : ''}><td>${n}</td>${L.map((f, i) => `<td class="${b[i] ? 'best' : ''}">${t(f)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>
       <p class="kcmp-n"${diff && sameN ? '' : ' hidden'}>Скрыто одинаковых строк: ${sameN}</p>`, 'wide xl');
     const sw = m.querySelector('[data-cmp-diff]');
     sw.onchange = () => { m.querySelector('.kcmp').classList.toggle('diff', sw.checked); m.querySelector('.kcmp-n').hidden = !sw.checked; try { localStorage.setItem('bq-cmp-diff', sw.checked ? '1' : '0'); } catch (e) {} };
@@ -579,16 +773,32 @@
   function chess(b, rf = 0) {
     const groups = [...new Set(FL.filter(f => f.b === b).map(f => f.q + '-' + f.e))].sort((x, y) => x.localeCompare(y, 'ru', { numeric: true }));
     return `<div class="kch">${groups.map(g => { const [q, e] = g.split('-').map(Number), L = FL.filter(f => f.b === b && f.q === q && f.e === e), k = SLOTS[b + '-' + e] || 4, top = floorsOf(L[0]) || Math.max(...L.map(f => f.fl));
-      let h = ''; for (let fl = top; fl >= 2; fl--) { h += `<span class="kch-fl">${fl}</span>`; for (let s = 0; s < k; s++) { const x = L.find(y => y.fl === fl && y.s === s); h += x ? `<a class="kch-c r${Math.min(x.r, 4)} ${rf && Math.min(x.r, 4) !== rf ? 'dim' : ''}" data-flat="${x.id}" href="${R.url('flat.html#flat-' + x.id)}" style="text-decoration:none"><b>${x.r}к</b><span>${mln(x.p)}</span></a>` : '<i class="kch-c sold"></i>'; } }
+      let h = ''; for (let fl = top; fl >= 2; fl--) { h += `<span class="kch-fl">${fl}</span>`; for (let s = 0; s < k; s++) { const x = L.find(y => y.fl === fl && y.s === s); h += x ? `<a class="kch-c r${Math.min(x.r, 4)} ${rf && Math.min(x.r, 4) !== rf ? 'dim' : ''}" data-flat="${x.id}" href="${R.url('flat.html#flat-' + x.id)}" style="text-decoration:none"><b>${x.r}к <small>№${x.n}</small></b><span>${area(x.a)} м²</span><span>${mln(x.p)}</span></a>` : '<i class="kch-c sold"></i>'; } }
       return `<div class="kch-e" data-ent="${q}-${e}"><div class="kch-h">${META[b].queues ? q + ' очередь · ' : ''}Подъезд ${e}<span>${kv(L.length)}</span></div><div class="kch-g" style="--k:${k}">${h}</div></div>`; }).join('')}</div>`;
+  }
+  /* кнопка отправки недоступна, пока не заполнены имя (если есть) и телефон полностью (BI, 06.12.2026) */
+  // под кнопкой — чего не хватает, чтобы она включилась (аудит 06.12.2026: «кнопка выключена без объяснения»)
+  function gateSubmit(m, name) {
+    const fm = m.querySelector('form'); if (!fm) return;
+    const sb = fm.querySelector('[type="submit"]'), ph = fm.querySelector('.ph'), nm = name ? fm.querySelector('input:not(.ph)') : null;
+    const need = document.createElement('small'); need.className = 'km-need'; need.setAttribute('aria-live', 'polite'); need.id = 'kneed' + Math.random().toString(36).slice(2, 8);
+    sb.insertAdjacentElement('afterend', need); sb.setAttribute('aria-describedby', need.id);
+    const chk = () => {
+      const noPh = ph.value.replace(/\D/g, '').length !== 11, noNm = !!nm && nm.value.trim().length < 2;
+      sb.disabled = noPh || noNm;
+      // номер с красной рамкой уже объясняет подсказка под полем — здесь не повторяем
+      const phT = noPh && !ph.classList.contains('bad');
+      need.textContent = noNm && phT ? 'Введите имя (от 2 букв) и номер телефона' : noNm ? 'Введите имя: хотя бы 2 буквы' : phT ? 'Введите номер телефона полностью' : '';
+    };
+    fm.addEventListener('input', chk); new MutationObserver(chk).observe(ph, { attributes: true, attributeFilter: ['class'] }); chk();
   }
   function alertForm(desc) {
     const m = modal(`<div class="km-ic">${icon('bell')}</div><h3>Сообщить о новых квартирах</h3><p>${desc ? `<b>${desc}</b><br>` : ''}Напишем, когда появятся подходящие квартиры, стартует новая очередь или снизится цена.</p>
       <div class="km-days km-ch">${['WhatsApp', 'Telegram', 'SMS'].map((x, i) => `<button type="button" aria-pressed="${!i}">${x}</button>`).join('')}</div>
-      <form class="km-f" novalidate><input placeholder="+7 7__ ___ __ __" inputmode="tel" class="ph" aria-label="Телефон"><button class="kb pri" type="submit">${icon('bell')}Подписаться</button><small>В прототипе подписка не сохраняется.</small></form>`);
-    phoneMask(m.querySelector('.ph'));
+      <form class="km-f" novalidate><input placeholder="+7 7__ ___ __ __" inputmode="tel" class="ph" aria-label="Телефон"><button class="kb pri" type="submit">${icon('bell')}Подписаться</button></form>`);
+    phoneMask(m.querySelector('.ph')); gateSubmit(m, false);
     m.querySelectorAll('.km-days button').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
-    m.querySelector('form').onsubmit = e => { e.preventDefault(); const ph = m.querySelector('.ph'); if (ph.value.replace(/\D/g, '').length !== 11) { ph.classList.add('bad'); return; } m.querySelector('form').outerHTML = '<p class="km-s">Готово (прототип): на сайте подписка сохранится и придёт первое сообщение.</p>'; };
+    m.querySelector('form').onsubmit = e => { e.preventDefault(); const ph = m.querySelector('.ph'); if (ph.value.replace(/\D/g, '').length !== 11) { ph.classList.add('bad'); return; } m.querySelector('form').outerHTML = '<p class="km-s">Готово: сообщим, когда появится подходящая квартира или снизится цена.</p>'; };
   }
   const FAQ = [
     ['Можно купить без ипотеки, в рассрочку?', 'Да, в Alatau Plaza Residence есть рассрочка от застройщика, без банка. Срок и первый взнос рассчитывает менеджер под вашу квартиру.'],
@@ -617,7 +827,15 @@
       const d = +rd.value, y = +ry.value, D = f.p * d / 100, L = f.p - D, M = annuity(L, y, pg.rate / 100);
       $('[data-o="mm"]').textContent = fmt(Math.round(M / 100) * 100) + ' ₸'; $('[data-o="mr"]').textContent = `ставка ${pg.rate}%${pg.fixed ? ', фиксированная' : pg.ex ? ', ориентировочно' : ''}`;
       $('[data-o="md"]').textContent = `${d}% · ${mln(D)} ₸`; $('[data-o="my"]').textContent = `${y} ${plural(y, 'год', 'года', 'лет')}`;
-      $('[data-o="mn"]').textContent = pg.note; $('[data-fx-m]').textContent = fmt(Math.round(M / 100) * 100) + ' ₸/мес'; [rd, ry].forEach(setP);
+      $('[data-o="mn"]').textContent = pg.note; const ap = $('[data-fx-apply]'); if (ap) ap.href = R.url(applyURL(f, pg, d, y)); $('[data-fx-m]').textContent = fmt(Math.round(M / 100) * 100) + ' ₸/мес'; [rd, ry].forEach(setP);
+      /* взнос одной кнопкой (20 / 30 / 50%, как у Брусники): ниже минимума программы — недоступна */
+      $$('[data-qd]').forEach(b => { const v = +b.dataset.qd; b.setAttribute('aria-pressed', v === d); b.disabled = v < pg.d[0] || v > pg.d[1]; if (b.disabled) b.title = `В программе «${pg.t}» взнос от ${pg.d[0]}%`; else b.removeAttribute('title'); });
+      /* платёж по всем программам ЖК при этом же взносе и сроке; если программа не допускает такой взнос или срок — берём её ближайший */
+      const all = $('[data-o="all"]');
+      if (all) { const PM = mp.map(g => { const gd = Math.min(g.d[1], Math.max(g.d[0], d)), gy = Math.min(g.y[1], Math.max(g.y[0], y)); return Math.round(annuity(f.p * (1 - gd / 100), gy, g.rate / 100) / 100) * 100; });
+        $('[data-o="mall"]').textContent = `Платёж по всем программам: от ${fmt(Math.min(...PM))} ₸`; $('[data-o="mall2"]').innerHTML = `<span>При взносе ${d}% и сроке ${y} ${plural(y, 'год', 'года', 'лет')}.</span> <span>${mp.some(g => g.fixed) ? 'Ставки, кроме 7-20-25, ориентировочные' : 'Ставки ориентировочные'}: точную назовёт банк.</span>`;
+        all.innerHTML = mp.map(g => { const gd = Math.min(g.d[1], Math.max(g.d[0], d)), gy = Math.min(g.y[1], Math.max(g.y[0], y)), GM = annuity(f.p * (1 - gd / 100), gy, g.rate / 100), dif = gd !== d || gy !== y;
+          return `<button type="button" data-pg2="${g.k}" aria-pressed="${g === pg}"><span><b>${g.t}</b><small><span>${g.rate}%${g.fixed ? ', фиксированная' : ', ориентировочно'}</span>${dif ? ` · ${gd !== d ? `<span>взнос ${gd}%</span>` : ''}${gd !== d && gy !== y ? ', ' : ''}${gy !== y ? `<span>${gy} ${plural(gy, 'год', 'года', 'лет')}</span>` : ''}` : ''}</small></span><em class="num">${fmt(Math.round(GM / 100) * 100)} ₸</em></button>`; }).join(''); }
     };
     /* липкая полоса появляется, когда главная кнопка ушла с экрана (на телефоне видна всегда — см. pages.css) */
     const stick = $('#fxStick'), mainBook = $('.fx-acts [data-fx-book]');
@@ -641,7 +859,17 @@
     $$('.hc [data-hz]').forEach(x => { const b = x.matches('button') ? x : $('.hc-zh', x) || x; b.addEventListener('click', () => hz(x.dataset.hz)); x.addEventListener('mouseenter', () => { if (matchMedia('(hover:hover)').matches) hz(x.dataset.hz); }); });
     root.onclick = e => {
       const t = e.target;
-      if (t.closest('[data-fx-back]')) return api.back();
+      if (t.closest('[data-fx-back]')) { const u = catGet(); if (u) { if (R.PRETTY || !S().go) location.href = u; else S().go(u); return; } return api.back(); } // «Вернуться к выбору»: каталог с теми же фильтрами (06.12.2026)
+      const qd = t.closest('[data-qd]'); if (qd && !qd.disabled) { rd.value = qd.dataset.qd; mort(); return; }
+      const p2 = t.closest('[data-pg2]'); if (p2) { const g = mp.find(x => x.k === p2.dataset.pg2), d0 = +rd.value, y0 = +ry.value; setProg(g); rd.value = Math.min(g.d[1], Math.max(g.d[0], d0)); ry.value = Math.min(g.y[1], Math.max(g.y[0], y0)); mort(); return; }
+      if (t.closest('[data-fx-consult]')) return api.form('call', f);
+      if (t.closest('[data-fx-inst]')) return api.form('inst', f); // своя заявка на рассрочку, не бронь (06.12.2026)
+      if (t.closest('[data-call]')) return api.form('call', f, 'Узнать скидку за оплату'); // «Узнать скидку» в карточке «Наличными»
+      { const wa = t.closest('[data-fx-wa]'); if (wa) { wa.href = waMgr(f); return; } } // текст для WhatsApp — на языке сайта в момент нажатия
+      const ad = t.closest('[data-add]'); if (ad) return addPick(f, ad.dataset.add, addPaint);
+      const ax = t.closest('[data-add-x]'); if (ax) { const v = addGet(f.id); delete v[ax.dataset.addX]; addSet(f.id, v); addPaint(); api.toast(ax.dataset.addX === 'parking' ? 'Машино-место убрано' : 'Кладовая убрана'); return; }
+      if (t.closest('[data-add-pend]')) { const pd = addPend(), v = addGet(f.id); if (pd) { v[pd.k] = pd.id; addSet(f.id, v); addPend(null); addPaint(); api.toast('Добавили к этой квартире'); } return; }
+      const sm = t.closest('[data-sim-m]'); if (sm) { const x = FL.find(y => y.id === +sm.dataset.simM); if (x) cardMenu(sm, x); return; }
       const fl = t.closest('[data-flat]');
       if (fl && +fl.dataset.flat !== f.id) { closeDrops(); if (fl.href) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); } return api.open(+fl.dataset.flat); }
       if (t.closest('[data-fx-calc]')) return $('#fxCalc').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -650,7 +878,7 @@
       if (t.closest('[data-fx-family]')) return api.family(f);
       if (t.closest('[data-fx-fav]')) { api.fav(f.id); $('[data-fx-fav]').setAttribute('aria-pressed', api.isFav(f.id)); return; }
       if (t.closest('[data-fx-cmp]')) { const on = cmpToggle(f.id); $('[data-fx-cmp]').setAttribute('aria-pressed', on); api.toast(on ? 'Добавили к сравнению' : 'Убрали из сравнения'); return; }
-      const shareTxt = `${z(f)} — ${roomsWord(f.r)}, ${area(f.a)} м², ${mln(f.p)} ₸`, url = calcURL();
+      const shareTxt = shareText(f), url = calcURL();
       const fb = t.closest('[data-fx-floors]');
       if (fb) { drop(fb, `<div class="kdrop-h"><b>Эта планировка на других этажах</b><small>${kv(sameFloors(f).length)} в продаже</small></div>${floorRows(f)}`, 'kdrop-fl'); return; }
       const sb = t.closest('[data-fx-share]');
@@ -675,6 +903,12 @@
       }
     };
     const z = x => ZK[x.b].name;
+    const addPaint = () => { const w = $('[data-add-w]'); if (w) w.innerHTML = addHTML(f); };
+    prTitle = `${ZK[f.b].name} – № ${f.n}`;
+    /* правая панель с ценой прилипает на компьютере (Брусника): если панель выше экрана — прилипает нижним краем */
+    const side = $('.fx-side');
+    const stk = () => { if (!side || !side.isConnected) return; const h = (document.getElementById('hdr') || {}).offsetHeight || 76; side.style.setProperty('--fxst', Math.min(h + 16, innerHeight - side.offsetHeight - 16) + 'px'); };
+    if (side && 'ResizeObserver' in window) { new ResizeObserver(stk).observe(side); addEventListener('resize', stk); stk(); }
     /* заметка: текст вставляется как текст (не разметка); «Сохранить» доступна, когда текст изменился */
     const memoCount = d => { const ta = d.querySelector('[data-memo-in]'), v = ta.value; d.querySelector('[data-memo-c]').textContent = `${v.length} / ${NOTE_MAX}`; d.querySelector('[data-memo-save]').disabled = v.trim() === noteGet(f.id) || (!v.trim() && !noteGet(f.id)); };
     const memoPaint = focus => { const w = $('[data-memo-w]'); w.innerHTML = memoHTML(f); const tt = w.querySelector('.fx-memo-t'); if (tt) tt.textContent = noteGet(f.id); if (focus) { const b = w.querySelector('[data-fx-memo]'); if (b) b.focus({ preventScroll: true }); } };
@@ -694,18 +928,22 @@
   /* ---------- окна: заявка, семья, кабинет ---------- */
   function modal(html, cls = '') {
     let m = document.getElementById('kmodal');
-    if (!m) { m = document.createElement('div'); m.id = 'kmodal'; m.className = 'km'; (document.getElementById('site') || document.body).appendChild(m); m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-km-x]')) closeModal(); }); }
+    if (!m) { m = document.createElement('div'); m.id = 'kmodal'; m.className = 'km'; (document.getElementById('site') || document.body).appendChild(m); m.addEventListener('click', e => { if (e.target === m && m._guard > Date.now()) return; if (e.target === m || e.target.closest('[data-km-x]')) closeModal(); }); }
     m.innerHTML = `<div class="km-box ${cls}" role="dialog" aria-modal="true"><button class="km-x" data-km-x aria-label="Закрыть">${icon('close')}</button>${html}</div>`;
     requestAnimationFrame(() => m.classList.add('on'));
+    /* фокус по киту владелицы (roadmap/compare/dialog.md): при открытии — в окно, Tab не уходит за окно, при закрытии — назад на кнопку, которая открыла */
+    if (!m.classList.contains('on') || !m._back) m._back = document.activeElement && document.activeElement !== document.body && !m.contains(document.activeElement) ? document.activeElement : m._back;
+    if (!m._trap) { m._trap = 1; m.addEventListener('keydown', e => { if (e.key !== 'Tab' || !m.classList.contains('on')) return; const L = [...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),textarea,select,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent); if (!L.length) return; const a = L[0], z = L[L.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }); }
+    setTimeout(() => { if (m.contains(document.activeElement)) return; const box = m.querySelector('.km-box'), f = box && (box.querySelector('[autofocus],[aria-checked="true"]') || (matchMedia('(pointer:coarse)').matches ? null : box.querySelector('input:not([type=hidden]):not([disabled]),textarea,select')) || box.querySelector('.km-x')); if (f) f.focus({ preventScroll: true }); }, 30);
     return m;
   }
-  function closeModal() { const m = document.getElementById('kmodal'); if (m) m.classList.remove('on'); }
+  function closeModal() { const m = document.getElementById('kmodal'); if (!m) return; const was = m.classList.contains('on'); m.classList.remove('on'); const b = m._back; m._back = null; if (was && b && b.isConnected && b.offsetParent) b.focus({ preventScroll: true }); }
   // Телефон Казахстана: +7 и 10 цифр. Принимает любой набор: «701…», «8701…», «+7701…», «7701…».
   // Неполный номер — красная рамка и подсказка под полем (при уходе из поля и при отправке).
   function phoneMask(inp) {
     const nat = () => { const v = inp.value, own = /^\+7/.test(v.trim()); let d = v.replace(/\D/g, ''); if (own) d = d.slice(1); else if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1); if (d.length > 10 && /^[78]/.test(d)) d = d.slice(1); return d.slice(0, 10); };
     const box = inp.closest('.l-in,.vis-in2') || inp;
-    const msg = document.createElement('small'); msg.className = 'ph-err'; msg.setAttribute('aria-live', 'polite'); msg.id = 'pherr' + Math.random().toString(36).slice(2, 8);
+    const msg = document.createElement('small'); msg.className = 'ph-err'; msg.setAttribute('role', 'alert'); msg.id = 'pherr' + Math.random().toString(36).slice(2, 8);
     box.insertAdjacentElement('afterend', msg); inp.setAttribute('aria-describedby', msg.id);
     const show = on => { msg.textContent = on ? 'Введите номер полностью: 10 цифр после +7' : ''; inp.setAttribute('aria-invalid', on ? 'true' : 'false'); };
     inp.addEventListener('input', () => {
@@ -741,46 +979,89 @@
     const text = () => { if (st.now) return 'Перезвоним в ближайшие 10 минут.'; const x = days[st.day]; return `Перезвоним ${String(x.d.getDate()).padStart(2, '0')}.${String(x.d.getMonth() + 1).padStart(2, '0')} с ${st.h}:00 до ${st.h + 1}:00.`; };
     return { html, bind, text };
   }
-  function form(kind, f, note) {
-    const T = { lead: ['Оставить заявку', 'Менеджер перезвонит в рабочее время, ответит на вопросы и подберёт квартиру.', 'send', 'Отправить заявку'], book: ['Бронирование квартиры', 'Менеджер позвонит, подтвердит бронь и расскажет, какие документы нужны.', 'key', 'Забронировать'], visit: ['Запись на показ', 'Покажем дом, двор и шоурум. Выберите удобный день.', 'cal', 'Записаться'], call: ['Заказать звонок', 'Перезвоним в рабочее время: Пн–Сб 10:00–20:00, Вс 11:00–16:00.', 'phone', 'Жду звонка'] }[kind];
+  /* заявка уходит и в кабинет: 'bq-leads' = [{ k: 'call'|'visit'|'book'|'inst'|'lead', at, f?, note? }] — формат как читает cab.js (06.12.2026) */
+  function leadSave(kind, f, note) {
+    const x = { k: ['call', 'visit', 'book', 'inst'].includes(kind) ? kind : 'lead', at: Date.now() };
+    if (f && f.id) x.f = f.id; if (typeof note === 'string' && note.trim()) x.note = note.trim().slice(0, 200);
+    try { const L = JSON.parse(localStorage.getItem('bq-leads') || '[]'); localStorage.setItem('bq-leads', JSON.stringify([x, ...(Array.isArray(L) ? L : [])].slice(0, 50))); } catch (e) {}
+  }
+  // строка «что заявка про»: ЖК, номер, комнаты, площадь, цена — отдельными кусками, чтобы каждый переводился словарём
+  const flatLine = f => `<span>${ZK[f.b].name}</span>, <span>кв. ${f.n}</span> · <span>${roomsWord(f.r)}</span>, <span class="num">${area(f.a)} м²</span> · <span class="num">${mln(f.p)} ₸</span>`;
+  /* окно заявки. kind: call — звонок, visit — показ, book — бронь квартиры, inst — рассрочка, lead — подбор.
+     it — машино-место или кладовая со страницы помещений ({ k: 'parking'|'store', x }): своё окно брони этого места (06.12.2026) */
+  function form(kind, f, note, it) {
+    const T = { lead: ['Оставить заявку', 'Менеджер перезвонит в рабочее время, ответит на вопросы и подберёт квартиру.', 'send', 'Отправить заявку'], book: ['Бронирование квартиры', 'Менеджер позвонит, подтвердит бронь и расскажет, какие документы нужны.', 'key', 'Забронировать'], visit: ['Запись на показ', 'Покажем дом, двор и шоурум. Выберите удобный день.', 'cal', 'Записаться'], call: ['Заказать звонок', 'Перезвоним в рабочее время: Пн–Сб 10:00–20:00, Вс 11:00–16:00.', 'phone', 'Жду звонка'],
+      inst: ['Заявка на рассрочку', 'Менеджер рассчитает взнос, срок и график платежей под эту квартиру и перезвонит в рабочее время.', 'calc', 'Отправить заявку'] }[kind];
+    const IT = it && { parking: ['Бронирование машино-места', 'Машино-место', 'car', 'Менеджер позвонит, подтвердит, что место свободно, и расскажет, как оформить договор.'], store: ['Бронирование кладовой', 'Кладовая', 'box', 'Менеджер позвонит, подтвердит, что кладовая свободна, и расскажет, как оформить договор.'], commerce: [null, 'Помещение', 'shop', null] }[it.k];
     const cw = kind === 'call' ? callWhen() : null;
-    const days = kind === 'visit' ? (() => { const out = []; const d = new Date(); for (let i = 1; out.length < 5; i++) { const x = new Date(d.getTime() + i * 864e5); out.push(x); } return `<div class="km-days">${out.map((x, i) => `<button type="button" aria-pressed="${!i}">${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][x.getDay()]}<b>${x.getDate()}</b></button>`).join('')}</div>`; })() : '';
-    const m = modal(`<div class="km-ic">${icon(T[2])}</div><h3>${T[0]}</h3><p>${f ? `${ZK[f.b].name}, кв. ${f.n} · ${roomsWord(f.r)}, ${area(f.a)} м² · ${mln(f.p)} ₸<br>` : note ? `<b>${note}</b><br>` : ''}${T[1]}</p>${days}${cw ? cw.html : ''}
-      <form class="km-f" novalidate><input placeholder="Имя" aria-label="Имя"><input placeholder="+7 7__ ___ __ __" inputmode="tel" aria-label="Телефон" class="ph"><button class="kb pri" type="submit">${icon(T[2])}${T[3]}</button><small>В прототипе заявка никуда не отправляется. На сайте она уйдёт в CRM.</small></form>`);
-    phoneMask(m.querySelector('.ph'));
+    const days = kind === 'visit' ? (() => { const out = []; const d = new Date(); for (let i = 1; out.length < 5; i++) { const x = new Date(d.getTime() + i * 864e5); out.push(x); } return `<div class="km-days">${out.map((x, i) => `<button type="button" aria-pressed="${!i}" data-vd="${x.getDate()}.${x.getMonth() + 1}">${['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][x.getDay()]}<b>${x.getDate()}</b></button>`).join('')}</div>`; })() : '';
+    const what = IT ? `<span>${ZK[it.x.b] ? ZK[it.x.b].name : ''}</span> · <span>${IT[1]}</span> <span class="num">№ ${it.x.n}</span>${whereOf(it.x) ? ' · ' + whereOf(it.x) : ''} · <span class="num">${area(it.x.a)} м²</span>${it.x.p ? ` · <span class="num">${fmt(it.x.p)} ₸</span>` : ''}` : f ? flatLine(f) : '';
+    const m = modal(`<div class="km-ic">${icon(IT ? IT[2] : T[2])}</div><h3>${(IT && IT[0]) || T[0]}</h3><p>${note ? `<b>${note.split(' · ').map(x => `<span>${x}</span>`).join(' · ')}</b><br>` : ''}${what ? what + '<br>' : ''}${(IT && IT[3]) || T[1]}</p>${days}${cw ? cw.html : ''}
+      <form class="km-f" novalidate><input placeholder="Имя" aria-label="Имя" autocomplete="name"><input placeholder="+7 7__ ___ __ __" inputmode="tel" autocomplete="tel" aria-label="Телефон" class="ph"><button class="kb pri" type="submit">${icon(T[2])}${T[3]}</button></form>`);
+    phoneMask(m.querySelector('.ph')); gateSubmit(m, true);
     if (cw) cw.bind(m); else m.querySelectorAll('.km-days button').forEach(b => b.onclick = () => m.querySelectorAll('.km-days button').forEach(x => x.setAttribute('aria-pressed', x === b)));
-    m.querySelector('form').onsubmit = e => { e.preventDefault(); const ph = m.querySelector('.ph'); if (ph.value.replace(/\D/g, '').length !== 11) { ph.classList.add('bad'); ph.focus(); return; } m.querySelector('.km-box').innerHTML = `<button class="km-x" data-km-x aria-label="Закрыть">${icon('close')}</button><div class="km-ic ok">${icon('check')}</div><h3>Готово</h3>${cw ? `<p class="km-when">${icon('clock')}<b>${cw.text()}</b></p>` : ''}<p>Это прототип: заявка не отправлена. На сайте менеджер получит её в CRM и свяжется с вами.</p><button class="kb pri" data-km-x>Хорошо</button>`; };
+    let sent = false;
+    m.querySelector('form').onsubmit = e => {
+      e.preventDefault(); if (sent) return; const ph = m.querySelector('.ph'); if (ph.value.replace(/\D/g, '').length !== 11) { ph.classList.add('bad'); ph.focus(); return; }
+      sent = true;
+      // в кабинет — на языке сайта: что за заявка, когда звонить или какой день показа
+      const vd = m.querySelector('[data-vd][aria-pressed="true"]');
+      const parts = [note && note.split(' · ').map(TR).join(' · '), IT && [`${TR(IT[1])} № ${it.x.n}`, whereTxt(it.x), ZK[it.x.b] ? ZK[it.x.b].name : ''].filter(Boolean).join(' · '), kind === 'inst' && TR('Рассрочка от застройщика'), cw && TR(cw.text()), vd && TR('Показ') + ': ' + vd.textContent.replace(/(\D+)(\d+)/, '$1 $2')].filter(Boolean);
+      leadSave(kind, f, parts.join(' · '));
+      m.querySelector('.km-box').innerHTML = `<button class="km-x" data-km-x aria-label="Закрыть">${icon('close')}</button><div class="km-ic ok">${icon('check')}</div><h3>Готово</h3>${cw ? `<p class="km-when">${icon('clock')}<b>${cw.text()}</b></p>` : ''}<p>Менеджер свяжется с вами в рабочее время.</p><button class="kb pri" data-km-ok>Хорошо</button>`;
+      // второй клик двойного нажатия попадает в «Хорошо» на месте кнопки отправки — первые полсекунды кнопка его не принимает
+      const ok = m.querySelector('[data-km-ok]'); setTimeout(() => ok.setAttribute('data-km-x', ''), 700); m._guard = Date.now() + 700; // и клик по фону (окно успеха ниже формы) первые 0,7 с не закрывает
+    };
   }
   function family(f) {
     const link = `https://wa.me/?text=${encodeURIComponent(`Посмотри квартиру: ${ZK[f.b].name}, ${roomsWord(f.r)}, ${area(f.a)} м², ${f.fl} этаж, ${mln(f.p)} ₸. Голосуй в кабинете Baqyt!`)}`;
     modal(`<div class="km-ic">${icon('users')}</div><h3>Обсудите с семьёй</h3><p>Добавьте близких в кабинет: все видят одни и те же квартиры, ставят 👍 или 👎 и пишут комментарии.</p>
       <div class="km-fam"><div class="km-q"><img src="${f.pl}" alt=""><div><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><span>${ZK[f.b].name} · ${mln(f.p)} ₸</span></div></div>
       <div class="km-votes"><span class="av">Вы</span><span class="av add">+</span><em>Пригласите, чтобы увидеть их голоса</em></div></div>
-      <a class="kb pri" href="${link}" target="_blank" rel="noopener">${icon('wa')}Отправить в WhatsApp</a><button class="kb" data-km-cab>${icon('user')}Открыть семейный кабинет</button>
-      <small class="km-s">Пример экрана. Голосование и чат работают в личном кабинете после входа.</small>`).querySelector('[data-km-cab]').onclick = () => cabinet();
+      <a class="kb pri" href="${link}" target="_blank" rel="noopener">${icon('wa')}Отправить в WhatsApp</a><button class="kb" data-km-cab>${icon('user')}Открыть семейный кабинет</button>`).querySelector('[data-km-cab]').onclick = () => cabinet();
   }
   /* избранное: простой список сохранённых квартир, без входа (27.11.2026 — раньше открывалось окно кабинета, которого нет) */
   function favs(ids, api) {
     const L = FL.filter(f => ids.includes(f.id));
-    if (!L.length) { closeModal(); return; }
+    // пусто — не закрываем окно молча, а подсказываем, что делать (BI, 06.12.2026)
+    if (!L.length) { modal(`<div class="km-ic">${icon('heart')}</div><h3>В избранном пусто</h3><p>Нажмите ${icon('heart')} на карточке или на странице квартиры — она появится здесь.</p><div class="km-row"><a class="kb pri" href="${R.url('flats.html')}">${icon('search')}Выбрать квартиры</a><button class="kb" data-km-x>Закрыть</button></div>`); return; }
     const m = modal(`<div class="km-ic">${icon('heart')}</div><h3>Избранное</h3><p>Список хранится в этом браузере. Нажмите на квартиру, чтобы открыть её.</p>
       <div class="kfav">${L.map(f => `<div class="kfav-r"><button type="button" class="kfav-o" data-flat="${f.id}"><i class="kc-pic"><img src="${f.pl}" alt=""></i><span><b>${roomsWord(f.r)}, ${area(f.a)} м²</b>${SHORT[f.b]} · ${f.fl} этаж · ${mln(f.p)} ₸</span></button><button type="button" class="kb ic" data-unfav="${f.id}" aria-label="Убрать из избранного">${icon('close')}</button></div>`).join('')}</div>`, 'wide');
     m.querySelectorAll('.kc-pic img').forEach(fitPlan);
     m.querySelectorAll('[data-flat]').forEach(b => b.onclick = () => { closeModal(); api.open(+b.dataset.flat); });
     m.querySelectorAll('[data-unfav]').forEach(b => b.onclick = () => { api.toggle(+b.dataset.unfav); favs(api.ids(), api); });
   }
+  /* кабинет (06.12.2026): уже вошли — сразу на страницу кабинета; иначе вход по номеру и коду в окне, после входа — туда же.
+     Прототип: код не отправляется, подходят любые 4 цифры; «вошёл» хранится в браузере ('bq-cab', только маска номера). Страница — cabinet.html, cab.js */
   function cabinet(favIds = []) {
-    const fav = FL.filter(f => favIds.includes(f.id)).slice(0, 3);
-    const m = modal(`<div class="km-ic">${icon('user')}</div><h3>Личный кабинет</h3><p>Вход по номеру телефона, без пароля: придёт код в SMS или WhatsApp.</p>
-      <form class="km-f" novalidate><input placeholder="+7 7__ ___ __ __" inputmode="tel" class="ph" aria-label="Телефон"><button class="kb pri" type="submit">${icon('arrow')}Получить код</button></form>
+    const url = R.PRETTY ? (window.BQI && window.BQI.lang === 'kz' ? '/kz' : '') + '/kabinet/' : 'cabinet.html';
+    const isIn = () => { try { return !!JSON.parse(localStorage.getItem('bq-cab') || 'null'); } catch (e) { return false; } };
+    if (isIn()) { location.href = url; return; }
+    const nf = favIds.length;
+    const m = modal(`<div class="km-ic">${icon('user')}</div><h3>Личный кабинет</h3><p>Вход по номеру телефона, без пароля: придёт код из четырёх цифр.</p>
+      <form class="km-f" novalidate data-cab-ph><input placeholder="+7 7__ ___ __ __" inputmode="tel" autocomplete="tel" class="ph" aria-label="Телефон"><button class="kb pri" type="submit">${icon('arrow')}Получить код</button></form>
       <div class="km-cab"><b>Что внутри</b>
-        <div>${icon('heart')}<span>Избранное и сравнение${fav.length ? ` · сейчас ${fav.length}` : ''}</span></div>
-        <div>${icon('users')}<span>Семья: голосование и чат по квартирам</span></div>
-        <div>${icon('bell')}<span>Уведомления о снижении цены и новых квартирах</span></div>
-        <div>${icon('key')}<span>Бронь, договор и график платежей</span></div>
-        <div>${icon('building')}<span>Ход строительства вашего дома</span></div></div>`, 'wide');
+        <div>${icon('heart')}<span>Избранное и сравнение${nf ? ` · сейчас ${nf}` : ''}</span></div>
+        <div>${icon('pen')}<span>Заметки, просмотренные и подборки</span></div>
+        <div>${icon('send')}<span>Ваши заявки: бронь, звонок, показ</span></div>
+        <div>${icon('key')}<span>Документы — после брони в офисе продаж</span></div></div>`, 'wide');
     phoneMask(m.querySelector('.ph'));
-    m.querySelector('form').onsubmit = e => { e.preventDefault(); const ph = m.querySelector('.ph'); if (ph.value.replace(/\D/g, '').length !== 11) { ph.classList.add('bad'); return; } m.querySelector('form').outerHTML = '<p class="km-s">Это прототип: код не отправляется. На сайте здесь откроется кабинет.</p>'; };
+    m.querySelector('form').onsubmit = e => {
+      e.preventDefault(); const ph = m.querySelector('.ph'), d = ph.value.replace(/\D/g, '').slice(1);
+      if (d.length !== 10) { ph.classList.add('bad'); ph.focus(); return; }
+      const mask = `+7 ${d.slice(0, 3)} ••• •• ${d.slice(8, 10)}`;
+      m.querySelector('form').outerHTML = `<form class="km-f" novalidate data-cab-code><p class="km-s">Код отправлен на <b class="num">${mask}</b></p><input class="num" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" aria-label="Код из SMS" aria-describedby="cabCe"><small class="ph-err" id="cabCe" aria-live="polite"></small><button class="kb pri" type="submit">${icon('check')}Войти</button></form>`;
+      const f = m.querySelector('[data-cab-code]'), c = f.querySelector('input'), b = f.querySelector('button');
+      c.focus({ preventScroll: true });
+      /* по киту владелицы (field: «код из SMS», form): вставка кода целиком с любыми знаками, 4 цифры — вход сам; кнопка не блокируется, ошибка — по нажатию; повтор во время входа гасится */
+      const er = f.querySelector('#cabCe'), bad = on => { c.classList.toggle('bad', on); c.setAttribute('aria-invalid', on ? 'true' : 'false'); er.textContent = on ? 'Введите четыре цифры кода' : ''; };
+      c.oninput = () => { c.value = c.value.replace(/\D/g, '').slice(0, 4); if (c.value.length === 4) { bad(false); f.requestSubmit(); } };
+      c.onblur = () => { if (c.value && c.value.length < 4) bad(true); };
+      f.onsubmit = ev => { ev.preventDefault(); if (b.getAttribute('aria-busy')) return; if (c.value.length !== 4) { bad(true); c.focus(); return; }
+        b.disabled = true; b.setAttribute('aria-busy', 'true');
+        try { localStorage.setItem('bq-cab', JSON.stringify({ ph: mask, at: Date.now() })); } catch (x) {}
+        setTimeout(() => { location.href = url; }, 300); };
+    };
   }
 
   /* планировка во весь кадр: находим рисунок на картинке (без белых полей) и увеличиваем ровно до краёв рамки */
@@ -803,31 +1084,166 @@
   }
 
   /* ---------- чат с ИИ-помощником ---------- */
-  function chat(api) {
+  /* ИИ на виду (06.12.2026, «и ИИ где»): строка «Опишите словами» над каталогом, вопросы на странице квартиры и ЖК.
+     Они открывают этот же чат с вопросом и с «контекстом» (какой ЖК или квартира). Ответы — только из data.js, common.js и META. */
+  const AIQ = { ask: null };
+  const aiLow = s => String(s).toLowerCase().replace(/ё/g, 'е');
+  const IT = (window.BQ && window.BQ.items) || {};
+  const cnt = (k, b) => (IT[k] || []).filter(x => x.b === b);
+  // что спрашивают на странице ЖК и квартиры (готовые вопросы)
+  const AIQS = {
+    def: ['Двушка до 30 млн', 'Рядом со школой для семьи', 'Когда сдача?', 'Есть рассрочка?', 'Сколько стоит паркинг?'],
+    zk: ['Когда сдача?', 'Что рядом с домом?', 'Сколько стоит двушка?', 'Какая ипотека или рассрочка?', 'Есть паркинг и кладовые?'],
+    flat: ['Какая ипотека на эту квартиру?', 'Что рядом с домом?', 'Есть такие же дешевле?', 'Когда сдача?']
+  };
+  const aiCtxOf = el => { const d = el && el.dataset || {}; return d.flat ? { flat: +d.flat, zk: d.zk } : d.zk ? { zk: d.zk } : null; };
+  // страница сама подсказывает, о чём чат: квартира или ЖК, на которых стоит человек
+  function pageCtx() {
+    const pg = (document.querySelector('main') || {}).dataset ? document.querySelector('main').dataset.page : '', h = R.hash();
+    if (pg === 'flat') { const id = +(h.match(/flat-(\d+)/) || [])[1] || (seen()[0] || {}).id, f = FL.find(x => x.id === id); return f ? { flat: f.id, zk: f.b } : null; }
+    if (pg === 'project') { const b = ZK[h] ? h : 'life'; return { zk: b }; }
+    return null;
+  }
+  const ctxFlat = c => c && c.flat ? FL.find(x => x.id === c.flat) : null;
+  const ctxZk = c => c ? (ctxFlat(c) ? ctxFlat(c).b : ZK[c.zk] ? c.zk : null) : null;
+    // вопрос с контекстом: что понял контекстный разбор, иначе обычный поиск, где ЖК подставлен сам
+  function ctxAnswer(text, ctx) {
+    const b = ctxZk(ctx); if (!b) return null;
+    const f = ctxFlat(ctx), t = aiLow(window.BQX.kk(text)), name = SHORT[b], sp2 = sp;
+    const has = /\d/.test(t.replace(/(\d)\s*-?\s*(к\b|х|ком|комн)/g, ''));
+    if (/ипотек|платеж|взнос|рассроч|как купить|как оплат|оплат/.test(t) && !has) {
+      const progs = PROGS.filter(g => g.zk.includes(b) && !g.full).map(g => g.t);
+      if (f) return { text: `${sp2('Платёж по этой квартире — около')} <b>${fmt(monthly(f.p, f.b))} ₸</b> ${sp2('в месяц')}. ${sp2(window.BQX.payNote(f.b))}. <b>${name}</b>. ${sp2('Доступно:')} ${progs.map(sp2).join(', ')}. ${sp2('Условия подтверждает банк или менеджер.')}`, act: { t: 'Открыть расчёт платежа', go: '#fxCalc' } };
+      const cheap = FL.filter(x => x.b === b).sort((x, y) => x.p - y.p)[0];
+      return { text: `<b>${name}</b>. ${sp2('Доступно:')} ${progs.map(sp2).join(', ')}. ${cheap ? sp2(`Самая доступная квартира — ${mlnS(cheap.p)}, около ${fmt(monthly(cheap.p, b))} ₸ в месяц.`) + ' ' + sp2(window.BQX.payNote(b)) + '.' : ''} ${sp2('Условия подтверждает банк или менеджер.')}` };
+    }
+    if (/что рядом|что вокруг|инфраструктур|что есть рядом|что поблизости/.test(t)) {
+      const z = ZK[b], lrt = nearMin(b, 'lrt');
+      return { text: `<b>${name}</b>. ${sp2('Что рядом:')} ${z.nearby.map(([n, m]) => `${sp2(n)} — ${sp2(m + ' мин')}`).join(', ')}.${lrt ? ' ' + sp2(`До ближайшей станции ЛРТ около ${lrt} мин на машине.`) : ''}` };
+    }
+    if (f && /дешевле|похож|аналог|такие же|друг\w+ вариант/.test(t)) {
+      const r = Math.min(f.r, 4), L = FL.filter(x => x.id !== f.id && Math.min(x.r, 4) === r && x.p < f.p).sort((x, y) => (x.b === f.b ? 0 : 1) - (y.b === f.b ? 0 : 1) || Math.abs(x.a - f.a) - Math.abs(y.a - f.a));
+      if (!L.length) return { text: sp2('Дешевле с таким же числом комнат в базе нет: это самая доступная квартира такого типа.') };
+      return { text: `${sp2('Дешевле этой квартиры (' + mlnS(f.p) + ') с таким же числом комнат: ' + L.length)}.`, flats: L.slice(0, 3), n: L.length, q: { rooms: [r], priceMax: Math.floor((f.p - 1) / 1e5) / 10 } };
+    }
+    if (/когда|сдач|срок/.test(t)) return { text: `${name}: ${sp2(status(b).t)}${status(b).sub ? ' (' + sp2(status(b).sub) + ')' : ''}.` };
+    if (/паркинг|машиномест|кладов/.test(t)) {
+      const P = cnt('parking', b), S = cnt('store', b), mn = L => Math.min(...L.map(x => x.p));
+      return { text: `${name}: ${P.length ? sp2(`машиномест — ${P.length}, от ${mlnS(mn(P))}`) : sp2('машиномест в базе нет')}; ${S.length ? sp2(`кладовых — ${S.length}, от ${mlnS(mn(S))}`) : sp2('кладовых в базе нет')}.` };
+    }
+    // остальное — обычный поиск, но уже внутри этого ЖК (если человек не назвал другой)
+    if (!/life|лайф|плаз|plaza|эко|eco/.test(t)) return answer(text + ' ' + (b === 'life' ? 'Alatau Life' : b === 'plaza' ? 'Alatau Plaza' : 'Alatau Eco'));
+    return null;
+  }
+  function askAI(q, ctx, shown) { AIQ.ask = { q, ctx: ctx || null, shown }; if (window.BQS && BQS.api) chat(BQS.api); }
+  // примеры для каталога подбираются по базе: берём только те, что дают хотя бы 3 квартиры (сначала с результатом ≥3, иначе с любым)
+  const AICAT = ['Двушка до 30 млн у ЛРТ', 'Двушка до 30 млн', 'Двушка до 35 млн', 'Трёшка рядом со школой', 'Трёшка до 45 млн', 'Однушка до 22 млн', 'Однушка до 25 млн', 'Готовый дом, ипотека', 'Двушка рядом со школой', 'Четырёхкомнатная до 90 млн', 'Двушка, ипотека'];
+  let aiCatPick = null;
+  function aiCatChips() {
+    if (aiCatPick) return aiCatPick;
+    const n = s => { const { q } = parse(s); return FL.filter(f => match(f, q)).length; }, sc = AICAT.map(s => [s, n(s)]);
+    const good = sc.filter(x => x[1] >= 3), rest = sc.filter(x => x[1] > 0 && x[1] < 3);
+    return aiCatPick = [...good, ...rest].slice(0, 4).map(x => x[0]);
+  }
+  const aiChips = kind => kind === 'flat' ? AIQS.flat : kind === 'zk' ? AIQS.zk : aiCatChips();
+  // строка «Опишите словами» + готовые вопросы; kind: cat — каталог, flat — квартира, zk — ЖК
+  function aiStrip(kind, ctx = {}) {
+    const ds = (ctx.flat ? ` data-flat="${ctx.flat}"` : '') + (ctx.zk ? ` data-zk="${ctx.zk}"` : '');
+    const T = { cat: ['Опишите словами, что ищете', 'Например: двушка до 30 млн', 'Спросить'], flat: ['Спросить ИИ про эту квартиру', 'Или задайте свой вопрос', 'Спросить'], zk: ['Спросить ИИ про этот проект', 'Или задайте свой вопрос', 'Спросить'] }[kind];
+    return `<section class="ai-ask ai-${kind}" data-ai-ask="${kind}"${ds} aria-label="Baqyt AI">
+      <div class="ai-h">${icon('spark')}<b>${T[0]}</b></div>
+      <form class="ai-f" novalidate><input type="text" placeholder="${T[1]}" aria-label="${T[0]}" autocomplete="off" maxlength="200"><button class="kb pri" type="submit">${icon('send')}<span>${T[2]}</span></button></form>
+      <div class="ai-ch" role="group" aria-label="Готовые вопросы">${aiChips(kind).map(s => `<button type="button" data-q="${s}">${s}</button>`).join('')}</div></section>`;
+  }
+  document.addEventListener('submit', e => {
+    const f = e.target.closest && e.target.closest('.ai-ask .ai-f'); if (!f) return;
+    e.preventDefault(); const inp = f.querySelector('input'), v = inp.value.trim();
+    if (!v) { f.classList.add('bad'); inp.focus(); setTimeout(() => f.classList.remove('bad'), 1400); return; }
+    inp.value = ''; askAI(v, aiCtxOf(f.closest('.ai-ask')));
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.ai-ask .ai-ch button'); if (!b) return;
+    askAI(b.dataset.q, aiCtxOf(b.closest('.ai-ask')), b.textContent.trim());
+  });
+  // вставляем строки на каталог и страницу квартиры (их страницы пишет другой код — встаём сами, один раз)
+  function aiMount() {
+    const pg = (document.querySelector('main') || {}).dataset && document.querySelector('main').dataset.page;
+    if (pg === 'flats') { const lay = document.querySelector('#flatsPane .fl-lay'); if (lay && !document.querySelector('.ai-ask.ai-cat')) lay.insertAdjacentHTML('beforebegin', aiStrip('cat')); }
+    if (pg === 'flat') {
+      const side = document.querySelector('.fx-side'), c = pageCtx();
+      if (side && c) {
+        const cur = side.querySelector('.ai-ask');
+        if (!cur || +cur.dataset.flat !== c.flat) { if (cur) cur.remove(); const at = side.querySelector('.fx-mgr'); (at || side).insertAdjacentHTML(at ? 'beforebegin' : 'beforeend', aiStrip('flat', c)); }
+      }
+    }
+  }
+  { let q = 0; const run = () => { q = 0; aiMount(); }; new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); }).observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', run); run(); }
+
+  // что нажали последним: Safari не даёт кнопке фокус при клике, а вернуть его после Esc надо именно ей
+  let lastTrig = null;
+  document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('button,a,[tabindex]'); lastTrig = t && !t.closest('#kchat') ? t : null; }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') lastTrig = null; }, true);
+  function chat(api, ask) {
+    ask = ask || AIQ.ask; AIQ.ask = null;
     let box = document.getElementById('kchat');
     if (!box) {
-      box = document.createElement('div'); box.id = 'kchat'; box.className = 'kc';
+      box = document.createElement('div'); box.id = 'kchat'; box.className = 'kc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Baqyt AI');
       box.innerHTML = `<div class="kc-h">${icon('spark')}<div><b>Baqyt AI</b><span>Ищет по базе квартир, без выдумок</span></div><button class="kc-x" aria-label="Закрыть">${icon('close')}</button></div>
-        <div class="kc-b"><div class="kc-hi"><h3>Какую квартиру ищете?</h3><p>Опишите словами</p></div><div class="kc-sug">${['Двушка до 30 млн', 'Рядом со школой для семьи', 'Когда сдача?', 'Есть рассрочка?', 'Сколько стоит паркинг?'].map(s => `<button>${s}${icon('arrow')}</button>`).join('')}</div></div>
+        <div class="kc-b"><div class="kc-hi"><h3>Какую квартиру ищете?</h3><p></p></div><div class="kc-sug"></div></div>
         <form class="kc-f"><div class="kc-in"><input placeholder="Спросите о квартире" aria-label="Вопрос"><button class="kb pri ic" aria-label="Отправить">${icon('send')}</button></div></form>`;
       (document.getElementById('site') || document.body).appendChild(box);
-      const body = box.querySelector('.kc-b'), inp = box.querySelector('input');
-      const say = (txt) => {
-        box.classList.add('go');
-        body.insertAdjacentHTML('beforeend', `<div class="kc-m me">${txt.replace(/[<>&]/g, '')}</div><div class="kc-m bot typing"><i></i><i></i><i></i></div>`); body.scrollTop = body.scrollHeight;
+      const body = box.querySelector('.kc-b'), inp = box.querySelector('input'), send = box.querySelector('.kc-in button');
+      box._ctx = null; let busy = false;
+      // подсказки пустого чата зависят от того, о чём спрашивают
+      box._setCtx = ctx => {
+        box._ctx = ctx; const kind = ctxFlat(ctx) ? 'flat' : ctxZk(ctx) ? 'zk' : 'def';
+        box.querySelector('.kc-hi h3').textContent = kind === 'flat' ? 'Что узнать об этой квартире?' : kind === 'zk' ? 'Что узнать об этом проекте?' : 'Какую квартиру ищете?';
+        const p = box.querySelector('.kc-hi p'), fl = ctxFlat(ctx), zb = ctxZk(ctx); p.innerHTML = fl ? `<span>${SHORT[zb]}</span> · <span>${roomsWord(fl.r)}</span>, ${area(fl.a)} <span>м²</span>` : zb ? `<span>${SHORT[zb]}</span>` : '<span>Опишите словами</span>';
+        box.querySelector('.kc-sug').innerHTML = AIQS[kind].map(s => `<button type="button" data-q="${s}">${s}${icon('arrow')}</button>`).join('');
+        inp.placeholder = kind === 'def' ? 'Спросите о квартире' : 'Задайте свой вопрос';
+      };
+      // вопрос на казахском при русском сайте: ответ тоже на казахском (при казахском сайте его переводит i18n.js сам)
+      const kkNow = txt => window.BQX.isKk(txt) && window.BQI && BQI.lang === 'ru';
+      const toKk = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = BQI.tr(n.data); if (t != null) n.data = t; } };
+      const reply = (txt, bubble) => {
+        busy = true; send.disabled = true; box.setAttribute('aria-busy', 'true');
+        bubble.className = 'kc-m bot typing'; bubble.innerHTML = '<i></i><i></i><i></i><span class="kc-th">Думаю…</span>'; if (kkNow(txt)) toKk(bubble); body.scrollTop = body.scrollHeight;
         setTimeout(() => {
-          const a = answer(txt), t = body.querySelector('.typing'); t.classList.remove('typing');
-          t.innerHTML = a.text + (a.flats ? `<div class="kc-fl">${a.flats.map(f => `<button data-flat="${f.id}"><i class="kc-pic"><img src="${f.pl}" alt=""></i><span><b>${roomsWord(f.r)}, ${area(f.a)} м²</b>${SHORT[f.b]} · ${mln(f.p)} ₸</span></button>`).join('')}</div>${a.n > 3 ? `<button class="lnk" data-showall>Показать все ${a.n} в каталоге</button>` : ''}` : '');
-          t.querySelectorAll('[data-flat]').forEach(b => b.onclick = () => api.open(+b.dataset.flat)); t.querySelectorAll('.kc-pic img').forEach(fitPlan);
-          const sa = t.querySelector('[data-showall]'); if (sa) sa.onclick = () => { box.classList.remove('on'); api.apply(a.q); };
-          body.scrollTop = body.scrollHeight;
+          let a;
+          try { if (window.__aiFail) { window.__aiFail = false; throw new Error('test'); } a = ctxAnswer(txt, box._ctx) || answer(txt); }
+          catch (err) {
+            bubble.className = 'kc-m bot err'; bubble.innerHTML = `<span>Не получилось ответить.</span> <button type="button" class="lnk" data-retry>Повторить</button>`;
+            bubble.querySelector('[data-retry]').onclick = () => reply(txt, bubble); busy = false; send.disabled = false; box.removeAttribute('aria-busy'); return;
+          }
+          bubble.className = 'kc-m bot';
+          bubble.innerHTML = a.text + (a.flats ? `<div class="kc-fl">${a.flats.map(f => `<button data-flat="${f.id}"><i class="kc-pic"><img src="${f.pl}" alt=""></i><span><b>${roomsWord(f.r)}, ${area(f.a)} м²</b>${SHORT[f.b]} · ${mlnS(f.p)}</span></button>`).join('')}</div>${a.n > 3 ? `<button class="lnk" data-showall>Показать все ${a.n} в каталоге</button>` : ''}` : '') + (a.act ? `<button type="button" class="lnk" data-act>${a.act.t}</button>` : '') + (a.href ? `<a class="lnk" href="${a.href}">${a.hrefT}</a>` : '');
+          if (kkNow(txt)) toKk(bubble);
+          bubble.querySelectorAll('[data-flat]').forEach(b => b.onclick = () => api.open(+b.dataset.flat)); bubble.querySelectorAll('.kc-pic img').forEach(fitPlan);
+          const sa = bubble.querySelector('[data-showall]'); if (sa) sa.onclick = () => { box.classList.remove('on'); api.apply(a.q); };
+          const ac = bubble.querySelector('[data-act]'); if (ac) ac.onclick = () => { box.classList.remove('on'); const el = document.querySelector(a.act.go); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+          busy = false; send.disabled = false; box.removeAttribute('aria-busy'); body.scrollTop = body.scrollHeight;
         }, 650);
       };
-      box.querySelector('form').onsubmit = e => { e.preventDefault(); if (inp.value.trim()) { say(inp.value.trim()); inp.value = ''; } };
-      box.querySelector('.kc-sug').onclick = e => { const b = e.target.closest('button'); if (b) say(b.textContent); };
-      box.querySelector('.kc-x').onclick = () => box.classList.remove('on');
+      box._say = (txt, shown) => {
+        box.classList.add('go');
+        body.insertAdjacentHTML('beforeend', `<div class="kc-m me">${(shown || txt).replace(/[<>&]/g, '')}</div><div class="kc-m bot" aria-live="polite"></div>`);
+        reply(txt, body.lastElementChild);
+      };
+      box.querySelector('form').onsubmit = e => { e.preventDefault(); if (busy) return; if (inp.value.trim()) { box._say(inp.value.trim()); inp.value = ''; } };
+      box.querySelector('.kc-sug').onclick = e => { const b = e.target.closest('button'); if (b && !busy) box._say(b.dataset.q || b.textContent, b.textContent); };
+      // закрытие (крестик, Esc): фокус возвращается на кнопку, которой чат открыли
+      box._close = () => { const had = box.contains(document.activeElement) || document.activeElement === document.body, o = box._opener; box.classList.remove('on'); box._opener = null; if (had && o && o.isConnected) o.focus({ preventScroll: true }); };
+      box.querySelector('.kc-x').onclick = () => box._close();
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && box.classList.contains('on') && (box.contains(e.target) || e.target === document.body)) { e.preventDefault(); box._close(); } });
+      box._setCtx(null);
     }
-    box.classList.toggle('on'); if (box.classList.contains('on')) setTimeout(() => box.querySelector('input').focus({ preventScroll: true }), 300);
+    // с какой страницы открыли: запоминаем квартиру или ЖК, чтобы подсказки и ответы были про них
+    const ctx = ask && ask.ctx ? ask.ctx : pageCtx(), same = JSON.stringify(ctx) === JSON.stringify(box._ctx);
+    if (!same) { box._setCtx(ctx); }
+    if (!box.classList.contains('on')) { const a = document.activeElement; box._opener = lastTrig && lastTrig.isConnected ? lastTrig : a && a !== document.body && !box.contains(a) ? a : null; }
+    if (ask) { box.classList.add('on'); box._say(ask.q, ask.shown); }
+    else if (box.classList.contains('on')) box._close(); else box.classList.add('on');
+    if (box.classList.contains('on')) setTimeout(() => box.querySelector('input').focus({ preventScroll: true }), 300);
   }
 
   /* ипотека: программы (главная и страница ипотеки). Ставки, кроме 7-20-25, — примеры для расчёта */
@@ -849,5 +1265,48 @@
     inst: ['Платите застройщику частями, без банка, справок о доходе и переплаты банку.', 'Есть в Alatau Plaza Residence. Срок и взнос подбирает менеджер под конкретную квартиру.', 'Взнос, срок и график менеджер рассчитает под конкретную квартиру.'],
     full: ['Чем больше вносите сразу, тем больше скидка: она действует при оплате 25%, 50% или 100% стоимости.', 'Оставшуюся часть можно закрыть ипотекой или рассрочкой.', 'Размер скидки для каждого варианта называет менеджер: на сайте его пока нет.'] };
   const pFacts = g => g.bank ? [['percent', `Ставка ${g.rl}, потом 10%`], ['wallet', 'Взнос 30% — на депозит под 7%'], ['clock', `Срок ${g.yl}`]] : g.ask ? [['wallet', g.full ? 'Скидка за оплату сразу' : 'Без банка'], ['user', 'Условия рассчитает менеджер'], ['phone', 'Расчёт по звонку']] : g.full ? [['tag', 'Скидка при 25%'], ['tag', 'Скидка при 50%'], ['tag', 'Больше всего при 100%']] : [['percent', `Ставка ${g.rate}%${g.fixed ? ', фиксированная' : ''}`], ['wallet', `Взнос от ${g.d[0]}%`], ['clock', `Срок до ${g.y[1]} ${g.u === 'm' ? 'мес.' : 'лет'}`]];
-  window.BQK = { GEO: { CATS, LM, hav, carMin }, floorMini, favs, nearMap, mountNear, PROGS, PIMG, PMORE, pFacts, cmp, cmpL, cmpToggle, compare, chess, seen, alertForm, FAQ, store, ORDER, SHORT, META, PAYN, ST, icon, ROOF, P, tags, status, delta, avgM2, samePlan, planKey, floorsOf, rName, kv, nearMin, NEARN, annuity, parse, match, answer, mountFlat, modal, closeModal, form, family, cabinet, chat, benefitIcon, placeIcon, phoneMask };
+  /* общий тост сайта + кнопка действия (Брусника, BI; 06.12.2026): «Добавили в избранное» → «Перейти в избранное», пустое избранное → «Выбрать квартиры».
+     Тост рисует shell.js одной строкой текста; кнопку добавляем следом. Поведение — по киту владелицы (как Sonner): с кнопкой держится 10 с,
+     время стоит, пока курсор или фокус на тосте, Alt+T переводит фокус на кнопку тоста */
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('toast'); if (!el) return;
+    const ACT = [['Добавили в избранное', () => `<button type="button" class="tst-a" data-favs>Перейти в избранное</button>`],
+      ['Нажмите ♡ на квартире, чтобы сохранить её', () => document.querySelector('main[data-page="flats"]') ? '' : `<a class="tst-a" href="${R.url('flats.html')}">Выбрать квартиры</a>`],
+      ...['Подборка сохранена', 'Подборка уже сохранена'].map(t => [t, () => /cabinet/.test(location.pathname) ? '' : `<a class="tst-a" href="${R.url('cabinet.html#saved')}">В кабинет</a>`])];
+    const same = (t, ru) => t === ru || (window.BQI && BQI.lang !== 'ru' && BQI.tr(ru) === t);
+    const TST = 10000; let until = 0, tm, left = 0, held = false;
+    const arm = ms => { clearTimeout(tm); until = Date.now() + ms; tm = setTimeout(() => { if (held) return; until = 0; el.classList.remove('on'); }, ms); };
+    const hold = () => { if (!until || held) return; held = true; left = Math.max(2000, until - Date.now()); clearTimeout(tm); until = Infinity; };
+    const go = () => { if (!held) return; held = false; if (until) arm(left); };
+    el.addEventListener('mouseenter', hold); el.addEventListener('mouseleave', () => { if (!el.contains(document.activeElement)) go(); });
+    el.addEventListener('focusin', hold); el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget) && !el.matches(':hover')) go(); });
+    document.addEventListener('keydown', e => { if (e.altKey && (e.code === 'KeyT') && until) { const a = el.querySelector('.tst-a'); if (a) { e.preventDefault(); a.focus(); } } });
+    new MutationObserver(() => {
+      if (el.querySelector('.tst-a')) return;
+      const t = el.textContent.replace(/[\u00a0\u202f]/g, ' ').trim(), a = ACT.find(([ru]) => same(t, ru)), h = a && a[1]();
+      el.classList.toggle('tst', !!h); if (!h) { until = 0; return; }
+      el.insertAdjacentHTML('beforeend', h); arm(TST);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+    // shell.js прячет тост через 2,8 с — пока кнопку можно нажать, возвращаем его
+    new MutationObserver(() => { if (!el.classList.contains('on') && until > Date.now() && el.querySelector('.tst-a')) el.classList.add('on'); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+    el.addEventListener('click', e => { if (e.target.closest('.tst-a')) { until = 0; held = false; clearTimeout(tm); el.classList.remove('on'); } });
+    el.addEventListener('keydown', e => { if (e.key === 'Escape' && until) { until = 0; held = false; clearTimeout(tm); el.classList.remove('on'); } });
+  });
+  /* «Анкета с квартиры» (06.12.2026): страница ипотеки, открытая кнопкой «Подать заявку в банки» на квартире (mortgage.html?zk=&cost=&prog=&dp=&term=#apply).
+     Значения ставим в поля калькулятора и анкеты так, как их ввёл бы человек (через события ввода) — страница ипотеки сама пересчитывает платёж и анкету */
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!document.querySelector('main[data-page="mortgage"]')) return;
+    const u = new URLSearchParams(location.search), cost = Math.round(+u.get('cost') || 0); if (!cost && !ZK[u.get('zk')]) return;
+    const put = (sel, v, ev = 'input') => { const el = document.querySelector(sel); if (!el || v == null || v === '') return false; el.value = v; el.dispatchEvent(new Event(ev, { bubbles: true })); return true; };
+    const inCalc = cost >= 10e6 && cost <= 100e6;
+    if (inCalc) put('#icCost', String(cost));
+    if (u.has('dp') && +u.get('dp') >= 0 && +u.get('dp') <= 90) put('#icPc', String(+u.get('dp')));
+    if (+u.get('term') >= 5 && +u.get('term') <= 25) put('#icTerm', String(+u.get('term')));
+    if (ZK[u.get('zk')]) put('#iaZk', u.get('zk'), 'change');
+    if (PROGS.some(g => g.k === u.get('prog'))) put('#iaProg', u.get('prog'), 'change');
+    if (cost && !inCalc) put('#iaCost', String(cost)); // цена вне калькулятора — только в анкету
+    // на компьютере курсор сразу в поле телефона: остальное уже заполнено
+    if (location.hash === '#apply' && !matchMedia('(pointer:coarse)').matches) setTimeout(() => { const ph = document.getElementById('iaPh'); if (ph && !ph.value) ph.focus({ preventScroll: true }); }, 700);
+  });
+  window.BQK = { leadSave, TR, due, printSheet, cardMenu, cardMore, hidGet, hidSet, catSave, catGet, addTo, addPick, noteGet, GEO: { CATS, LM, hav, carMin }, floorMini, favs, nearMap, mountNear, PROGS, PIMG, PMORE, pFacts, cmp, cmpL, cmpToggle, compare, chess, seen, alertForm, FAQ, store, ORDER, SHORT, META, PAYN, ST, icon, ROOF, P, tags, status, delta, avgM2, samePlan, planKey, floorsOf, rName, kv, nearMin, NEARN, annuity, parse, match, answer, mountFlat, modal, closeModal, form, family, cabinet, chat, aiStrip, askAI, ctxAnswer, benefitIcon, placeIcon, phoneMask };
 })();

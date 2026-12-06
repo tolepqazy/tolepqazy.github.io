@@ -1,0 +1,361 @@
+/* ===== Каталог и квартира: то, что есть у конкурентов и делается без новых данных (агент kat, 06.12.2026; сверка Брусника, Самолёт, BI).
+   Только готовые переменные и приёмы сайта: --surface/--soft/--line/--brand, радиусы var(--r) и 14 px у кнопок, .kb, чипы. ===== */
+
+/* ---------- квартира: раскладка ----------
+   компьютер и планшет: слева план и «Главное о квартире», справа панель с ценой; телефон: план → панель → характеристики */
+.fx-main>.fx-list{background:var(--surface);border-radius:var(--r);padding:28px}
+.fx-list h2{margin:0 0 8px;font:500 24px var(--disp)}
+.fxp .fx-main>.fx-view{position:static} /* план больше не прилипает: под ним «Главное о квартире» */
+@container site (min-width:1001px){
+  .fx-main{grid-template-areas:"view side" "list side";grid-template-rows:auto 1fr}
+  .fx-main>.fx-view{grid-area:view}
+  .fx-main>.fx-side{grid-area:side}
+  .fx-main>.fx-list{grid-area:list}
+}
+/* планшет (761–1000, одна колонка — pages.css) и телефон: план → панель с ценой → характеристики */
+@container site (max-width:1000px){
+  .fx-main>.fx-view{order:1}.fx-main>.fx-side{order:2}.fx-main>.fx-list{order:3}
+}
+@container site (max-width:760px){
+  .fx-main>.fx-list{padding:20px}
+  .fx-list h2{font-size:21px}
+}
+/* компьютер: план не прилипает, прилипает панель с ценой и кнопками; выше экрана — прилипает нижним краем (--fxst считает kit.js) */
+@container site (min-width:1101px){
+  .fxp .fx-main>.fx-view{position:static}
+  .fx-main>.fx-side{position:sticky;top:var(--fxst,92px)}
+}
+/* «Все характеристики ⌄» — та же строка, что «Такая планировка ещё в …» */
+details.fx-all{border-top:1px dashed var(--line);margin-top:2px}
+.fx-all summary{display:flex;align-items:center;gap:10px;padding:14px 0 2px;list-style:none;cursor:pointer;font:600 15px var(--body);color:var(--brand);border-radius:10px;transition:color .2s ease-out}
+.fx-all summary::-webkit-details-marker{display:none}
+.fx-all summary small{font-size:14px;font-weight:400;color:var(--mute)}
+.fx-all summary:hover{color:var(--brand-d)}
+.fx-all summary:active{transform:scale(.99)}
+.fx-all summary:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.fx-all .fx-all-c{margin-left:auto;width:20px;height:20px;transition:transform .2s ease-out}
+.fx-all[open] .fx-all-c{transform:rotate(180deg)}
+.fx-all[open] summary{padding-bottom:6px}
+.fx-all dd{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.fx-all .fx-all-c,.fx-all summary{transition:none}}
+
+/* название ЖК — ссылка-чип с фото на страницу ЖК (Брусника) */
+.fx-zkc{display:flex;align-items:center;gap:12px;margin:0 0 -4px;padding:6px 12px 6px 6px;background:var(--bg);border-radius:14px;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s ease-out,transform .15s ease-out;align-self:flex-start;max-width:100%}
+.fx-zkc img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--soft)}
+.fx-zkc span{display:flex;flex-direction:column;min-width:0}
+.fx-zkc b{font:500 17px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-zkc small{font-size:14px;color:var(--mute);white-space:nowrap}
+.fx-zkc>.i{width:18px;height:18px;color:var(--brand);flex-shrink:0;margin-left:4px;transition:transform .2s ease-out}
+.fx-zkc:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.fx-zkc:hover>.i{transform:translateX(2px)}
+.fx-zkc:active{transform:scale(.97)}
+.fx-zkc:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+/* «Забронировать» + «Консультация» в один ряд; на узком телефоне — друг под другом */
+.fx-main-b{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.fx-main-b .kb{padding:16px 12px;white-space:nowrap}
+@container site (max-width:380px){.fx-main-b{grid-template-columns:minmax(0,1fr)}}
+
+/* + Машино-место / + Кладовая и итог «квартира + место» */
+.fx-add{display:flex;flex-direction:column;gap:8px}
+.fx-add-b{display:flex;flex-wrap:wrap;gap:8px}
+.fx-add-b:empty{display:none}
+.fx-add-b .kb{flex:1 1 0;min-width:0;justify-content:flex-start;gap:8px;padding:10px 12px}
+.fx-add-b .kb .i{width:18px;height:18px;color:var(--brand);flex-shrink:0}
+.fx-add-b .kb small{margin-left:auto;font-weight:400;color:var(--mute);font-size:14px}
+.fx-add-r,.fx-add-p{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 8px 8px 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.fx-add-r>.i,.fx-add-p>.i{width:20px;height:20px;color:var(--brand);flex-shrink:0}
+.fx-add-r>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.fx-add-r b{font-size:15px;font-weight:600}
+.fx-add-r small{font-size:14px;color:var(--mute)}
+.fx-add-r .kb.ic{width:36px;height:36px;border-radius:10px}
+.fx-add-r .kb.ic .i{width:16px;height:16px}
+.fx-add-p{background:var(--brand-l);box-shadow:none;padding:10px 12px}
+.fx-add-p>span{flex:1;font-size:14px;color:var(--ink2)}
+.fx-add-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:2px 2px 0}
+.fx-add-t span{font-size:14px;color:var(--mute)}
+.fx-add-t b{font:600 18px var(--body);white-space:nowrap}
+
+/* ипотека: взнос одной кнопкой и платёж по всем программам */
+.pc3-qd{gap:6px}
+.pc3-qd button{padding:8px 0;font-size:15px;border-radius:12px;background:var(--surface)}
+.pc3-qd button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.pc3-qd button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pc3-all{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.pc3-al{display:flex;flex-direction:column;gap:6px}
+.pc3-al button{display:flex;align-items:center;gap:12px;border:0;border-radius:12px;background:var(--surface);padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:box-shadow .2s ease-out,background .2s ease-out}
+.pc3-al button span{display:flex;flex-direction:column;min-width:0;flex:1}
+.pc3-al b{font-size:15px;font-weight:600}
+.pc3-al small{font-size:14px;color:var(--mute)}
+.pc3-al em{font-style:normal;font-weight:600;font-size:16px;white-space:nowrap}
+.pc3-al button:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.pc3-al button:active{transform:scale(.99)}
+.pc3-al button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pc3-al button[aria-pressed="true"]{background:var(--brand-l);box-shadow:inset 0 0 0 2px var(--brand)}
+
+/* «Что рядом с домом» — теперь отдельный блок во всю ширину */
+.fx-nms .nm-list{margin-top:2px}
+
+/* «•••» на карточке: рядом с сердцем, та же форма */
+.card .pmore,.fx-sw .pmore{display:grid;place-items:center;position:absolute;top:8px;z-index:2;width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink2);cursor:pointer;transition:color .2s ease-out,background .2s ease-out,transform .15s ease-out}
+.card .pmore{right:52px}
+.card .pmore .i,.fx-sw .pmore .i{width:20px;height:20px}
+.card .pmore:hover,.fx-sw .pmore:hover,.pmore[aria-expanded="true"]{color:var(--brand)}
+.card .pmore:active,.fx-sw .pmore:active{transform:scale(.94)}
+.card .pmore:focus-visible,.fx-sw .pmore:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.fx-sw{position:relative;display:flex}
+.fx-sw .fx-s{flex:1;min-width:0}
+.fx-sw .pmore{right:20px;top:20px}
+
+/* меню «•••»: плавает над страницей, растёт от кнопки */
+.kdrop-cm{width:260px}
+.kdrop-cm.kdrop-memo{width:min(340px,calc(100% - 16px))}
+.kdrop.up{transform-origin:center bottom}
+.kdrop-m>button:disabled{opacity:.45;cursor:not-allowed}
+
+/* окна: ряд кнопок, пустое состояние, выбор места */
+.km-row{display:flex;flex-wrap:wrap;gap:8px}
+.km-row .kb{flex:1 1 auto}
+.km-empty{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:14px;font-size:15px;color:var(--ink2)}
+.km-empty .i{width:22px;height:22px;color:var(--brand);flex-shrink:0}
+.km-sub{margin:0;font-size:14px;color:var(--mute)}
+.km-box h3 .i,.km-box p .i{width:18px;height:18px;vertical-align:-3px;color:var(--brand)}
+.kfav-o em{display:block;font-style:normal;font-size:14px;color:var(--brand-d)}
+.kadd-h,.kadd button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.kadd.lv button,.kadd.lv+.kadd-h{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
+.kadd-h{padding:0 14px;font-size:14px;color:var(--mute)}
+.kadd-h span:last-child,.kadd button b{text-align:right}
+.kadd{display:flex;flex-direction:column;gap:6px;max-height:min(44vh,380px);overflow-y:auto;overscroll-behavior:contain;margin:-6px -4px 0;padding:4px}
+.kadd button{border:0;border-radius:14px;background:var(--soft);padding:12px 14px;font:15px var(--body);color:var(--ink);text-align:left;cursor:pointer;transition:background .2s ease-out,box-shadow .2s ease-out}
+.kadd button b{font-weight:600;white-space:nowrap}
+.kadd button:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.kadd button:active{transform:scale(.99)}
+.kadd button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.kadd button[aria-checked="true"]{background:var(--brand-l);box-shadow:inset 0 0 0 2px var(--brand)}
+.kadd-f{display:flex;flex-direction:column;gap:10px}
+.kadd-f p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mute)}
+.kadd-f p b{font:600 18px var(--body);color:var(--ink);white-space:nowrap}
+
+/* тост с кнопкой: «Перейти в избранное» */
+.toast.tst{pointer-events:auto;display:flex;align-items:center;gap:14px}
+.toast .tst-a{border:0;background:none;padding:2px 0;color:#C9B2F5;font:600 15px var(--body);cursor:pointer;text-decoration:none;white-space:nowrap;border-radius:6px;transition:color .2s ease-out}
+.toast .tst-a:hover{color:#fff}
+.toast .tst-a:active{transform:scale(.97)}
+.toast .tst-a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.fx-main-b .kb{grid-column:auto}
+details.pc3-all{padding-top:0;gap:0}
+.pc3-all summary{display:flex;align-items:center;gap:10px;padding:12px 0 0;list-style:none;cursor:pointer;font:600 15px var(--body);color:var(--brand);border-radius:10px;transition:color .2s ease-out}
+.pc3-all summary::-webkit-details-marker{display:none}
+.pc3-all summary:hover{color:var(--brand-d)}
+.pc3-all summary:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.pc3-all .fx-all-c{margin-left:auto;width:20px;height:20px;flex-shrink:0;transition:transform .2s ease-out}
+.pc3-all[open] .fx-all-c{transform:rotate(180deg)}
+.pc3-all[open] summary{margin-bottom:8px}
+.pc3-all>.pc3-n{margin-bottom:8px}
+
+/* ===== Каталог (06.12.2026): цена цифрами, подсказка, сузившийся ползунок ===== */
+.rin{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rin label{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;border-radius:12px;padding:0 12px;box-shadow:inset 0 0 0 1px var(--line);cursor:text;transition:box-shadow .2s ease-out}
+.rin label:hover{box-shadow:inset 0 0 0 1px #C9C9D2}
+.rin label:focus-within{box-shadow:inset 0 0 0 2px var(--brand)}
+.rin span,.rin .u{flex-shrink:0;font-size:14px;font-style:normal;color:var(--mute);white-space:nowrap}
+.rin input{flex:1;min-width:0;width:100%;border:0;background:none;padding:10px 0;font:500 15px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.rin input:focus{outline:none}
+.rin input::placeholder{color:var(--mute);opacity:1}
+.range.one .fill{opacity:.35}
+.range input:disabled::-webkit-slider-thumb{cursor:default;opacity:.45}
+.f-hint{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--mute)}
+.f-hint .i{width:16px;height:16px;flex-shrink:0}
+#fEnt button{min-width:46px;justify-content:center}
+.chipset button:focus-visible,.multi button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chipset button:active{transform:scale(.97)}
+.chipset button:disabled{opacity:.45;cursor:not-allowed;background:var(--soft);color:var(--ink2)}
+
+/* строка «Скрыто N · Вернуть в выдачу» */
+.hidrow{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 14px;background:var(--surface);border-radius:14px;font-size:15px;color:var(--ink2)}
+.hidrow[hidden]{display:none}
+.hidrow>.i{width:18px;height:18px;color:var(--mute);flex-shrink:0}
+.hidrow .lnk{margin-left:auto;font-size:15px;border-radius:8px}
+.hidrow .lnk:hover{color:var(--brand-d)}
+.hidrow .lnk:active{transform:scale(.97)}
+.hidrow .lnk:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+/* «По ЖК»: полоса-заголовок над квартирами комплекса */
+.zkbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:10px;background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}
+.zkbar img{flex-shrink:0;width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--soft)}
+.zkbar-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.zkbar-t b{font:600 18px/1.25 var(--body);color:var(--ink);white-space:nowrap}
+.zkbar-t span{font-size:14px;color:var(--mute);white-space:nowrap}
+.zkbar-p{margin-left:auto;font:600 17px var(--body);color:var(--ink);white-space:nowrap}
+.zkbar .kb{padding:11px 14px;flex-shrink:0}
+.zkbar .kb .i{width:18px;height:18px}
+.zkbar .kb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.grid>.zkbar:not(:first-child){margin-top:14px}
+/* полоса ЖК ужимается по ширине выдачи (а не экрана): на 1024 колонка выдачи узкая */
+@container lst (max-width:780px){
+  .zkbar{display:grid;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"img t a" "img p a";column-gap:12px;row-gap:2px}
+  .zkbar img{grid-area:img;width:52px;height:52px;border-radius:12px}
+  .zkbar-t{grid-area:t}
+  .zkbar-t b{font-size:16px}
+  .zkbar-t span{white-space:normal}
+  .zkbar-p{grid-area:p;margin:0;font-size:15px}
+  .zkbar .kb{grid-area:a;width:44px;height:44px;padding:0;font-size:0;gap:0}
+  .zkbar .kb .i{width:20px;height:20px}
+}
+
+/* ===== Вид «Список» ===== */
+#cardsV{container:lst/inline-size}
+.lst{display:grid;grid-template-columns:56px repeat(5,auto) 136px;column-gap:10px;row-gap:6px}
+.lst[hidden]{display:none}
+.lh,.lr,.lst>.zkbar,.lst>.empty{grid-column:1/-1}
+.lh,.lr{display:grid;grid-template-columns:subgrid;align-items:center}
+.lh{padding:4px 8px 2px;font-size:14px;color:var(--mute);white-space:nowrap}
+.lh button{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 6px;margin:-4px -6px;border-radius:8px;font:14px var(--body);color:var(--mute);cursor:pointer;transition:color .2s ease-out,background .2s ease-out}
+.lh button .i{width:14px;height:14px;opacity:.5;transition:opacity .2s ease-out}
+.lh button:hover{color:var(--ink);background:var(--surface)}
+.lh button:active{transform:scale(.97)}
+.lh button:focus-visible{outline:2px solid var(--brand);outline-offset:0}
+.lh button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.lh button[aria-pressed="true"] .i{opacity:1;color:var(--brand)}
+.lr{padding:8px;background:var(--surface);border-radius:18px;font-size:15px;color:var(--ink);cursor:pointer;white-space:nowrap;transition:box-shadow .2s ease-out,background .2s ease-out;animation:cin .4s var(--ease) both}
+.lr:hover{box-shadow:inset 0 0 0 1px var(--brand)}
+.lr:active{transform:scale(.995)}
+.lr:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lr>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.lr-pic{display:grid;place-items:center;width:56px;height:56px;border-radius:10px;background:#fff;overflow:hidden;flex-shrink:0}
+.lr-pic img{width:100%;height:100%;object-fit:contain;padding:4px}
+.lr-pic.err img{display:none}
+.lr-pic.err::after{content:"";width:22px;height:22px;border-radius:6px;background:var(--soft)}
+.lr-kv b,.lr-f b,.lr-p a{display:block;font-weight:600}
+.lr-kv small,.lr-f small,.lr-p small{display:block;font-size:14px;color:var(--mute)}
+.lr-p a{color:var(--ink);text-decoration:none;font-size:16px;border-radius:6px}
+.lr-p a:hover{color:var(--brand)}
+.lr-p a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lr-m,.lr-d{color:var(--ink2);white-space:normal}
+.lr-x{display:flex;gap:4px;justify-content:flex-end;overflow:visible!important}
+.lr-x .kb.ic{width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:none;color:var(--ink2)}
+.lr-x .kb.ic .i{width:19px;height:19px}
+.lr-x .kb.ic:hover{color:var(--brand)}
+.lr-x .kb.ic:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.lr-x [data-fav][aria-pressed="true"],.lr-x [aria-expanded="true"]{color:var(--brand)}
+.lr-x [data-fav][aria-pressed="true"] .i{fill:currentColor}
+.lr-c,.lr-cp{display:none}
+.lst>.empty{margin:0}
+/* планшет и узкий компьютер: компактные строки в две колонки */
+@container lst (max-width:719px){
+  .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:10px}
+  .lh{display:none}
+  .lr{grid-column:auto;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"pic c c" "cp cp x";gap:10px 12px;padding:10px;border-radius:20px}
+  .lr>[role="cell"]:not(.lr-pic):not(.lr-x){display:none}
+  .lr-pic{grid-area:pic;align-self:start;width:64px;height:64px}
+  .lr-c{grid-area:c;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .lr-c b{font-weight:600;font-size:15px}
+  .lr-c span{font-size:14px;color:var(--mute)}
+  .lr-cp{grid-area:cp;display:flex;flex-direction:column;gap:0}
+  .lr-cp b{font:600 17px var(--body);color:var(--ink)}
+  .lr-cp span{font-size:14px;color:var(--mute)}
+  .lr-x{grid-area:x;align-self:end}
+  .lr-x .kb.ic{width:44px;height:44px}
+  .zkbar{margin-top:4px}
+}
+
+/* панель фильтров каталога: по высоте содержимого, без обрезанного низа (top считает flats.js → --sidest) */
+@container site (min-width:761px){
+  .fl-lay>.side{max-height:none;overflow:visible;top:var(--sidest,calc(var(--hdrTop,0px) + 92px))}
+}
+
+/* узкая правая панель квартиры (компьютер 1001–1200): кнопки мест и «Забронировать / Консультация» встают в столбик, не вылезают */
+.fx-main>.fx-side{container:fxs/inline-size}
+@container fxs (max-width:400px){
+  .fx-add-b .kb{flex-basis:100%}
+  .fx-main-b{grid-template-columns:minmax(0,1fr)}
+}
+
+/* планшет 761–900: у вида (Карточки / Список / Шахматка) только значки, подписи — для экранных дикторов, иначе ряд шире колонки */
+@container site (min-width:761px) and (max-width:900px){
+  .fl-main .rbar #view button{gap:0;padding:9px 12px}
+  .fl-main .rbar #view .vt{position:absolute;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+}
+
+/* шахматка: в клетке комнаты, номер, площадь и цена (BI, 06.12.2026) */
+.kch-c{height:64px;gap:1px}
+.kch-c b small{font-size:14px;font-weight:400;color:inherit;opacity:.75}
+.kch-c:focus-visible{outline:2px solid var(--brand);outline-offset:1px;z-index:1}
+
+/* «Сохранить подборку» — в строке выбранных условий, справа; сохранено — тише, с галочкой */
+.chips-on .lnk-save{margin-left:auto;gap:6px;border-radius:8px;white-space:nowrap}
+.chips-on .lnk-save .i{width:16px;height:16px}
+.chips-on .lnk-save:hover{color:var(--brand-d)}
+.chips-on .lnk-save:active{transform:scale(.97)}
+.chips-on .lnk-save:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.chips-on .lnk-save[aria-pressed="true"]{color:var(--ink2)}
+.chips-on .lnk-save[aria-pressed="true"] .i{color:var(--brand)}
+
+/* загрузка: «Скачать лист» ждёт картинки листа — кнопка «•••» занята и не нажимается повторно */
+.pmore[aria-busy="true"],.lr-x [aria-busy="true"],.zkbar .kb[aria-busy="true"]{cursor:progress;opacity:.55;pointer-events:none}
+/* ошибка ввода цены: не число — красная рамка до исправления */
+.rin label:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 2px #D93A3A}
+.rin input:disabled{color:var(--mute);cursor:not-allowed}
+
+/* «Все программы» на узком телефоне: название программы в одну строку, платёж — строкой ниже */
+.pc3-al b{white-space:nowrap}
+@container site (max-width:360px){
+  .pc3-al button{flex-wrap:wrap;row-gap:2px}
+  .pc3-al button span{flex-basis:100%}
+}
+/* подписи вида на телефоне и планшете спрятаны для глаз — не расширяют страницу */
+.fl-main .rbar #view button{position:relative}
+@container site (max-width:900px){
+  .fl-main .rbar #view .vt{width:1px;height:1px;overflow:hidden;left:0;top:0}
+}
+.kch-c b,.kch-c span{white-space:nowrap}
+/* телефон: клетка шахматки шире, чтобы «102,15 м²» стояло в одну строку при 14 px (шахматка и так листается вбок) */
+@container site (max-width:760px){
+  .kch-g{grid-template-columns:20px repeat(var(--k),78px)}
+}
+/* список: длинные казахские заголовки столбцов переносятся, а не раздвигают столбец; строки компактного вида не обрезаются */
+.lh{white-space:normal;line-height:1.2;align-items:end}
+.lh>span{min-width:0}
+@container lst (max-width:719px){
+  .lr-c span{white-space:normal}
+}
+.lr-c i{font-style:normal;white-space:nowrap}
+
+/* 06.12.2026, координатор: «добавить к квартире» на телефоне тоже есть (раньше pages.css прятал значок ≤760) */
+@container site (max-width:760px){.xc-a .kb.ic{display:inline-flex}}
+
+/* 06.12.2026, координатор: крупные цифры и заголовки плотнее (design.md: letter-spacing около -0.02em) */
+.us-n,.fx-price b,.zd-sec .sec-h h2,#zd>.zd-h.zd-tight .zp{letter-spacing:-.02em}
+
+/* fix1, 06.12.2026 — находка №9: «Сравнить» на карточке каталога, слева от сердца; «•••» сдвигается левее */
+.card .pcmp{display:grid;place-items:center;position:absolute;top:8px;right:52px;z-index:2;width:40px;height:40px;border:0;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink2);cursor:pointer;transition:color .2s ease-out,transform .15s ease-out}
+.card .pcmp .i{width:19px;height:19px}
+.card .pcmp:hover{color:var(--brand)}
+.card .pcmp:active{transform:scale(.94)}
+.card .pcmp:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.card .pcmp[aria-pressed="true"]{color:var(--brand-d);background:var(--brand-l)}
+.card .pcmp[aria-busy="true"]{cursor:progress;opacity:.55;pointer-events:none}
+.card .pcmp~.pmore,.card .pmore{right:96px}
+.lr-x [data-cmp][aria-pressed="true"]{color:var(--brand-d);background:var(--brand-l)}
+.lr-x [data-cmp][aria-pressed="true"] .i,.card .pcmp .i{fill:none;stroke:currentColor}
+/* место и кладовая к квартире: столбец «Где» (очередь, подъезд) */
+.kadd-h.lv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
+.kadd-w{font-size:14px;color:var(--ink2)}
+/* №16: под неактивной кнопкой формы — чего не хватает */
+.km-need{display:block;font-size:14px;line-height:1.35;color:var(--ink2);text-align:center}
+.km-need:empty{display:none}
+/* мелкое: шахматка на компьютере — подъезды переносятся, а не обрезаются справа */
+/* 06.12.2026, повторный аудит: подъезды друг под другом во всю ширину поля (два рядом не помещаются: 346–494 px при поле ~725),
+   клетки растягиваются до 140 px, сетка по центру подъезда — без пустой полосы справа */
+@container site (min-width:1000px){
+  #chsG.chs-wrap{width:auto}
+  #chsG .kch{flex-direction:column;align-items:stretch;overflow-x:visible}
+  #chsG .kch-g{width:100%;grid-template-columns:22px repeat(var(--k),minmax(70px,140px));justify-content:center}
+}
+}
+/* мелкое: KZ 320 — ЖК в фильтре 2×2, чтобы «Eco Park» не обрезался; выбранный — светлой плашкой вместо бегунка */
+@media (max-width:359px){
+  .vfil #fZk{display:grid;grid-template-columns:1fr 1fr;overflow:visible}
+  .vfil #fZk .thumb{display:none}
+  .vfil #fZk button[aria-pressed="true"]{background:var(--surface);box-shadow:0 2px 8px rgba(21,17,31,.08)}
+}

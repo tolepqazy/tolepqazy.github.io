@@ -25,7 +25,11 @@
   const MR = [Math.floor(Math.min(...FL.map(f => monthly(f.p, f.b))) / 1000), Math.ceil(Math.max(...FL.map(f => monthly(f.p, f.b))) / 1000)];
   const AR = [Math.floor(Math.min(...FL.map(f => f.a))), Math.ceil(Math.max(...FL.map(f => f.a)))];
   const FLR = [1, Math.max(...FL.map(f => f.fl))];
-  const st = { zk: 'all', rooms: new Set(), pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], notFirst: false, notLast: false, ready: 'any', pay: 'any', near: new Set(), has: new Set(), sort: 'mix', limit: 12, ai: null, deal: false };
+  const M2R = [Math.floor(Math.min(...FL.map(f => f.m2)) / 1000), Math.ceil(Math.max(...FL.map(f => f.m2)) / 1000)]; // цена за м², тыс ₸ (BI, 06.12.2026)
+  const st = { zk: 'all', rooms: new Set(), pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], m2: [...M2R], notFirst: false, notLast: false, ready: 'any', pay: 'any', near: new Set(), has: new Set(), due: new Set(), ent: new Set(), sort: 'mix', limit: 12, ai: null, deal: false };
+  /* скрытые квартиры (меню «•••» → «Скрыть»): только в этом браузере, строка «Скрыто N · Вернуть» над выдачей */
+  let hid = new Set(K.hidGet());
+  const hideFlat = (id, on) => { on ? hid.add(id) : hid.delete(id); K.hidSet([...hid]); toast(on ? 'Квартира скрыта из выдачи' : 'Квартира снова в выдаче'); render(); };
   const HAS = { face: [/face/i, 'Face ID', 'face'], ceil: [/потол/i, 'Потолки 3 м', 'ceil'], yard: [/двор/i, 'Закрытый двор', 'tree'], park: [/паркинг/i, 'Паркинг', 'car'], kids: [/детск|кино/i, 'Кинорум и детская', 'kid'] };
   const NEAR = [['lrt', 'ЛРТ', 'route'], ['mall', 'ТРЦ', 'mall'], ['edu', 'Образование', 'school'], ['med', 'Медицина', 'shield'], ['park', 'Парк', 'tree'], ['mosque', 'Мечеть', 'mosque']];
   const hasB = (b, k) => ZK[b].benefits.some(x => HAS[k][0].test(x));
@@ -35,16 +39,27 @@
     if (opts.length > SEG_MAX) {
       el.classList.remove('seg'); el.classList.add('segsel-w');
       el.innerHTML = `<select class="sort segsel" aria-label="Выбор">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
-      el.firstChild.value = st[key]; el.addEventListener('change', e => { st[key] = e.target.value; apply(); }); return;
+      el.firstChild.value = st[key]; el.addEventListener('change', e => { st[key] = e.target.value; if (key === 'zk') { st.ent.clear(); entDraw(); } apply(); }); return;
     }
     el.innerHTML = '<span class="thumb"></span>' + opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${st[key] === v}">${t}</button>`).join('');
-    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; syncSeg(el, key); apply(); });
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; if (key === 'zk') { st.ent.clear(); entDraw(); } syncSeg(el, key); apply(); });
   }
   function syncSeg(el, key) { const sel = $('select.segsel', el); if (sel) { sel.value = st[key]; return; } $$('button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[key])); placeThumb(el); }
   function placeThumb(el) { const b = $('[aria-pressed="true"]', el), t = $('.thumb', el); if (!b || !t || !b.offsetWidth) return; t.style.left = b.offsetLeft + 'px'; t.style.width = b.offsetWidth + 'px'; if (el.scrollWidth > el.clientWidth + 1) el.scrollTo({ left: b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }
   const placeSegs = () => $$('.seg').forEach(placeThumb);
   seg($('#fZk'), [['all', 'Все'], ...ORDER.map(b => [b, SHORT[b].replace('Alatau ', '')])], 'zk');
-  seg($('#fReady'), [['any', 'Любая'], ['done', 'Готов'], ['build', 'Строится']], 'ready');
+  /* срок сдачи кварталами из META (Брусника, BI): «Дом сдан», «2 кв. 2027», «3 кв. 2027» — можно несколько */
+  const DUE = [...new Map(ORDER.map(b => K.due(b)).map(d => [d.k, d])).values()].sort((a, b) => a.o - b.o);
+  $('#fDue').innerHTML = DUE.map(d => `<button type="button" data-k="${d.k}" aria-pressed="false">${icon(d.k === 'done' ? 'key' : 'clock')}${d.t}</button>`).join('');
+  $('#fDue').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset.k; st.due.has(k) ? st.due.delete(k) : st.due.add(k); syncAll(); apply(); });
+  /* подъезд — только внутри одного ЖК: номера подъездов из Макро */
+  const ENTS = b => [...new Set(FL.filter(f => f.b === b).map(f => f.e))].sort((x, y) => x - y);
+  function entDraw() {
+    const el = $('#fEnt');
+    el.innerHTML = st.zk === 'all' ? `<p class="f-hint">${icon('info')}Сначала выберите жилой комплекс</p>` : ENTS(st.zk).map(e => `<button type="button" class="num" data-e="${e}" aria-pressed="${st.ent.has(e)}">${e}</button>`).join('');
+  }
+  $('#fEnt').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b || b.disabled) return; const k = +b.dataset.e; st.ent.has(k) ? st.ent.delete(k) : st.ent.add(k); syncAll(); apply(); });
+  entDraw();
   seg($('#fPay'), [['any', 'Любой'], ['mort', 'Ипотека'], ['inst', 'Рассрочка']], 'pay');
   $('#fRooms').innerHTML = [1, 2, 3, 4].map(r => `<button type="button" data-r="${r}" aria-pressed="false">${r === 4 ? '4+' : r}</button>`).join('');
   $('#fRooms').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r; st.rooms.has(r) ? st.rooms.delete(r) : st.rooms.add(r); syncAll(); apply(); });
@@ -52,18 +67,51 @@
   chipset($('#fNear'), NEAR, 'near');
   chipset($('#fHas'), Object.entries(HAS).map(([k, v]) => [k, v[1], v[2]]), 'has');
   chipset($('#fFloorX'), [['notFirst', 'Не первый', 'stairs'], ['notLast', 'Не последний', 'stairs']], 'floorX');
-  function dual(el, key, [lo, hi], step, out, fm) {
-    el.innerHTML = `<div class="track"><div class="fill"></div></div><input type="range" min="${lo}" max="${hi}" step="${step}" value="${lo}" aria-label="от"><input type="range" min="${lo}" max="${hi}" step="${step}" value="${hi}" aria-label="до">`;
+  /* ползунок от–до. Границы сужаются по оставшейся выдаче (Брусника: «площадь 21,9–80,7»): el.lim([от, до]) ставит края;
+     ручка у края = «без ограничения», поэтому, когда другие фильтры снимут, ползунок снова раскроется на весь диапазон (06.12.2026) */
+  function dual(el, key, G, step, out, fm) {
+    let L = [...G];
+    el.innerHTML = `<div class="track"><div class="fill"></div></div><input type="range" min="${G[0]}" max="${G[1]}" step="${step}" value="${G[0]}" aria-label="от"><input type="range" min="${G[0]}" max="${G[1]}" step="${step}" value="${G[1]}" aria-label="до">`;
     const [a, b] = $$('input', el), fill = $('.fill', el);
-    const upd = src => { let x = +a.value, y = +b.value; if (x > y) { if (src === a) a.value = x = y; else b.value = y = x; } st[key] = [x, y]; const p = v => (v - lo) / (hi - lo) * 100; fill.style.left = p(x) + '%'; fill.style.right = (100 - p(y)) + '%'; out.textContent = x === lo && y === hi ? (key === 'floor' ? 'любой' : 'любая') : `${fm(x)} – ${fm(y)}`; a.style.zIndex = x > lo + (hi - lo) * .9 ? 3 : 1; };
+    // подпись — то же, что чип над выдачей: «от …», «до …», «… – …» или «любая» (аудит 06.12.2026: ползунок писал «любая» при чипе «до 60 млн»)
+    const lbl = () => { const v = st[key], lo = v[0] > G[0] ? v[0] : null, hi = v[1] < G[1] ? v[1] : null; return lo == null && hi == null ? (key === 'floor' ? 'любой' : 'любая') : lo == null ? `до ${fm(hi)}` : hi == null ? `от ${fm(lo)}` : `${fm(lo)} – ${fm(hi)}`; };
+    const draw = () => { const x = +a.value, y = +b.value, w = L[1] - L[0], p = v => w ? (v - L[0]) / w * 100 : 0; fill.style.left = p(x) + '%'; fill.style.right = (100 - p(y)) + '%';
+      out.textContent = !w ? fm(L[0]) : lbl(); a.style.zIndex = x > L[0] + w * .9 ? 3 : 1; el.classList.toggle('one', !w); };
+    // el.cap = [самое большое «от», самое малое «до»], при которых в выдаче остаётся хотя бы одна квартира (считает lims)
+    const upd = src => { let x = +a.value, y = +b.value; if (el.cap) { if (x > el.cap[0]) a.value = x = el.cap[0]; if (y < el.cap[1]) b.value = y = el.cap[1]; } if (x > y) { if (src === a) a.value = x = y; else b.value = y = x; } st[key] = [x <= L[0] ? G[0] : x, y >= L[1] ? G[1] : y]; draw(); if (el.onpick) el.onpick(); };
     a.oninput = () => { upd(a); apply(); }; b.oninput = () => { upd(b); apply(); };
-    el.set = v => { a.value = v[0]; b.value = v[1]; upd(); }; upd();
+    const show = () => { a.min = b.min = L[0]; a.max = b.max = L[1]; a.disabled = b.disabled = L[0] === L[1]; const v = st[key]; a.value = Math.max(L[0], Math.min(v[0], L[1])); b.value = Math.max(L[0], Math.min(v[1], L[1])); draw(); };
+    el.set = v => { st[key] = [...v]; show(); if (el.onpick) el.onpick(); };
+    el.lim = l => { l = [Math.max(G[0], Math.min(l[0], G[1])), Math.min(G[1], Math.max(l[1], G[0]))]; if (l[0] === L[0] && l[1] === L[1]) return; L = l; show(); };
+    el.G = G; Object.defineProperty(el, 'L', { get: () => L, configurable: true }); show();
   }
+  /* цена цифрами (BI): поля «от» и «до» под ползунком, в тех же единицах (млн ₸ или ₸ в месяц) */
+  const pinFmt = v => st.pmode === 'price' ? String(v) : fmt(v * 1000);
+  function pinSync() { const v = st.pmode === 'price' ? st.price : st.month, G = st.pmode === 'price' ? PR : MR; $$('#pIn input').forEach((i, k) => { if (document.activeElement !== i) i.value = v[k] === G[k] ? '' : pinFmt(v[k]); i.placeholder = pinFmt(G[k]); }); $$('#pIn span').forEach((s, k) => { s.textContent = k ? 'до' : 'от'; }); $$('#pIn .u').forEach(u => { u.textContent = st.pmode === 'price' ? 'млн ₸' : '₸'; }); }
+  $('#pIn').addEventListener('change', e => {
+    const i = e.target.closest('[data-pin]'); if (!i) return; const k = +i.dataset.pin, G = st.pmode === 'price' ? PR : MR, key = st.pmode === 'price' ? 'price' : 'month';
+    if (i.getAttribute('aria-invalid') === 'true') { i.setAttribute('aria-invalid', 'false'); i.value = ''; pinSync(); toast('Цену вводите цифрами'); return; }
+    let v = parseFloat(i.value.replace(/\s|\u00a0|\u202f|\u2009/g, '').replace(',', '.'));
+    if (isNaN(v)) v = G[k]; else if (st.pmode === 'price') { if (v >= 1e5) v /= 1e6; v = k ? Math.ceil(v) : Math.floor(v); } else { if (v >= 1e4) v /= 1000; v = Math.round(v / 10) * 10; }
+    // число вне того, что сейчас есть в выдаче, не ведёт в пустоту: ставим ближайшую границу и говорим почему (подбор без тупиков)
+    const Lm = $('#rPrice').L || G, u = st.pmode === 'price' ? ' млн ₸' : ' ₸';
+    if (k && v < Lm[0]) toast(`Дешевле ${pinFmt(Lm[0])}${u} с этими условиями нет`); else if (!k && v > Lm[1]) toast(`Дороже ${pinFmt(Lm[1])}${u} с этими условиями нет`);
+    v = Math.max(Lm[0], Math.min(Lm[1], v));
+    const cap = $('#rPrice').cap; if (cap) { if (!k && v > cap[0]) v = cap[0]; if (k && v < cap[1]) v = cap[1]; } // «от» не выше самой дорогой, «до» не ниже самой дешёвой (аудит: «от 1000» давало 0 квартир)
+    if (k && v >= Lm[1]) v = G[1]; if (!k && v <= Lm[0]) v = G[0]; const r = [...st[key]]; r[k] = v; if (r[0] > r[1]) r[k ? 0 : 1] = G[k ? 0 : 1]; // «от» выше прежнего «до» — другая граница открывается, а не сжимается в точку с пустой выдачей
+    $('#rPrice').set(r); pinSync(); apply();
+  });
+  // пустой результат: «Оставить заявку» — форма подбора, в заявку уходят текущие условия (повторный аудит 06.12.2026)
+  document.addEventListener('click', e => { if (!e.target.closest('[data-empty-lead]')) return; K.form('lead', null, ['Подбор по условиям', ...activeChips().map(c => c[1])].join(' · ')); });
+  $('#pIn').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.blur(); } });
+  // не число (буквы, лишние знаки) — рамка ошибки сразу, при уходе из поля значение возвращается к прежнему
+  $('#pIn').addEventListener('input', e => { const i = e.target.closest('[data-pin]'); if (i) i.setAttribute('aria-invalid', /[^\d\s\u00a0\u202f\u2009.,]/.test(i.value) ? 'true' : 'false'); });
   const priceRange = () => { const keep = [...(st.pmode === 'price' ? st.price : st.month)]; if (st.pmode === 'price') { dual($('#rPrice'), 'price', PR, 1, $('#vPrice'), v => v + ' млн'); $('#lPrice').textContent = 'Цена, млн ₸'; } else { dual($('#rPrice'), 'month', MR, 10, $('#vPrice'), v => fmt(v * 1000) + ' ₸'); $('#lPrice').textContent = 'Платёж в месяц'; } $('#rPrice').set(keep); }; // ползунок пересоздаётся, выбранное значение сохраняем (27.11.2026: комнаты сбрасывали цену)
-  priceRange();
-  $('#pmode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.pmode = b.dataset.v; st.price = [...PR]; st.month = [...MR]; $$('#pmode button').forEach(x => x.setAttribute('aria-pressed', x === b)); priceRange(); apply(); });
+  priceRange(); pinSync();
+  $('#pmode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.pmode = b.dataset.v; st.price = [...PR]; st.month = [...MR]; $$('#pmode button').forEach(x => x.setAttribute('aria-pressed', x === b)); priceRange(); pinSync(); apply(); });
   dual($('#rArea'), 'area', AR, 1, $('#vArea'), v => v);
   dual($('#rFloor'), 'floor', FLR, 1, $('#vFloor'), v => v);
+  dual($('#rM2'), 'm2', M2R, 5, $('#vM2'), v => v);
   /* быстрые подборки одним нажатием (как у Самолёта и Брусники): сбрасывают фильтр и ставят одно готовое условие; повторное нажатие снимает */
   const BUD = (() => { const s = FL.map(f => f.p).sort((a, b) => a - b); return Math.max(PR[0] + 5, Math.ceil(s[Math.floor(s.length * .3)] / 5e6) * 5); })();
   const PRE = [
@@ -71,32 +119,39 @@
     ['bud', `До ${BUD} млн ₸`, 'wallet', () => { st.price = [PR[0], Math.min(PR[1], BUD)]; }],
     ['fam', 'От 3 комнат', 'kid', () => { st.rooms = new Set([3, 4]); }],
     ['deal', 'Цена ниже средней', 'tag', () => { st.deal = true; }]];
-  const sig = () => JSON.stringify([st.zk, [...st.rooms].sort(), st.pmode, st.price, st.month, st.area, st.floor, st.notFirst, st.notLast, st.ready, st.pay, [...st.near].sort(), [...st.has].sort(), st.deal]);
-  const blank = () => Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], notFirst: false, notLast: false, ready: 'any', pay: 'any', deal: false, rooms: new Set(), near: new Set(), has: new Set() });
-  const preInfo = (() => { const keep = { ...st, rooms: new Set(st.rooms), near: new Set(st.near), has: new Set(st.has) }; const out = {}; for (const [k, , , fn] of PRE) { blank(); fn(); out[k] = { s: sig(), n: FL.filter(matchF).length }; } Object.assign(st, keep); return out; })();
+  const sig = () => JSON.stringify([st.zk, [...st.rooms].sort(), st.pmode, st.price, st.month, st.area, st.floor, st.m2, st.notFirst, st.notLast, st.ready, st.pay, [...st.near].sort(), [...st.has].sort(), [...st.due].sort(), [...st.ent].sort(), st.deal]);
+  const blank = () => Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], m2: [...M2R], notFirst: false, notLast: false, ready: 'any', pay: 'any', deal: false, rooms: new Set(), near: new Set(), has: new Set(), due: new Set(), ent: new Set() });
+  const preInfo = (() => { const keep = { ...st, rooms: new Set(st.rooms), near: new Set(st.near), has: new Set(st.has), due: new Set(st.due), ent: new Set(st.ent) }; const out = {}; for (const [k, , , fn] of PRE) { blank(); fn(); out[k] = { s: sig(), n: FL.filter(matchF).length }; } Object.assign(st, keep); return out; })();
   $('#qpre').innerHTML = PRE.filter(([k]) => preInfo[k].n).map(([k, t, i]) => `<button type="button" data-pre="${k}" aria-pressed="false">${icon(i)}<span>${t}</span><small class="num">${preInfo[k].n}</small></button>`).join('');
   const syncPre = () => { const s = sig(); $$('#qpre [data-pre]').forEach(b => b.setAttribute('aria-pressed', preInfo[b.dataset.pre].s === s)); };
   $('#qpre').addEventListener('click', e => { const b = e.target.closest('[data-pre]'); if (!b) return; const on = b.getAttribute('aria-pressed') === 'true'; resetF(); qz.reset(); if (!on) PRE.find(p => p[0] === b.dataset.pre)[3](); syncAll(); apply(); });
-  function resetF() { Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], notFirst: false, notLast: false, ready: 'any', pay: 'any', sort: 'mix', ai: null, deal: false }); st.rooms = new Set(); st.near = new Set(); st.has = new Set(); $('#got').classList.remove('on'); }
+  function resetF() { Object.assign(st, { zk: 'all', pmode: 'price', price: [...PR], month: [...MR], area: [...AR], floor: [...FLR], m2: [...M2R], notFirst: false, notLast: false, ready: 'any', pay: 'any', sort: 'mix', ai: null, deal: false }); st.rooms = new Set(); st.near = new Set(); st.has = new Set(); st.due = new Set(); st.ent = new Set(); $('#got').classList.remove('on'); }
   function syncAll() {
-    syncSeg($('#fZk'), 'zk'); syncSeg($('#fReady'), 'ready'); syncSeg($('#fPay'), 'pay');
+    syncSeg($('#fZk'), 'zk'); syncSeg($('#fPay'), 'pay');
+    if (st.zk === 'all') st.ent.clear(); entDraw();
+    $$('#fDue button').forEach(x => x.setAttribute('aria-pressed', st.due.has(x.dataset.k)));
     $$('#fRooms button').forEach(x => x.setAttribute('aria-pressed', st.rooms.has(+x.dataset.r)));
     $$('#fNear button').forEach(x => x.setAttribute('aria-pressed', st.near.has(x.dataset.k)));
     $$('#fHas button').forEach(x => x.setAttribute('aria-pressed', st.has.has(x.dataset.k)));
     $$('#fFloorX button').forEach(x => x.setAttribute('aria-pressed', !!st[x.dataset.k]));
     $$('#pmode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === st.pmode)); priceRange();
-    $('#rPrice').set(st.pmode === 'price' ? st.price : st.month); $('#rArea').set(st.area); $('#rFloor').set(st.floor); $('#sort').value = st.sort;
+    $('#rPrice').set(st.pmode === 'price' ? st.price : st.month); $('#rArea').set(st.area); $('#rFloor').set(st.floor); $('#rM2').set(st.m2); $('#sort').value = st.sort; pinSync();
   }
   $('#reset').onclick = () => { resetF(); qz.reset(); syncAll(); apply(); };
   $('#sort').onchange = e => { st.sort = e.target.value; apply(); };
   $('#more').onclick = () => { st.limit += 12; render(true); };
 
-  function matchF(f) {
+  // skip — какой ползунок не учитывать (для его собственных границ)
+  function matchF(f, skip) {
+    if (hid.has(f.id)) return false;
     if (st.zk !== 'all' && f.b !== st.zk) return false;
     if (st.rooms.size && !st.rooms.has(Math.min(f.r, 4))) return false;
-    if (st.pmode === 'price' ? (f.p < st.price[0] * 1e6 || f.p > st.price[1] * 1e6) : (monthly(f.p, f.b) < st.month[0] * 1000 || monthly(f.p, f.b) > st.month[1] * 1000)) return false;
-    if (f.a < st.area[0] || f.a >= st.area[1] + 1) return false;
-    if (f.fl < st.floor[0] || f.fl > st.floor[1]) return false;
+    if (skip !== 'price' && (st.pmode === 'price' ? (f.p < st.price[0] * 1e6 || f.p > st.price[1] * 1e6) : (monthly(f.p, f.b) < st.month[0] * 1000 || monthly(f.p, f.b) > st.month[1] * 1000))) return false;
+    if (skip !== 'area' && (f.a < st.area[0] || f.a >= st.area[1] + 1)) return false;
+    if (skip !== 'floor' && (f.fl < st.floor[0] || f.fl > st.floor[1])) return false;
+    if (skip !== 'm2' && (f.m2 < st.m2[0] * 1000 || f.m2 > st.m2[1] * 1000 + 999)) return false;
+    if (st.due.size && !st.due.has(K.due(f.b).k)) return false;
+    if (st.ent.size && !st.ent.has(f.e)) return false;
     if (st.notFirst && f.fl <= 2) return false;
     if (st.notLast && K.floorsOf(f) && f.fl >= K.floorsOf(f)) return false;
     if (st.ready !== 'any' && K.status(f.b).k !== st.ready) return false;
@@ -116,6 +171,7 @@
   function filtered() {
     const L = FL.filter(matchF);
     if (st.sort === 'plan') return L.sort((x, y) => x.p - y.p);
+    if (st.sort === 'zk') return L.sort((x, y) => ORDER.indexOf(x.b) - ORDER.indexOf(y.b) || x.p - y.p); // «По ЖК»: полоса ЖК над его квартирами
     if (st.sort === 'mix') { const g = {}; L.sort((x, y) => x.p - y.p).forEach(f => (g[f.b + Math.min(f.r, 4)] ||= []).push(f)); const keys = ORDER.flatMap(b => [1, 2, 3, 4].map(r => b + r)).filter(k => g[k]), out = []; while (out.length < L.length) for (const k of keys) if (g[k].length) out.push(g[k].shift()); return out; }
     const k = st.sort.replace('-', ''), dir = st.sort[0] === '-' ? -1 : 1, key = { price: 'p', area: 'a', floor: 'fl', m2: 'm2' }[k];
     return L.sort((x, y) => (x[key] - y[key]) * dir || x.p - y.p);
@@ -127,8 +183,11 @@
     if (st.rooms.size) c.push(['rooms', [...st.rooms].sort().map(r => r === 4 ? '4+' : r).join(', ') + ' комн.']);
     if (st.pmode === 'price' && st.price + '' !== PR + '') c.push(['price', st.price[0] === PR[0] ? `до ${st.price[1]} млн ₸` : st.price[1] === PR[1] ? `от ${st.price[0]} млн ₸` : `${st.price[0]}–${st.price[1]} млн ₸`]);
     if (st.pmode === 'month' && (st.month[1] < MR[1] - 10 || st.month[0] > MR[0] + 10)) c.push(['price', `до ${fmt(st.month[1] * 1000)} ₸/мес`]);
-    if (st.area + '' !== AR + '') c.push(['area', `${st.area[0]}–${st.area[1]} м²`]);
-    if (st.floor + '' !== FLR + '') c.push(['floor', `${st.floor[0]}–${st.floor[1]} этаж`]);
+    if (st.area + '' !== AR + '') c.push(['area', st.area[0] === AR[0] ? `до ${st.area[1]} м²` : st.area[1] === AR[1] ? `от ${st.area[0]} м²` : `${st.area[0]}–${st.area[1]} м²`]);
+    if (st.floor + '' !== FLR + '') c.push(['floor', st.floor[0] === FLR[0] ? `до ${st.floor[1]} этажа` : st.floor[1] === FLR[1] ? `от ${st.floor[0]} этажа` : `${st.floor[0]}–${st.floor[1]} этаж`]);
+    if (st.m2 + '' !== M2R + '') c.push(['m2', st.m2[0] === M2R[0] ? `до ${st.m2[1]} тыс ₸ за м²` : st.m2[1] === M2R[1] ? `от ${st.m2[0]} тыс ₸ за м²` : `${st.m2[0]}–${st.m2[1]} тыс ₸ за м²`]);
+    st.due.forEach(k => c.push(['due:' + k, k === 'done' ? 'Дом сдан' : 'Сдача ' + DUE.find(d => d.k === k).t]));
+    if (st.ent.size) c.push(['ent', (st.ent.size > 1 ? 'Подъезды ' : 'Подъезд ') + [...st.ent].sort((a, b) => a - b).join(', ')]);
     if (st.notFirst) c.push(['notFirst', 'Не первый этаж']); if (st.notLast) c.push(['notLast', 'Не последний']);
     if (st.ready !== 'any') c.push(['ready', st.ready === 'done' ? 'Дом готов' : 'Строится']);
     if (st.pay !== 'any') c.push(['pay', K.PAYN[st.pay]]);
@@ -139,7 +198,7 @@
   }
   function dropChip(k) {
     const [a, b] = k.split(':');
-    if (a === 'zk') st.zk = 'all'; else if (a === 'rooms') st.rooms = new Set(); else if (a === 'price') { st.price = [...PR]; st.month = [...MR]; } else if (a === 'area') st.area = [...AR]; else if (a === 'floor') st.floor = [...FLR];
+    if (a === 'zk') st.zk = 'all'; else if (a === 'rooms') st.rooms = new Set(); else if (a === 'price') { st.price = [...PR]; st.month = [...MR]; } else if (a === 'area') st.area = [...AR]; else if (a === 'floor') st.floor = [...FLR]; else if (a === 'm2') st.m2 = [...M2R]; else if (a === 'due') st.due.delete(b); else if (a === 'ent') st.ent = new Set();
     else if (a === 'notFirst' || a === 'notLast' || a === 'deal') st[a] = false; else if (a === 'ready' || a === 'pay') st[a] = 'any'; else if (a === 'near') st.near.delete(b); else if (a === 'has') st.has.delete(b);
     syncAll(); apply();
   }
@@ -149,33 +208,50 @@
   let urlOn = false;
   function writeURL() {
     if (!urlOn || $('#ftabs [aria-selected="true"]')?.dataset.tab !== 'flats') return;
+    const q = catQ();
+    try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '')); } catch (x) {}
+    K.catSave((R.PRETTY ? location.pathname : 'flats.html') + (q ? '?' + q : '')); // для «Вернуться к выбору» на странице квартиры
+  }
+  // параметры подбора строкой адреса; full — с комнатами, даже если они уже в адресе подборки (для «Сохранить подборку» в кабинете)
+  function catQ(full) {
     const u = new URLSearchParams(), put = (k, v) => { if (v !== null && v !== '' && v !== undefined) u.set(k, v); };
     if (st.zk !== 'all') put('zk', st.zk);
-    const vr = (R.vhash.match(/^r-(\d)$/) || [])[1]; // комнаты уже заданы адресом подборки
+    const vr = full ? null : (R.vhash.match(/^r-(\d)$/) || [])[1]; // комнаты уже заданы адресом подборки
     if (!(vr && st.rooms.size === 1 && st.rooms.has(+vr))) put('r', [...st.rooms].sort().join(','));
     if (st.pmode === 'month') { u.set('pm', 'month'); put('m', rng(st.month, MR)); } else put('p', rng(st.price, PR));
-    put('a', rng(st.area, AR)); put('fl', rng(st.floor, FLR));
+    put('a', rng(st.area, AR)); put('fl', rng(st.floor, FLR)); put('m2', rng(st.m2, M2R));
+    put('due', [...st.due].join(',')); put('ent', [...st.ent].join(','));
     if (st.notFirst) u.set('nf', 1); if (st.notLast) u.set('nl', 1); if (st.deal) u.set('deal', 1);
     if (st.ready !== 'any') u.set('ready', st.ready); if (st.pay !== 'any') u.set('pay', st.pay);
     put('near', [...st.near].join(',')); put('has', [...st.has].join(','));
     if (st.sort !== 'mix') u.set('sort', st.sort);
-    const q = u.toString().replace(/%2C/g, ',');
-    try { history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '')); } catch (x) {}
+    return u.toString().replace(/%2C/g, ',');
+  }
+  const savedHas = () => { try { const q = catQ(true); return JSON.parse(localStorage.getItem('bq-saved') || '[]').some(x => x.q === q); } catch (x) { return false; } };
+  $('#chipsOn').addEventListener('click', e => { const b = e.target.closest('[data-savesel]'); if (b) { e.stopPropagation(); saveSel(b); } }, true);
+  /* «Сохранить подборку» (06.12.2026): 'bq-saved' = [{ q, at }], новое сверху, тот же q не дублируется — так читает кабинет (cab.js) */
+  function saveSel(btn) {
+    const q = catQ(true); let L = []; try { L = JSON.parse(localStorage.getItem('bq-saved') || '[]'); if (!Array.isArray(L)) L = []; } catch (x) {}
+    const had = L.some(x => x.q === q);
+    try { localStorage.setItem('bq-saved', JSON.stringify([{ q, at: Date.now() }, ...L.filter(x => x.q !== q)])); } catch (x) { toast('Не получилось сохранить: браузер не даёт записать'); return; }
+    toast(had ? 'Подборка уже сохранена' : 'Подборка сохранена');
+    if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = icon('check') + 'Подборка сохранена'; }
   }
   function readURL() {
-    const u = new URLSearchParams(location.search); if (![...u.keys()].some(k => /^(zk|r|pm|m|p|a|fl|nf|nl|deal|ready|pay|near|has|sort)$/.test(k))) return false;
+    const u = new URLSearchParams(location.search); if (![...u.keys()].some(k => /^(zk|r|pm|m|p|a|fl|m2|nf|nl|deal|ready|pay|near|has|due|ent|sort)$/.test(k))) return false;
     const two = (v, [lo, hi]) => { const m = (v || '').match(/^(\d+)-(\d+)$/); return m ? [Math.max(lo, Math.min(+m[1], hi)), Math.max(lo, Math.min(+m[2], hi))] : [lo, hi]; };
     const list = (v, ok) => new Set((v || '').split(',').filter(ok));
     resetF();
     if (ZK[u.get('zk')]) st.zk = u.get('zk');
     st.rooms = new Set([...list(u.get('r'), x => /^[1-4]$/.test(x))].map(Number));
     if (u.get('pm') === 'month') { st.pmode = 'month'; st.month = two(u.get('m'), MR); } else st.price = two(u.get('p'), PR);
-    st.area = two(u.get('a'), AR); st.floor = two(u.get('fl'), FLR);
+    st.area = two(u.get('a'), AR); st.floor = two(u.get('fl'), FLR); st.m2 = two(u.get('m2'), M2R);
+    st.due = list(u.get('due'), x => DUE.some(d => d.k === x)); if (st.zk !== 'all') st.ent = new Set([...list(u.get('ent'), x => ENTS(st.zk).includes(+x))].map(Number));
     st.notFirst = u.has('nf'); st.notLast = u.has('nl'); st.deal = u.has('deal');
     if (['done', 'build'].includes(u.get('ready'))) st.ready = u.get('ready');
     if (['mort', 'inst'].includes(u.get('pay'))) st.pay = u.get('pay');
     st.near = list(u.get('near'), x => NEAR.some(n => n[0] === x)); st.has = list(u.get('has'), x => x in HAS);
-    if (/^(-?(price|area|floor|m2)|plan)$/.test(u.get('sort') || '')) st.sort = u.get('sort');
+    if (/^(-?(price|area|floor|m2)|plan|zk)$/.test(u.get('sort') || '')) st.sort = u.get('sort');
     syncAll(); return true;
   }
   const G = new Map();
@@ -183,11 +259,12 @@
   // в карточке группы — сколько таких квартир и на каких этажах (строка под характеристиками, видна и на компьютере)
   function markGroups(g) { $$('.card', g).forEach(c => { const f = byId(+c.dataset.id), x = f && G.get(K.planKey(f)), sp = $('.spec', c); if (!x || !sp || $('.grpn', c)) return; const t = x.n > 1 ? `${x.n} ${plural(x.n, 'квартира', 'квартиры', 'квартир')}, ${x.lo === x.hi ? x.lo + ' этаж' : `этажи ${x.lo}–${x.hi}`}` : 'Одна в продаже'; sp.insertAdjacentHTML('afterend', `<div class="grpn">${icon('layers')}<span>${t}</span></div>`); const b = $('.c-same', c); if (b) b.textContent = x.n > 1 ? `ещё ${x.n - 1}` : 'одна'; }); }
   /* подбор без тупиков: вариант, с которым не останется ни одной квартиры, сереет и не нажимается (выбранный можно снять всегда) */
-  function countWith(mod) { const keep = { zk: st.zk, rooms: st.rooms, ready: st.ready, pay: st.pay, near: st.near, has: st.has, notFirst: st.notFirst, notLast: st.notLast }; mod(); let n = 0; for (const f of FL) if (matchF(f)) n++; Object.assign(st, keep); return n; }
+  function countWith(mod) { const keep = { zk: st.zk, rooms: st.rooms, ready: st.ready, pay: st.pay, near: st.near, has: st.has, notFirst: st.notFirst, notLast: st.notLast, due: st.due, ent: st.ent }; mod(); let n = 0; for (const f of FL) if (matchF(f)) n++; Object.assign(st, keep); return n; }
   function avail() {
     const off = (b, n, on) => { const dead = !n && !on; b.disabled = dead; if (dead) b.title = 'Нет квартир с этим условием'; else b.removeAttribute('title'); };
     $$('#fZk button').forEach(b => off(b, countWith(() => { st.zk = b.dataset.v; }), st.zk === b.dataset.v));
-    $$('#fReady button').forEach(b => off(b, countWith(() => { st.ready = b.dataset.v; }), st.ready === b.dataset.v));
+    $$('#fDue button').forEach(b => { const k = b.dataset.k; off(b, countWith(() => { st.due = new Set([k]); }), st.due.has(k)); });
+    $$('#fEnt [data-e]').forEach(b => { const k = +b.dataset.e; off(b, countWith(() => { st.ent = new Set([k]); }), st.ent.has(k)); });
     $$('#fPay button').forEach(b => off(b, countWith(() => { st.pay = b.dataset.v; }), st.pay === b.dataset.v));
     $$('#fRooms button').forEach(b => { const r = +b.dataset.r; off(b, countWith(() => { st.rooms = new Set([r]); }), st.rooms.has(r)); });
     $$('#fNear button').forEach(b => { const k = b.dataset.k; off(b, countWith(() => { st.near = new Set([...st.near, k]); }), st.near.has(k)); });
@@ -204,19 +281,79 @@
     $('#cntG').textContent = st.sort === 'plan' && n ? `· ${cards.length} ${plural(cards.length, 'планировка', 'планировки', 'планировок')}` : '';
     $('#showN').innerHTML = n ? `${icon('search')}Показать ${n} ${plural(n, 'квартиру', 'квартиры', 'квартир')}` : 'Ничего не найдено'; $('#showN').disabled = !n;
     syncPre(); const ac = activeChips(); $('#fN').textContent = ac.length ? ' · ' + ac.length : '';
-    $('#chipsOn').innerHTML = ac.length ? ac.map(([k, t]) => `<button class="tg" data-drop="${k}">${t}${icon('close')}</button>`).join('') + `<button class="lnk" data-drop="*">Сбросить всё</button>` : '';
+    $('#chipsOn').innerHTML = ac.length ? ac.map(([k, t]) => `<button class="tg" data-drop="${k}">${t}${icon('close')}</button>`).join('') + `<button class="lnk" data-drop="*">Сбросить всё</button>` + (savedHas() ? `<button class="lnk lnk-save" type="button" data-savesel aria-pressed="true">${icon('check')}Подборка сохранена</button>` : `<button class="lnk lnk-save" type="button" data-savesel aria-pressed="false">${icon('heart')}Сохранить подборку</button>`) : '';
     const g = $('#grid'), from = append ? $$('.card', g).length : 0; g.classList.toggle('ai-on', !!st.ai);
     if (!append) g.innerHTML = '';
-    if (!n) g.innerHTML = `<div class="empty">Таких квартир сейчас нет. Уберите одно условие или <button class="kb" data-call style="margin-left:6px">${icon('phone')}оставьте заявку</button></div>`;
-    else g.insertAdjacentHTML('beforeend', cards.slice(from, st.limit).map((f, i) => S_.card(f, i, score(f))).join(''));
+    const EMPTY = `<div class="empty"><span>Таких квартир сейчас нет. Уберите одно условие или оставьте заявку: менеджер подберёт похожие.</span><button class="kb" type="button" data-empty-lead>${icon('send')}Оставить заявку</button></div>`;
+    if (!n) g.innerHTML = EMPTY;
+    else { let prev = from ? (byId(+$$('.card', g)[from - 1].dataset.id) || {}).b : null; g.insertAdjacentHTML('beforeend', cards.slice(from, st.limit).map((f, i) => { const bar = st.sort === 'zk' && f.b !== prev ? zkBar(f.b) : ''; prev = f.b; return bar + S_.card(f, i, score(f)); }).join('')); }
     if (st.sort === 'plan') markGroups(g);
-    S_.picLoad(g);
+    S_.picLoad(g); K.cardMore(g, { hide: hideFlat });
     if (deskTab()) $$('.price a', g).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    if (!$('#lst').hidden) lstDraw(cards, n, EMPTY);
+    hidDraw(); lims();
     avail();
     const left = cards.length - Math.min(st.limit, cards.length); $('#more').hidden = left <= 0; $('#more').lastChild.textContent = `Показать ещё ${Math.min(12, left)} из ${left}`;
     qz.count(n);
     if (!append) writeURL();
     if (!$('#chessV').hidden) renderChess();
+  }
+  /* «По ЖК»: полоса-заголовок над квартирами комплекса — фото, название, срок, «от … ₸», ссылка (Самолёт, Брусника) */
+  function zkBar(b) {
+    const L = list.filter(f => f.b === b), lo = Math.min(...L.map(f => f.p)), d = K.due(b);
+    return `<div class="zkbar" role="${st.sort === 'zk' && !$('#lst').hidden ? 'row' : 'group'}"><img src="${S_.PHOTO[b]}" alt="" loading="lazy"><div class="zkbar-t"><b>${ZK[b].name}</b><span>${d.k === 'done' ? d.t : 'Сдача ' + d.t} · ${kv(L.length)}</span></div><span class="zkbar-p num">от ${mln(lo)} ₸</span><a class="kb" href="${R.url('project.html#' + b)}">О комплексе${icon('arrow')}</a></div>`;
+  }
+  /* вид «Список»: таблица на компьютере и планшете, компактные строки на телефоне (container query в more.css) */
+  const fl2 = f => `${f.fl}${K.floorsOf(f) ? ' из ' + K.floorsOf(f) : ''}`;
+  function lstRow(f) {
+    const d = K.due(f.b), m = monthly(f.p, f.b), on = S_.fav.has(f.id);
+    return `<div class="lr" role="row" data-id="${f.id}" tabindex="0" aria-label="${roomsWord(f.r)}, ${area(f.a)} м², ${SHORT[f.b]}">
+      <span class="lr-pic" role="cell"><img src="${f.pl}" alt="" loading="lazy"></span>
+      <span class="lr-kv" role="cell"><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><small>${SHORT[f.b]}</small></span>
+      <span class="lr-f num" role="cell"><b>${fl2(f)}${K.floorsOf(f) ? "" : " этаж"}</b><small>подъезд ${f.e}</small></span>
+      <span class="lr-d" role="cell">${d.t}</span>
+      <span class="lr-p num" role="cell"><a href="${R.url('flat.html#flat-' + f.id)}">${fmt(f.p)} ₸</a><small>${fmt(f.m2)} ₸/м²</small></span>
+      <span class="lr-m num" role="cell">${fmt(m)} ₸</span>
+      <span class="lr-c" aria-hidden="true"><b>${roomsWord(f.r)}, ${area(f.a)} м²</b><span>${SHORT[f.b]}</span><span><i>${fl2(f)} этаж</i> · <i>${d.t}</i></span></span>
+      <span class="lr-cp num" aria-hidden="true"><b>${fmt(f.p)}\u00a0₸</b><span>${fmt(m)}\u00a0₸ в месяц</span></span>
+      <span class="lr-x" role="cell"><button class="kb ic" type="button" data-cmp="${f.id}" aria-pressed="${K.cmp.has(f.id)}" aria-label="Сравнить" title="Сравнить">${icon('compare')}</button><button class="kb ic" type="button" data-fav="${f.id}" aria-pressed="${on}" aria-label="В избранное">${icon('heart')}</button><button class="kb ic" type="button" data-lm="${f.id}" aria-label="Ещё" aria-haspopup="menu">${icon('more')}</button></span></div>`;
+  }
+  const LH = [['', ''], ['Квартира', 'area'], ['Этаж', '-floor'], ['Срок сдачи', ''], ['Цена', 'price'], ['В месяц', ''], ['', '']];
+  function lstDraw(cards, n, EMPTY) {
+    const el = $('#lst');
+    if (!n) { el.innerHTML = EMPTY; return; }
+    let prev = null;
+    el.innerHTML = `<div class="lh" role="row">${LH.map(([t, s]) => `<span role="columnheader">${s ? `<button type="button" data-ls="${s}" aria-pressed="${st.sort === s}">${t}${icon('down')}</button>` : t}</span>`).join('')}</div>`
+      + cards.slice(0, st.limit).map(f => { const bar = st.sort === 'zk' && f.b !== prev ? zkBar(f.b) : ''; prev = f.b; return bar + lstRow(f); }).join('');
+    $$('.lr-pic img', el).forEach(im => { const bad = () => im.parentElement.classList.add('err'); if (im.complete && !im.naturalWidth) bad(); else im.addEventListener('error', bad, { once: true }); });
+    if (deskTab()) $$('.lr-p a', el).forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  $('#lst').addEventListener('click', e => {
+    if (e.target.closest('[data-call]')) return;
+    const s = e.target.closest('[data-ls]'); if (s) { st.sort = st.sort === s.dataset.ls ? 'mix' : s.dataset.ls; $('#sort').value = st.sort; apply(); return; }
+    const h = e.target.closest('[data-fav]'); if (h) { S_.favToggle(+h.dataset.fav); return; }
+    const cm = e.target.closest('[data-cmp]'); if (cm) { toast(K.cmpToggle(+cm.dataset.cmp) ? 'Добавили к сравнению' : 'Убрали из сравнения'); return; }
+    const m = e.target.closest('[data-lm]'); if (m) { e.stopPropagation(); K.cardMenu(m, byId(+m.dataset.lm), { hide: hideFlat }); return; }
+    if (e.target.closest('a[href]')) return;
+    const r = e.target.closest('.lr'); if (!r) return; const id = +r.dataset.id;
+    if (deskTab() || e.metaKey || e.ctrlKey) window.open(R.url('flat.html#flat-' + id), '_blank', 'noopener'); else S_.openFlat(id);
+  });
+  $('#lst').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('lr')) S_.openFlat(+e.target.dataset.id); });
+  /* строка «Скрыто N · Вернуть» */
+  function hidDraw() {
+    const n = FL.filter(f => hid.has(f.id)).length, r = $('#hidRow'); r.hidden = !n;
+    r.innerHTML = n ? `${icon('eye')}<span>Скрыто ${kv(n)}</span><button class="lnk" type="button" data-unhide>Вернуть в выдачу</button>` : '';
+  }
+  $('#hidRow').addEventListener('click', e => { if (!e.target.closest('[data-unhide]')) return; hid.clear(); K.hidSet([]); toast('Скрытые квартиры снова в выдаче'); render(); });
+  /* ползунки сужаются по оставшейся выдаче: края — мин и макс квартир, подходящих под все остальные условия */
+  function lims() {
+    // cap — самое большое «от» и самое малое «до», при которых остаётся хотя бы одна квартира (по тем же правилам, что в matchF)
+    const mm = (key, v, r, cap) => { const L = FL.filter(f => matchF(f, key)); const el = $(r[0]); if (!L.length) { el.cap = null; return; } const xs = L.map(v), lo = Math.min(...xs), hi = Math.max(...xs); el.lim(r[1](lo, hi)); el.cap = cap(lo, hi); };
+    if (st.pmode === 'price') mm('price', f => f.p / 1e6, ['#rPrice', (a, b) => [Math.floor(a), Math.ceil(b)]], (a, b) => [Math.floor(b), Math.ceil(a)]);
+    else mm('price', f => monthly(f.p, f.b) / 1000, ['#rPrice', (a, b) => [Math.floor(a / 10) * 10, Math.ceil(b / 10) * 10]], (a, b) => [Math.floor(b / 10) * 10, Math.ceil(a / 10) * 10]);
+    mm('area', f => f.a, ['#rArea', (a, b) => [Math.floor(a), Math.ceil(b)]], (a, b) => [Math.floor(b), Math.floor(a)]);
+    mm('floor', f => f.fl, ['#rFloor', (a, b) => [a, b]], (a, b) => [b, a]);
+    mm('m2', f => f.m2 / 1000, ['#rM2', (a, b) => [Math.floor(a), Math.ceil(b)]], (a, b) => [Math.floor(b), Math.floor(a)]);
   }
   S_.bindGrid($('#grid'), { newTab: true, similar: f => { resetF(); st.zk = f.b; st.rooms = new Set([Math.min(f.r, 4)]); syncAll(); render(); S_.scrollToEl($('.rbar')); } });
 
@@ -288,6 +425,9 @@
   $('#sMode').onclick = e => { const b = e.target.closest('[data-v]'); if (b) mode(b.dataset.v); };
   // на телефоне подбор — выезжающая панель
   const side = $('#side');
+  /* панель фильтров на компьютере — по высоте содержимого: если выше экрана, прилипает нижним краем, и при прокрутке страницы видны все фильтры (06.12.2026: внизу обрезался последний пункт) */
+  const sideStick = () => { if (isPhone()) { side.style.removeProperty('--sidest'); return; } const top = parseFloat(getComputedStyle(side).getPropertyValue('--hdrTop')) || 0, h = side.offsetHeight, room = innerHeight - top - 92 - 16; if (h > room) side.style.setProperty('--sidest', (innerHeight - h - 16) + 'px'); else side.style.removeProperty('--sidest'); };
+  if (window.ResizeObserver) new ResizeObserver(sideStick).observe(side); addEventListener('resize', sideStick); sideStick();
   const openSide = () => { side.classList.add('on'); S_.scrim.classList.add('on'); requestAnimationFrame(placeSegs); };
   const closeSide = () => { side.classList.remove('on'); S_.scrim.classList.remove('on'); };
   $('#openF').onclick = openSide; $('[data-closes]').onclick = closeSide; S_.onScrim(closeSide);
@@ -329,7 +469,13 @@
     const ok = new Set(list.map(f => f.id)); $$('#chsG [data-flat]').forEach(c => c.classList.toggle('dim', !ok.has(+c.dataset.flat)));
   }
   S_.bindChess($('#chsG'));
-  function view(v) { $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); placeThumb($('#view')); $('#cardsV').hidden = v !== 'cards'; $('#chessV').hidden = v !== 'chess'; if (v === 'chess') { if (st.zk !== 'all') chB = st.zk; renderChess(); } }
+  function view(v, quiet) {
+    $$('#view button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); placeThumb($('#view'));
+    $('#cardsV').hidden = v === 'chess'; $('#grid').hidden = v === 'list'; $('#lst').hidden = v !== 'list'; $('#chessV').hidden = v !== 'chess';
+    try { localStorage.setItem('bq-view', v); } catch (x) {} // вид запоминается (Самолёт: «список» остаётся списком)
+    if (v === 'chess') { if (st.zk !== 'all') chB = st.zk; renderChess(); }
+    if (v === 'list' && !quiet) render();
+  }
   $('#view').onclick = e => { const b = e.target.closest('[data-v]'); if (b) view(b.dataset.v); };
 
   /* просмотренные и подписка */
@@ -348,7 +494,7 @@
     else if (h === 'quiz') { mode('quiz'); if (isPhone()) openSide(); }
     else if ((m = h.match(/^quiz-(self|pair|family|invest)$/))) { qz.start(m[1]); mode('quiz'); if (isPhone()) openSide(); h = 'quiz'; }
     else if (h === 'q') { try { const q = JSON.parse(ss('bq-q') || 'null'); if (q) { resetF(); qz.reset(); st.zk = q.zk || 'all'; st.rooms = new Set(q.rooms || []); if (q.max) { st.pmode = q.pm; if (q.pm === 'price') st.price = [PR[0], Math.min(PR[1], q.max)]; else st.month = [MR[0], Math.min(MR[1], q.max)]; } syncAll(); apply(); mode('filter'); } } catch (e) {} }
-    else if (h === 'ai') { mode('ai'); try { const q = JSON.parse(ss('bq-ai') || 'null'); if (q) applyAI(q, K.parse(Object.values(q).join(' ')).got.length ? ['запрос с главной'] : ['запрос с главной']); } catch (e) {} }
+    else if (h === 'ai') { mode('filter'); try { const q = JSON.parse(ss('bq-ai') || 'null'); if (q) applyAI(q, K.parse(Object.values(q).join(' ')).got.length ? ['запрос с главной'] : ['запрос с главной']); } catch (e) {} }
     else return false;
     if (!S_.virtual) setTimeout(() => S_.scrollToEl(h === 'quiz' || h === 'chess' ? $('#flatsPane') : $('.rbar'), smooth), 80); // подборку по адресу открываем сверху
     return true;
@@ -356,6 +502,7 @@
 
   S_.onLayout(placeSegs);
   const fromURL = !location.hash && readURL();
+  { let v0; try { v0 = localStorage.getItem('bq-view'); } catch (x) {} if (v0 === 'list' || v0 === 'chess') view(v0, true); }
   qz.draw(); render(); mode('filter'); // по умолчанию — обычный фильтр, квиз и ИИ рядом (27.11.2026)
-  S_.start(); urlOn = true;
+  S_.start(); urlOn = true; K.catSave((R.PRETTY ? location.pathname : "flats.html") + location.search + location.hash); // сразу запоминаем адрес каталога для «Вернуться к выбору»
 })();

@@ -44,6 +44,8 @@
   const aOf = (x, i) => `<a href="${x.href}" data-i="${i}" class="${i ? '' : 'on'}"><span class="mi">${icon(x.i)}</span><div><b>${x.t}</b><span>${x.s}</span></div><em class="num">${x.e || ''}</em></a>`;
 
   /* каркас */
+  // личный кабинет: в прототипе — cabinet.html, на готовом сайте — /kabinet/ (и /kz/kabinet/)
+  const CAB = (() => { const u = R.url('cabinet.html'); return R.PRETTY && u === 'cabinet.html' ? (R.lang === 'kz' ? '/kz' : '') + '/kabinet/' : u; })();
   document.body.insertAdjacentHTML('afterbegin', `
 <nav class="demo" aria-label="Прототип" hidden>
   <div class="grp pages">${R.PRETTY ? '' : PAGES.map(([k, h, t]) => `<a href="${h}" ${k === PAGE ? 'aria-current="true"' : ''}>${t}</a>`).join('')}</div>
@@ -61,10 +63,15 @@
       ${[['projects', 'Проекты'], ['flats', 'Квартиры'], ['commerce', 'Помещения'], ['buy', 'Покупка'], ['about', 'О компании']].map(([k, t]) => `<button data-menu="${k}" aria-expanded="false" ${k === NAVP ? 'class="cur"' : ''}>${t} <i class="caret rm"></i></button>`).join('')}
     </nav>
     <div class="hdr-r">
-      <a class="phone num" href="tel:+77008000016" data-icon="phone" aria-label="Позвонить в отдел продаж" data-tip="Отдел продаж · Пн–Сб 10:00–20:00"><span>+7 700 800 00 16</span><em class="ph-n" aria-hidden="true">+7 700 800 00 16</em></a>
+      <button class="ico hb-ph" id="cntBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="callw" aria-label="Позвонить или написать" data-tip="Позвонить или написать" data-icon="phone"></button>
+      <button class="kb hb-ai" type="button" data-ai aria-label="Спросить ИИ">${icon('spark')}<span>Спросить ИИ</span></button>
+      <div class="hb-me" role="group" aria-label="Личный кабинет">
+        <button class="hb-b" id="cmpBtn" type="button" aria-label="Сравнение" data-tip="Сравнение">${icon('compare')}<span class="badge" id="cmpN">0</span></button>
+        <button class="hb-b" id="favBtn" type="button" aria-label="Избранное" data-tip="Избранное">${icon('heart')}<span class="badge" id="favN">0</span></button>
+        <a class="hb-b hb-cab" href="${CAB}" aria-label="Личный кабинет">${icon('user')}<span>Кабинет</span></a>
+      </div>
       <div class="langw" data-noi18n><button class="lang" id="lang" aria-haspopup="true" aria-expanded="false" aria-label="Язык сайта">${icon('globe')}<b>РУС</b><i class="caret rm"></i></button><div class="langm" id="langM" hidden></div></div>
-      <button class="ico" id="favBtn" aria-label="Избранное" data-icon="heart"><span class="badge" id="favN">0</span></button>
-      <button class="ico burger" id="burger" aria-label="Меню" data-icon="menu"></button>
+      <button class="kb burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="msheet">${icon('menu')}<span>Меню</span></button>
     </div>
   </div>
   <div class="mega" id="mega">${Object.entries(MEGA).map(([k, L]) => `<div class="mega-p wrap" data-panel="${k}"><div class="mlist">${L.map(aOf).join('')}</div><div class="mimg">${L.map((x, i) => `<img src="${x.img}" alt="" class="${i ? '' : 'on'} ${x.plan ? 'plan' : ''}" loading="lazy">`).join('')}</div></div>`).join('')}</div>
@@ -93,14 +100,28 @@
 <nav class="tabbar" id="tabbar" aria-label="Навигация">
   <a href="./" ${PAGE === 'home' ? 'aria-current="true"' : ''} data-icon="home">Главная</a>
   <a href="flats.html" ${PAGE === 'flats' || PAGE === 'flat' ? 'aria-current="true"' : ''} data-icon="search">Квартиры</a>
-  <button data-ai data-icon="spark">ИИ-подбор</button>
-  <button data-favs data-icon="heart">Избранное<span class="badge" id="favN2">0</span></button>
+  <button class="tb-ai" type="button" data-ai data-icon="spark">ИИ-подбор</button>
+  <a href="${CAB}" ${PAGE === 'cabinet' ? 'aria-current="true"' : ''} data-icon="user">Кабинет</a>
 </nav>
-<div class="msheet" id="msheet" aria-label="Меню">
-  <div class="mh"><a class="logo" href="./"><img src="img/logo.svg" alt="Baqyt Group" style="height:32px;width:auto"></a><button class="ico" id="mClose" aria-label="Закрыть" data-icon="close"></button></div>
+<div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Меню">
+  <div class="mh"><a class="logo" href="./"><img src="img/logo.svg" alt="Baqyt Group" style="height:32px;width:auto"></a><div class="ms-lang" role="group" aria-label="Язык сайта" data-noi18n><button type="button" data-ml="ru">РУС</button><button type="button" data-ml="kz">ҚАЗ</button></div><button class="ico" id="mClose" type="button" aria-label="Закрыть" data-icon="close"></button></div>
+  <div class="ms-me">
+    <a class="ms-r" href="${CAB}">${icon('user')}<b>Личный кабинет</b>${icon('down', 'ms-go')}</a>
+    <button class="ms-r" type="button" data-favs>${icon('heart')}<b>Избранное</b><em class="ms-n num" id="favN3">0</em>${icon('down', 'ms-go')}</button>
+    <button class="ms-r" type="button" data-cmps>${icon('compare')}<b>Сравнение</b><em class="ms-n num" id="cmpN3">0</em>${icon('down', 'ms-go')}</button>
+    <button class="ms-r ms-ai" type="button" data-ai>${icon('spark')}<b>Спросить Baqyt AI</b>${icon('down', 'ms-go')}</button>
+  </div>
   <div>${Object.entries({ projects: 'Проекты', flats: 'Квартиры', commerce: 'Помещения', buy: 'Покупка', about: 'О компании' }).map(([k, t]) => `<details ${k === (NAVP || 'projects') ? 'open' : ''}><summary>${t}<i class="rm"></i></summary><div class="ml">${MEGA[k].map(x => `<a href="${x.href}"><span class="mi">${x.plan ? icon(x.i) : `<img src="${x.img}" alt="" loading="lazy">`}</span><div><b>${x.t}</b>${x.s1 ? `<span>${x.s1}</span><span class="ma"><span>${x.a1}</span><i> · </i><span>${x.a2}</span></span>` : `<span>${x.s}</span>`}</div></a>`).join('')}</div></details>`).join('')}</div>
-  <div class="mc"><a class="kb num" href="tel:+77008000016" data-icon="phone">+7 700 800 00 16</a><button class="kb pri" data-call data-icon="phone">Заказать звонок</button></div>
+  <div class="mc"><a class="kb num" href="tel:+77008000016" data-icon="phone">+7 700 800 00 16</a><a class="kb" href="https://wa.me/77008000016" target="_blank" rel="noopener" data-icon="wa">Написать в WhatsApp</a><button class="kb pri" type="button" data-call data-icon="phone">Заказать звонок</button><span class="ms-t">Пн–Сб 10:00–20:00, Вс 11:00–16:00</span></div>
 </div>
+<div class="cnt" id="callw" role="dialog" aria-label="Способ связи" hidden>
+  <div class="cnt-h"><b>Способ связи</b><button class="ico" type="button" data-cnt-x aria-label="Закрыть" data-icon="close"></button></div>
+  <a class="cnt-r" href="tel:+77008000016">${icon('phone')}<span><b>Позвонить</b><span class="num">+7 700 800 00 16</span></span></a>
+  <a class="cnt-r" href="https://wa.me/77008000016" target="_blank" rel="noopener">${icon('wa')}<span><b>Написать в WhatsApp</b><span>Сообщение на этот же номер</span></span></a>
+  <button class="cnt-r" type="button" data-call>${icon('clock')}<span><b>Заказать звонок</b><span>Перезвоним сами</span></span></button>
+  <p class="cnt-t">Пн–Сб 10:00–20:00, Вс 11:00–16:00</p>
+</div>
+<div class="cnt-bg" id="cntBg"></div>
 <div class="cmpbar" id="cmpBar" role="region" aria-label="Сравнение"></div>
 <div class="stip" id="stip" role="tooltip"></div>
 <div class="scrim" id="scrim"></div>
@@ -110,7 +131,18 @@
 <div class="press" id="press"></div>`);
 
   /* утилиты */
-  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); };
+  // тост встаёт над закреплёнными внизу полосами (сравнение, цена квартиры, меню телефона), а не поверх них (аудит 06.12.2026)
+  const toastAt = el => {
+    if (inFrame()) { el.style.bottom = ''; return; }
+    let lift = 0;
+    for (const x of $$('.cmpbar.on, .fx-stick.on, .tabbar, .ic-stk')) {
+      const cs = getComputedStyle(x); if (cs.position !== 'fixed' || cs.display === 'none' || x.hidden || !x.offsetHeight) continue;
+      const b = parseFloat(cs.bottom); if (isNaN(b) || b > innerHeight / 2) continue;
+      lift = Math.max(lift, b + x.offsetHeight);
+    }
+    el.style.bottom = lift ? lift + 12 + 'px' : '';
+  };
+  const toast = t => { const el = $('#toast'); el.textContent = t; toastAt(el); el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); };
   /* подсказки: у кнопок-иконок и всего, где есть data-tip или title */
   (() => {
     const tp = $('#tip'); let cur = null;
@@ -159,11 +191,11 @@
   new ResizeObserver(() => layout()).observe(site);
 
   /* переход на страницу: хэш дублируем в память вкладки, на случай если он потеряется */
-  function go(href) {
+  function go(href, rep) {
     href = R.url(href);
     const p = pageOf(href), h = href.split('#')[1] || '', path = href.split('#')[0];
     if (p === PAGE && (!path || (R.PRETTY && h && samePath(path.split('?')[0], location.pathname)))) return route(h, true);
-    ss('bq-hash', JSON.stringify({ p, h })); location.href = href;
+    ss('bq-hash', JSON.stringify({ p, h })); if (dropSheetH() || rep) location.replace(href); else location.href = href;
   }
   let routeFn = null;
   function route(h, smooth) {
@@ -195,9 +227,73 @@
   nav.addEventListener('mouseover', e => { const it = e.target.closest('#mainnav>button, #mainnav>a'); if (it) markAt(it); });
   nav.addEventListener('mouseleave', () => { if (!mega.classList.contains('open')) markCur(); });
   layoutFns.push(markCur);
-  const msheet = $('#msheet');
-  $('#burger').onclick = () => { $('#kchat')?.classList.remove('on'); msheet.classList.add('on'); if (window.BQTidy && BQTidy.menu) BQTidy.menu(); }; $('#mClose').onclick = () => msheet.classList.remove('on');
-  function closeMenus() { closeMega(); msheet.classList.remove('on'); closeCtx(); hideTip(true); }
+  /* меню на весь экран (телефон) и боковое (планшет): открыть, закрыть, фокус внутри, возврат фокуса на кнопку */
+  const msheet = $('#msheet'), burger = $('#burger');
+  const sheetOn = () => msheet.classList.contains('on');
+  msheet.tabIndex = -1; // при открытии фокус на саму панель, а не на крестик (кит, dialog.md, правило 13)
+  // под меню на весь экран и под листом «Способ связи» страница не прокручивается
+  function lockScroll() { document.documentElement.classList.toggle('bq-lock', isPhone() && (sheetOn() || cntOn())); }
+  /* «Назад» при открытом меню закрывает меню (аудит 06.12.2026): открытие кладёт в историю шаг, «Назад» его снимает.
+     Закрыли сами — шаг убираем; ушли по ссылке из меню — новый адрес встаёт на место этого шага */
+  let sheetH = false;
+  const dropSheetH = () => { const was = sheetH; sheetH = false; return was; };
+  addEventListener('popstate', () => { if (sheetH && !(history.state && history.state.bqMenu)) { sheetH = false; closeSheet(true); closeCnt(true); } });
+  function openSheet() { $('#kchat')?.classList.remove('on'); closeCnt(false, true); closeMega(); msheet.classList.add('on'); if (!sheetH) { try { history.pushState({ bqMenu: 1 }, '', location.href); sheetH = true; } catch (e) {} } burger.setAttribute('aria-expanded', 'true'); msLang(); lockScroll(); if (window.BQTidy && BQTidy.menu) BQTidy.menu(); setTimeout(() => msheet.focus({ preventScroll: true }), 80); }
+  function closeSheet(back) { if (!sheetOn()) return; msheet.classList.remove('on'); if (dropSheetH()) history.back(); burger.setAttribute('aria-expanded', 'false'); lockScroll(); if (back && burger.offsetWidth) burger.focus({ preventScroll: true }); }
+  burger.onclick = () => sheetOn() ? closeSheet(true) : openSheet(); $('#mClose').onclick = () => closeSheet(true);
+  msheet.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = $$('a[href],button:not([disabled]),summary', msheet).filter(x => x.getClientRects().length); if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  // язык прямо в меню: РУС | ҚАЗ (переключает так же, как кнопка языка в шапке)
+  const curLang = () => (window.BQI ? BQI.lang : 'ru');
+  function msLang() { $$('[data-ml]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ml === curLang())); }
+  msheet.addEventListener('click', e => { const b = e.target.closest('[data-ml]'); if (!b) return; if (b.dataset.ml !== curLang()) { const x = $(`#langM [data-l="${b.dataset.ml}"]`); if (x && $('#langM').onclick) $('#langM').onclick({ target: x }); } msLang(); }); // без синтетического клика: иначе «клик мимо» закрыл бы меню
+  msLang();
+  /* «Способ связи»: окошко под кнопкой звонка, на телефоне — лист снизу */
+  const cnt = $('#callw'), cntBtn = $('#cntBtn'), cntBg = $('#cntBg');
+  const cntOn = () => cnt.classList.contains('on');
+  function openCnt() {
+    closeMega(); clearTimeout(closeCnt.t); cnt.hidden = false; cntBtn.setAttribute('aria-expanded', 'true');
+    const sheet = isPhone(); cnt.classList.toggle('sheet', sheet); cntBg.classList.toggle('on', sheet);
+    if (sheet) { cnt.style.left = cnt.style.top = ''; if (!sheetH) { try { history.pushState({ bqMenu: 1 }, '', location.href); sheetH = true; } catch (e) {} } } // лист снизу на телефоне: «Назад» закрывает его
+    else { const r = cntBtn.getBoundingClientRect(), fr = frameOff(), bw = boxSize()[0], w = cnt.offsetWidth, x = Math.max(8, Math.min(r.right - fr[0] - w, bw - w - 8)); cnt.style.left = x + 'px'; cnt.style.top = (r.bottom - fr[1] + 10) + 'px'; cnt.style.setProperty('--ox', (r.left + r.width / 2 - fr[0] - x) + 'px'); }
+    void cnt.offsetWidth; cnt.classList.add('on'); lockScroll();
+    setTimeout(() => { const a = $('.cnt-r', cnt); if (a) a.focus({ preventScroll: true }); }, 60);
+  }
+  function closeCnt(back, keepH) {
+    if (!cntOn()) return; if (!keepH && !sheetOn() && dropSheetH()) history.back(); cnt.classList.remove('on'); cntBg.classList.remove('on'); cntBtn.setAttribute('aria-expanded', 'false'); lockScroll();
+    closeCnt.t = setTimeout(() => { if (!cntOn()) cnt.hidden = true; }, 320);
+    if (back && cntBtn.offsetWidth) cntBtn.focus({ preventScroll: true });
+  }
+  cntBtn.onclick = () => cntOn() ? closeCnt(true) : openCnt();
+  cntBg.onclick = () => closeCnt(true);
+  cnt.addEventListener('click', e => { if (e.target.closest('[data-cnt-x]')) { closeCnt(true); return; } const a = e.target.closest('a[href]'); if (!a) return; const nav = /^https?:/.test(a.href) && a.target !== '_blank'; if (nav) { closeCnt(false, true); dropSheetH(); } else closeCnt(); }); // уход по ссылке в этой же вкладке — без «назад»
+  document.addEventListener('click', e => { if (cntOn() && !e.target.closest('#callw,#cntBtn')) closeCnt(); });
+  // боковое меню планшета закрывается кликом мимо
+  document.addEventListener('click', e => { if (sheetOn() && e.target.closest && !e.target.closest('#msheet,#burger,.km,.kc')) closeSheet(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return; if (cntOn()) closeCnt(true); if (sheetOn()) closeSheet(true);
+    const mb = $('#mainnav [aria-expanded="true"]'); if (mb && mega.contains(document.activeElement)) mb.focus({ preventScroll: true });
+  });
+  $('#hdr').addEventListener('focusout', e => { if (mega.classList.contains('open') && e.relatedTarget && !$('#hdr').contains(e.relatedTarget)) closeMega(); });
+  addEventListener('resize', () => { closeCnt(); if (sheetOn() && !isPhone() && site.clientWidth > 1180 && !hdr.classList.contains('f5')) closeSheet(); });
+  function closeMenus() { closeMega(); closeSheet(); closeCnt(); closeCtx(); hideTip(true); }
+  /* шапка сама ужимается под ширину и язык: сначала плотнее пункты, потом прячутся подписи «Спросить ИИ», «Кабинет», «Меню»;
+     если и так не помещается (казахский на 1181–1250 px) — разделы уходят в меню, как на планшете.
+     У кнопки без подписи появляется подсказка при наведении */
+  const hdr = $('#hdr'), hin = $('.hdr-in', hdr), hr = $('.hdr-r', hdr), FIT = ['f1', 'f2', 'f3', 'f4', 'f5'];
+  function fitHdr() {
+    // не помещается — если правая группа вылезает за поле или подходит к разделам ближе 32 px (иначе разделы и кнопки сливаются в одну строку)
+    const nv = $('.mainnav', hdr);
+    const over = () => { const b = hin.getBoundingClientRect(), r = hr.getBoundingClientRect(); return r.right > b.right - parseFloat(getComputedStyle(hin).paddingRight) + .5 || (nv.offsetWidth > 0 && r.left - nv.getBoundingClientRect().right < 32); };
+    const run = base => { hdr.classList.remove(...FIT); base.forEach(c => hdr.classList.add(c)); for (const c of FIT.slice(0, 4)) { if (!over()) return true; hdr.classList.add(c); } return !over(); };
+    if (!run([])) run(['f5']);
+    [['.hb-ai', 'Спросить ИИ'], ['.hb-cab', 'Личный кабинет'], ['#burger', 'Меню']].forEach(([s, t]) => { const el = $(s, hdr), sp = el && $('span', el); if (!el) return; if (sp && sp.offsetWidth) delete el.dataset.tip; else el.dataset.tip = t; });
+  }
+  layoutFns.push(fitHdr);
+  { let q = 0; new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; fitHdr(); }); }).observe(hin, { subtree: true, childList: true, characterData: true }); }
   // разделы меню и ответы на вопросы раскрываются плавно: высота растёт за 260 мс (ease-out), при «меньше движения» — сразу.
   // Клик мышью или пальцем не оставляет рамку фокуса, с клавиатуры она остаётся
   document.addEventListener('click', e => {
@@ -219,7 +315,9 @@
 
   /* избранное */
   const fav = new Set(K.store('bq-fav'));
-  const syncFav = bump => ['#favN', '#favN2'].forEach(s => { const b = $(s); b.textContent = fav.size; b.classList.toggle('on', fav.size > 0); if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+  // счётчики: у значков в шапке и в меню; у пустого счётчика его не видно
+  const syncN = (ids, n, bump) => ids.forEach(s => { const b = $(s); if (!b) return; b.textContent = n; b.classList.toggle('on', n > 0); if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+  const syncFav = bump => { syncN(['#favN', '#favN3'], fav.size, bump); $('#favBtn').setAttribute('aria-label', fav.size ? `Избранное, ${fav.size}` : 'Избранное'); };
   function favToggle(id) {
     fav.has(id) ? fav.delete(id) : fav.add(id); K.store('bq-fav', [...fav]);
     $$(`[data-fav="${id}"]`).forEach(b => b.setAttribute('aria-pressed', fav.has(id))); syncFav(true);
@@ -228,6 +326,12 @@
   syncFav();
   const showFav = () => { if (!fav.size) { toast('Нажмите ♡ на квартире, чтобы сохранить её'); return; } K.favs([...fav], { open: id => openFlat(id), toggle: favToggle, ids: () => [...fav] }); };
   $('#favBtn').onclick = showFav;
+  /* сравнение: счётчик в шапке и в меню, окно сравнения по кнопке */
+  const syncCmp = bump => { syncN(['#cmpN', '#cmpN3'], K.cmp.size, bump); $('#cmpBtn').setAttribute('aria-label', K.cmp.size ? `Сравнение, ${K.cmp.size}` : 'Сравнение'); };
+  K.cmpL.add(() => syncCmp(true)); syncCmp();
+  const showCmp = () => K.compare(id => openFlat(id)); // меньше двух квартир — окно само объясняет, как добавить
+  $('#cmpBtn').onclick = showCmp;
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-cmps]')) { closeMenus(); showCmp(); } });
 
   const openFlat = id => go(`flat.html#flat-${id}`);
   // ответ ИИ-чата: на странице квартир применяем сразу, с других страниц переносим запрос
@@ -240,6 +344,7 @@
   document.addEventListener('click', e => {
     const t = e.target;
     if (t.closest('.km') || t.closest('.kc') || t.closest('.fx')) {
+      if (t.closest('[data-call]') && !t.closest('.fx')) { e.preventDefault(); K.form('call'); return; } // «Спросить менеджера» в окне, «оставьте заявку» в ответе чата
       const a = t.closest('a[href]'); if (a && !a.target && pageOf(a.getAttribute('href'))) { e.preventDefault(); K.closeModal(); go(a.getAttribute('href')); }
       return;
     }
@@ -253,17 +358,18 @@
     const a = t.closest('a[href]'); if (!a || a.target) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; // открыть в новой вкладке — как обычная ссылка
     const href = a.getAttribute('href'); if (/^(tel|mailto|https?):/.test(href)) return;
-    const p = pageOf(href); if (!p) return;
-    e.preventDefault(); closeMenus();
+    const p = pageOf(href);
+    if (!p) { if (sheetH && a.closest('#msheet')) { e.preventDefault(); dropSheetH(); closeMenus(); location.replace(a.href); } return; } // кабинет из меню: адрес встаёт на место шага меню
+    e.preventDefault(); const rep = dropSheetH(); closeMenus();
     const [path, hh = ''] = href.split('#');
     if (R.PRETTY) {
       // готовый сайт: другой адрес — переход; тот же адрес с #якорем — прокрутка на месте
       if (!path || samePath(path.split('?')[0], location.pathname)) { route(hh, true); try { history.replaceState(null, '', location.pathname + location.search + (hh ? '#' + hh : '')); } catch (x) {} }
-      else go(href);
+      else go(href, rep);
       return;
     }
     if (p === PAGE) { route(hh, true); try { history.replaceState(null, '', hh ? location.pathname + location.search + '#' + hh : location.pathname); } catch (x) {} }
-    else go(href);
+    else go(href, rep);
   });
 
   /* карточка квартиры */
@@ -271,7 +377,7 @@
     const m = monthly(f.p, f.b), d = K.delta(f), same = K.samePlan(f), stt = K.status(f.b);
     return `<article class="card" data-id="${f.id}" style="--i:${i}" tabindex="0" aria-label="${roomsWord(f.r)}, ${area(f.a)} м², ${SHORT[f.b]}">
       <div class="ch"><b>${SHORT[f.b]}</b><div class="pays">${META[f.b].pay.map(p => `<span class="tg ${p === 'inst' ? 'tg-cls' : 'tg-status'}">${K.PAYN[p]}</span>`).join('')}</div></div>
-      <div class="pic">${sc ? `<span class="match">${icon('spark')}${sc}%</span>` : ''}${d <= -8 ? `<span class="deal">${icon('tag')}−${-d}% к средней</span>` : ''}<img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}" loading="lazy">${K.floorMini(f)}<button class="pfav" type="button" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
+      <div class="pic">${sc ? `<span class="match">${icon('spark')}${sc}%</span>` : ''}${d <= -8 ? `<span class="deal">${icon('tag')}−${-d}% к средней</span>` : ''}<img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}" loading="lazy">${K.floorMini(f)}<button class="pcmp" type="button" data-cmp="${f.id}" aria-pressed="${K.cmp.has(f.id)}" aria-label="Сравнить" title="Сравнить">${icon('compare')}</button><button class="pfav" type="button" data-fav="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="В избранное">${icon('heart')}</button></div>
       <div class="body">
         <div class="price num"><a href="${R.url('flat.html#flat-' + f.id)}" style="color:inherit;text-decoration:none">${fmt(f.p)} ₸</a>${d <= -8 ? `<span class="dealm">−${-d}%</span>` : ''}</div>
         <div class="czk">${SHORT[f.b]}</div>
@@ -322,9 +428,9 @@
   const ctx = $('#ctx');
   function openCtx(id, x, y, similar) {
     const f = byId(id); if (!f) return;
-    const it = [['home', 'Открыть квартиру', () => openFlat(id)], ['heart', fav.has(id) ? 'Убрать из избранного' : 'В избранное', () => favToggle(id)], ['compare', K.cmp.has(id) ? 'Убрать из сравнения' : 'Сравнить', () => K.cmpToggle(id)], ['users', 'Обсудить с семьёй', () => K.family(f)],
+    const it = [['home', 'Открыть квартиру', () => openFlat(id)], ['heart', fav.has(id) ? 'Убрать из избранного' : 'В избранное', () => favToggle(id)], ['compare', K.cmp.has(id) ? 'Убрать из сравнения' : 'Сравнить', () => toast(K.cmpToggle(id) ? 'Добавили к сравнению' : 'Убрали из сравнения')], ['users', 'Обсудить с семьёй', () => K.family(f)],
       ['layers', 'Похожие квартиры', () => similar ? similar(f) : go(`flats.html#zk-${f.b}`)], ['cal', 'Записаться на показ', () => K.form('visit', f)], ['key', 'Забронировать', () => K.form('book', f)]];
-    ctx.innerHTML = `<div class="chd">${SHORT[f.b]} · кв. ${f.n} · ${area(f.a)} м²</div>` + it.map(([i, t], k) => `<button role="menuitem" data-k="${k}">${icon(i)}${t}</button>`).join('');
+    ctx.innerHTML = `<div class="chd"><span>${SHORT[f.b]}</span> · <span>кв. ${f.n} · ${area(f.a)} м²</span></div>` + it.map(([i, t], k) => `<button role="menuitem" data-k="${k}">${icon(i)}${t}</button>`).join('');
     const fr = frameOff(), [bw, bh] = boxSize();
     ctx.classList.add('on'); const w = ctx.offsetWidth, h = ctx.offsetHeight;
     ctx.style.left = Math.max(8, Math.min(x - fr[0], bw - w - 8)) + 'px'; ctx.style.top = Math.max(8, Math.min(y - fr[1], bh - h - 8)) + 'px';
@@ -416,8 +522,12 @@
       e.preventDefault(); const ok = ph.value.replace(/\D/g, '').length === 11; ph.classList.toggle('bad', !ok); if (!ok) { ph.focus(); return; }
       const name = $('.ln', el).value.trim().replace(/[<>&"]/g, '');
       const pick = k => $$(`[data-${k}][aria-pressed="true"]`, form).map(x => x.dataset[k]).join(', ');
-      const how = pick('c'), wish = [pick('r') && 'комнат: ' + pick('r'), pick('b') && 'бюджет: ' + pick('b') + ' млн ₸'].filter(Boolean).join('; ');
-      form.innerHTML = `<div class="done"><b>Спасибо${name ? ', ' + name : ''}!</b><p>${{ 'Звонок': 'Перезвоним', 'Telegram': 'Напишем в Telegram' }[how] || 'Напишем в WhatsApp'}${wish ? ` и пришлём варианты (${wish})` : ''}.</p><p>На настоящем сайте заявка уйдёт в CRM. В прототипе она никуда не отправляется.</p></div>`;
+      // что выбрано — отдельными кусками: каждый переводится словарём («Комнат», «до {0} млн ₸»); имя не переводится
+      const how = pick('c') || 'WhatsApp', rooms = pick('r'), buds = $$('[data-b][aria-pressed="true"]', form).map(x => x.dataset.b + ' млн ₸');
+      const T = K.TR, wish = (rooms ? `<span>Комнат</span>: <span class="num">${rooms}</span>` : '') + (rooms && buds.length ? ' · ' : '') + (buds.length ? `<span>Бюджет</span>: ${buds.map(b => `<span>${b}</span>`).join(', ')}` : '');
+      // заявка — и в кабинет («Мои заявки»), на языке сайта
+      K.leadSave('lead', null, [el.dataset.kick && el.dataset.kick !== 'Подбор' ? T(el.dataset.kick) : '', rooms && `${T('Комнат')}: ${rooms}`, buds.length && `${T('Бюджет')}: ${buds.map(T).join(', ')}`, `${T('Связь')}: ${T(how)}`, name && `${T('Имя')}: ${name}`].filter(Boolean).join(' · '));
+      form.innerHTML = `<div class="done"><b><span>Спасибо</span>${name ? `, <span data-noi18n>${name}</span>` : ''}!</b><p><span>${{ 'Звонок': 'Перезвоним', 'Telegram': 'Напишем в Telegram' }[how] || 'Напишем в WhatsApp'}${wish ? ' и пришлём варианты' : ''}.</span>${wish ? `<br>${wish}` : ''}</p></div>`;
     });
   }
   $$('[data-lead]').forEach(lead);
@@ -453,6 +563,11 @@
     if (window.BQI) BQI.setLang(lang);
   };
 
+
+  /* заголовок вкладки, который страница ставит сама после загрузки (квартира «2-комн., …», раздел «Кладовые · Baqyt»), — тоже по словарю (аудит 06.12.2026) */
+  { const tt = document.querySelector('title'); let last = '';
+    const trT = () => { if (!window.BQI || BQI.lang !== 'kz') return; const t = document.title; if (t === last) return; const k = BQI.tr(t); if (k && k !== t) { last = k; document.title = k; } };
+    if (tt) new MutationObserver(trT).observe(tt, { childList: true, characterData: true, subtree: true }); }
 
   /* готовый сайт: старые ссылки в разметке → новые адреса; #якорь — к текущему адресу (иначе <base href="/"> уведёт на главную) */
   function fixLinks(root) {

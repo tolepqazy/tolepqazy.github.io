@@ -1,0 +1,145 @@
+/* Шапка, меню, нижняя полоса телефона, окно «Способ связи» (06.12.2026, слова владелицы: «наш навбар остается, надо его улучшить, а то не красиво смотрится»).
+   Язык кнопок — родной для сайта: серый фон, рамка 1 px, радиус 14, наведение — фиолетовая рамка, нажатие — сжатие до .97.
+   Группа «Сравнение · Избранное · Кабинет» сделана как хлебные крошки: контейнер 14, внутри кнопки 14 − 4 = 10.
+   Ширины: компьютер — больше 1180, планшет — 761…1180, телефон — до 760. Подписи прячет shell.js (fitHdr), если не помещаются.
+   Откат: очистить этот файл и вернуть разметку шапки в shell.js из git. */
+
+/* ---------- компьютер ---------- */
+#hdr .hdr-in{height:76px;gap:14px}
+#hdr .mainnav{flex:none;gap:2px;align-self:center}
+#hdr .navmark{display:none}
+#hdr .mainnav>button{padding:9px 12px;border-radius:12px;font:500 15px/20px var(--body);color:var(--ink2);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+#hdr .mainnav>button:hover,#hdr .mainnav>[aria-expanded="true"]{background:var(--surface);color:var(--ink)}
+#hdr .mainnav>.cur{background:var(--brand-l);color:var(--brand-d)}
+#hdr .mainnav>button:active{transform:scale(.97)}
+#hdr .mainnav>button:focus-visible{outline-offset:0;border-radius:12px}
+#hdr .mainnav .caret{width:9px;height:5px;color:var(--mute)}
+#hdr .mainnav .cur .caret,#hdr .mainnav [aria-expanded="true"] .caret{color:var(--brand)}
+
+#hdr .hdr-r{gap:8px}
+#hdr .hdr-r>*{flex:none}
+#hdr .ico,#hdr .lang{transition:box-shadow .2s,color .2s,transform .15s}
+#hdr .ico:active,#hdr .lang:active,#hdr .hb-b:active{transform:scale(.97)}
+#hdr .hb-ph[aria-expanded="true"]{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+#hdr .hb-ph .i{color:var(--brand)}
+
+/* Baqyt AI в шапке: обычная кнопка сайта, искра — фиолетовая */
+#hdr .hb-ai{height:44px;padding:0 14px 0 12px;gap:7px}
+#hdr .hb-ai .i{color:var(--brand)}
+
+/* Сравнение · Избранное · Кабинет */
+#hdr .hb-me{display:flex;align-items:center;gap:2px;height:44px;padding:4px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);box-sizing:border-box}
+#hdr .hb-b{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px/1 var(--body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+#hdr .hb-b:hover{background:var(--bg);color:var(--brand)}
+#hdr .hb-b:focus-visible{outline-offset:0;border-radius:10px}
+#hdr .hb-b[aria-current="page"]{background:var(--bg);color:var(--brand-d)}
+#hdr .hb-b .i{width:20px;height:20px}
+#hdr .hb-cab{padding:0 10px 0 8px}
+/* счётчик — цифрой рядом со значком (кружок поверх наезжал на соседний значок); пустой не показывается */
+#hdr .hb-b .badge{position:static;display:none;min-width:0;height:auto;padding:0;margin-left:-2px;border-radius:0;background:none;color:var(--brand-d);font:600 15px/1 var(--body);font-variant-numeric:tabular-nums;transform:none}
+#hdr .hb-b .badge.on{display:inline-block}
+#hdr .hb-b:has(.badge.on){padding:0 10px 0 8px}
+
+/* язык и меню */
+#hdr .lang:focus-visible,#hdr .ico:focus-visible{outline-offset:2px;border-radius:14px}
+#hdr .burger{display:none;height:44px;padding:0 16px 0 14px;gap:8px}
+#hdr .burger[aria-expanded="true"]{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+
+/* подгонка под ширину (классы ставит shell.js по очереди, пока шапка не поместится) */
+#hdr.f1 .hdr-in{gap:10px}
+#hdr.f1 .mainnav>button{padding-inline:9px}
+#hdr.f1 .hdr-r{gap:6px}
+#hdr.f1 .lang .i{display:none}
+#hdr.f2 .hb-ai span{display:none}
+#hdr.f2 .hb-ai{width:44px;padding:0}
+#hdr.f3 .hb-cab span{display:none}
+#hdr.f3 .hb-cab{padding:0}
+#hdr.f4 .burger span{display:none}
+#hdr.f4 .burger{width:44px;padding:0}
+#hdr.f5 .mainnav,#hdr.f5 .mega{display:none}
+#hdr.f5 .burger{display:inline-flex}
+
+/* ---------- планшет: разделы уходят в меню справа, всё личное и связь — в шапке ---------- */
+@container site (max-width:1180px){
+  #hdr .mainnav,#hdr .mega{display:none}
+  #hdr .burger{display:inline-flex}
+  #hdr #favBtn{display:inline-flex}
+}
+
+/* ---------- телефон: логотип, звонок, сравнение и избранное со счётчиками, меню ---------- */
+@container site (max-width:760px){
+  #hdr .hdr-in{height:62px;gap:8px}
+  #hdr .hdr-r{gap:6px}
+  #hdr .hb-ai,#hdr .langw,#hdr .hb-cab{display:none}
+  #hdr .ico{display:grid;width:40px;height:40px}
+  #hdr .hb-me{height:40px;padding:2px}
+  #hdr .hb-b{border-radius:12px}
+  #hdr .burger{width:40px;height:40px;padding:0}
+  #hdr .burger span{display:none}
+}
+
+/* ---------- нижняя полоса телефона: Главная · Квартиры · ИИ-подбор · Кабинет ---------- */
+.tabbar a,.tabbar button{cursor:pointer;transition:color .2s,transform .15s}
+.tabbar a:active,.tabbar button:active{transform:scale(.97)}
+.tabbar a:focus-visible,.tabbar button:focus-visible{outline-offset:-2px;border-radius:12px}
+.tabbar .tb-ai .i{color:var(--brand)}
+@media (hover:hover){.tabbar a:hover,.tabbar button:hover{color:var(--ink)}}
+
+/* ---------- меню (телефон — на весь экран, планшет — справа) ---------- */
+.msheet .mh{gap:10px}
+.msheet .mh .logo{margin-right:auto}
+.ms-lang{display:flex;gap:2px;height:44px;padding:4px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);box-sizing:border-box}
+.ms-lang button{min-width:52px;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font:600 14px var(--body);letter-spacing:.04em;color:var(--mute);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.ms-lang button:hover{color:var(--ink)}
+.ms-lang button:active{transform:scale(.97)}
+.ms-lang button[aria-pressed="true"]{background:var(--surface);color:var(--brand-d)}
+.ms-lang button:focus-visible{outline-offset:-2px;border-radius:10px}
+.msheet #mClose:active{transform:scale(.97)}
+.ms-me{display:flex;flex-direction:column;gap:2px;margin:14px 16px 6px;padding:4px;border-radius:16px;background:var(--bg)}
+.ms-r{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px 0 12px;border:0;border-radius:12px;background:none;font:500 17px/1.25 var(--body);color:var(--ink);text-decoration:none;text-align:left;cursor:pointer;box-sizing:border-box;transition:background .2s,transform .15s}
+.ms-r>.i{width:22px;height:22px;color:var(--ink2)}
+.ms-r b{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-r .ms-go{width:18px;height:18px;transform:rotate(-90deg);color:var(--mute)}
+.ms-r:hover{background:var(--surface)}
+.ms-r:active{transform:scale(.97)}
+.ms-r:focus-visible{outline-offset:-2px;border-radius:12px}
+.ms-ai>.i{color:var(--brand)}
+.ms-n{display:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--brand);color:#fff;font:600 14px/24px var(--body);font-style:normal;text-align:center;box-sizing:border-box}
+.ms-n.on{display:inline-block}
+.msheet .mc .ms-t{font-size:14px;line-height:1.4;color:var(--mute);text-align:center}
+
+/* ---------- окно «Способ связи» ---------- */
+.cnt{position:fixed;z-index:81;width:328px;max-width:calc(100% - 16px);padding:6px;border-radius:20px;background:var(--bg);box-shadow:0 22px 50px -16px rgba(39,20,80,.4),inset 0 0 0 1px var(--line);box-sizing:border-box;opacity:0;transform:scale(.95);transform-origin:var(--ox,90%) 0;transition:opacity .2s ease-out,transform .2s ease-out}
+.cnt.on{opacity:1;transform:none}
+.cnt-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 6px}
+.cnt-h b{font:600 16px/1.25 var(--body)}
+.cnt-h .ico{display:none}
+.cnt-r{display:flex;align-items:center;gap:14px;width:100%;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:none;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box;transition:background .2s,transform .15s}
+.cnt-r>.i{width:44px;height:44px;padding:12px;border-radius:12px;background:var(--surface);color:var(--brand);box-sizing:border-box;transition:background .2s,color .2s}
+.cnt-r>span{min-width:0}
+.cnt-r b{display:block;font:500 16px/1.3 var(--body)}
+.cnt-r>span>span{display:block;font-size:14px;line-height:1.35;color:var(--mute);text-wrap:balance}
+.cnt-r:hover{background:var(--surface)}
+.cnt-r:hover>.i{background:var(--brand);color:#fff}
+.cnt-r:active{transform:scale(.97)}
+.cnt-r:focus-visible{outline-offset:-2px;border-radius:14px}
+.cnt-t{margin:6px 12px 8px;font-size:14px;line-height:1.4;color:var(--mute)}
+.cnt-bg{position:fixed;inset:0;z-index:80;background:rgba(17,17,20,.42);opacity:0;pointer-events:none;transition:opacity .3s ease-out}
+.cnt-bg.on{opacity:1;pointer-events:auto}
+/* на телефоне — лист снизу */
+.cnt.sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;border-radius:24px 24px 0 0;padding:8px 10px calc(14px + env(safe-area-inset-bottom,0px));opacity:1;transform:translateY(100%);transition:transform .4s var(--ease);box-shadow:0 -10px 40px -20px rgba(39,20,80,.4)}
+.cnt.sheet.on{transform:none}
+.cnt.sheet .cnt-h{padding:6px 4px 6px 12px}
+.cnt.sheet .cnt-h .ico{display:grid;width:40px;height:40px}
+@media (prefers-reduced-motion:reduce){.cnt,.cnt.sheet{transition:opacity .15s}.cnt{transform:none}.cnt.sheet{transform:none;opacity:0}.cnt.sheet.on{opacity:1}}
+
+/* мега-меню: подписи пунктов в одну строку (у ЖК «класс · срок · квартиры» переносились на вторую строку) */
+#hdr .mega-p{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#hdr .mlist a span{white-space:nowrap}
+
+/* меню на весь экран и лист «Способ связи» на телефоне: страница под ними не прокручивается; панель меню фокусируется без рамки */
+html.bq-lock,html.bq-lock body{overflow:hidden}
+.msheet:focus{outline:0}
+/* недоступна и загрузка — как у .kb на всём сайте (base.css): бледная, не нажимается; при загрузке ширина не прыгает */
+#hdr .hb-b:disabled,#hdr .hb-b[aria-disabled="true"],.ms-r:disabled,.ms-r[aria-disabled="true"],.cnt-r:disabled,.cnt-r[aria-disabled="true"],.ms-lang button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#hdr .hb-b[aria-busy="true"],.ms-r[aria-busy="true"],.cnt-r[aria-busy="true"]{cursor:progress;pointer-events:none;opacity:.7}

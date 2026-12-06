@@ -1,0 +1,140 @@
+/* Baqyt AI на виду (06.12.2026, «и ИИ где»): строка «Опишите словами» над каталогом, вопросы на странице квартиры и проекта, состояния чата.
+   Радиусы считаются: рамка 24 − отступ 10 = 14 у поля и кнопки. Без теней, градиентов и пилюль. */
+.ai-ask{display:grid;gap:10px;padding:10px;border-radius:24px;background:var(--surface)}
+.ai-h{display:flex;align-items:center;gap:10px;padding:4px 8px 0;font:600 16px/1.25 var(--body);letter-spacing:-.01em}
+.ai-h .i{width:20px;height:20px;color:var(--brand);flex-shrink:0}
+.ai-f{display:flex;gap:8px;min-width:0}
+.ai-f input{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px;font:400 16px var(--body);color:var(--ink);transition:box-shadow .2s var(--ease)}
+.ai-f input::placeholder{color:var(--mute)}
+.ai-f input:hover{box-shadow:inset 0 0 0 1px #C9C9D2}
+.ai-f input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--brand)}
+.ai-f.bad input{box-shadow:inset 0 0 0 2px #D14343}
+.ai-f .kb{height:48px;padding:0 18px;flex-shrink:0}
+.ai-f .kb:active,.ai-ch button:active{transform:scale(.97)}
+.ai-ch{display:flex;flex-wrap:wrap;gap:8px}
+.ai-ch button{border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:9px 12px;font:400 14px/1.2 var(--body);color:var(--ink2);white-space:nowrap;text-align:left;transition:box-shadow .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.ai-ch button:hover{box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand)}
+.ai-ch button:focus-visible,.ai-f .kb:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* каталог: заголовок слева, поле рядом, вопросы ниже */
+.ai-cat{margin:0 0 20px;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px}
+.ai-cat .ai-h{padding:0 0 0 10px}
+.ai-cat .ai-ch{grid-column:1/-1}
+/* квартира: колонка узкая — вопросы столбиком, каждый в одну строку */
+.ai-flat{margin:14px 0}
+.ai-flat .ai-ch{flex-direction:column;flex-wrap:nowrap}
+.ai-flat .ai-ch button{width:100%}
+.ai-flat .ai-f .kb span{display:none}
+.ai-flat .ai-f .kb{width:48px;padding:0}
+/* проект */
+.ai-zk{margin-top:14px;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px}
+.ai-zk .ai-h{padding:0 0 0 10px}
+.ai-zk .ai-ch{grid-column:1/-1}
+@media(max-width:900px){
+  .ai-cat,.ai-zk{grid-template-columns:minmax(0,1fr)}
+  .ai-cat .ai-h,.ai-zk .ai-h{padding:4px 8px 0}
+}
+@media(max-width:560px){
+  .ai-ask{border-radius:20px;padding:8px}
+  .ai-f input,.ai-f .kb{height:46px}
+  .ai-f input,.ai-f .kb{border-radius:12px}
+  .ai-cat .ai-ch,.ai-zk .ai-ch{flex-direction:column;flex-wrap:nowrap}
+  .ai-cat .ai-ch button,.ai-zk .ai-ch button{width:100%}
+  .ai-f .kb span{display:none}
+  .ai-f .kb{width:46px;padding:0}
+}
+/* чат: думает, ошибка */
+.kc-m.typing{align-items:center}
+.kc-th{margin-left:6px;font-size:14px;color:var(--mute)}
+.kc-m.err{background:#FBECEC;color:#8A1F1F}
+.kc-m.err .lnk{color:#8A1F1F;font-weight:600;text-decoration:underline}
+.kc-m .lnk{display:block;margin-top:8px;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.kc-in button:disabled{opacity:.45;cursor:default}
+.kc-hi p span+span{margin-left:0}
+@media(prefers-reduced-motion:reduce){
+  .kc-m.typing i{animation:none;opacity:.6}
+  .ai-f input,.ai-ch button{transition:none}
+  .ai-f .kb:active,.ai-ch button:active{transform:none}
+}
+/* страница проекта: что в продаже (числа из базы) и офис продаж */
+.zd-sell{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.zbuy,.zoff{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--r);background:var(--surface);min-width:0}
+.zbuy-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.zbuy-h h3{margin:0;font:500 20px/1.2 var(--disp);letter-spacing:-.01em}
+.zbuy-h span{font-size:15px;color:var(--mute)}
+.zbuy-l{display:flex;flex-direction:column;flex:1;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.zbuy-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px 16px;flex:1;padding:14px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);transition:background .2s var(--ease)}
+.zbuy-r:first-child{border-top:0;border-radius:14px 14px 0 0}
+.zbuy-r:last-child{border-radius:0 0 14px 14px}
+.zbuy-r:only-child{border-radius:14px}
+.zbuy-r:hover{background:var(--brand-l)}
+.zbuy-r:active{transform:scale(.99)}
+.zbuy-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.zbuy-t{display:flex;align-items:baseline;gap:8px;font-size:16px;white-space:nowrap}
+.zbuy-t b{font:500 28px/1 var(--body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.zbuy-r em{font-style:normal;font-size:15px;color:var(--mute);white-space:nowrap}
+.zbuy-go{display:inline-flex;align-items:center;gap:6px;font:600 15px var(--body);color:var(--brand);white-space:nowrap}
+.zbuy-go .i{width:18px;height:18px;transition:transform .2s var(--ease)}
+.zbuy-r:hover .zbuy-go .i{transform:translateX(3px)}
+.zoff-l{margin:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.zoff-l>div{display:grid;grid-template-columns:20px 84px minmax(0,1fr);gap:0 12px;align-items:start;font-size:16px;line-height:1.4}
+.zoff-l .i{width:20px;height:20px;color:var(--brand);margin-top:2px}
+.zoff-l dt{color:var(--mute);font-size:15px;margin-top:1px}
+.zoff-l dd{margin:0}
+.zoff-l a{text-decoration:none;border-bottom:1px solid var(--line)}
+.zoff-l a:hover{border-bottom-color:var(--brand);color:var(--brand)}
+.zoff-a{display:flex;gap:8px;flex-wrap:wrap}
+.zoff-a .kb{flex:1 1 0}
+@media(max-width:900px){
+  .zd-sell{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .zd-sell{gap:12px;margin-top:14px}
+  .zbuy,.zoff{padding:16px;border-radius:20px}
+  .zbuy-r{grid-template-columns:minmax(0,1fr) auto;padding:14px}
+  .zbuy-r em{grid-column:1;grid-row:2}
+  .zbuy-go{grid-column:2;grid-row:1/3}
+  .zbuy-go .i{display:none}
+  .zoff-l>div{grid-template-columns:20px minmax(0,1fr);}
+  .zoff-l dt{display:none}
+  .zoff-a{flex-direction:column}
+}
+.zbuy-s{grid-template-columns:minmax(0,1fr) auto}
+.zbuy-s .zbuy-t{font-size:16px;color:var(--ink2)}
+.zbuy-s em{font-size:17px;font-weight:500;color:var(--ink)}
+@media(max-width:560px){.zbuy-s em{grid-column:2;grid-row:1}}
+.kc-m.err{border-radius:14px;padding:12px 14px;max-width:100%}
+/* офис продаж на всю ширину, когда карточки «В продаже» нет */
+.zd-sell.one{grid-template-columns:minmax(0,1fr)}
+@media(min-width:901px){
+  .zd-sell.one .zoff{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 40px;padding:22px 26px}
+  .zd-sell.one .zoff-l{flex-direction:row;gap:12px 40px;flex-wrap:wrap}
+  .zd-sell.one .zoff-l>div{grid-template-columns:20px auto;gap:0 10px}
+  .zd-sell.one .zoff-l dt{display:none}
+  .zd-sell.one .zoff-a{flex-wrap:nowrap}
+  .zd-sell.one .zoff-a .kb{flex:none}
+}
+/* вопросы на квартире — чипами в перенос, заголовок по левому краю поля */
+.ai-flat .ai-ch{flex-direction:row;flex-wrap:wrap}
+.ai-flat .ai-ch button{width:auto}
+.ai-flat .ai-h{padding:4px 0 0}
+@media(max-width:560px){.ai-flat .ai-h{padding:4px 0 0}}
+.zbuy-s{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.zbuy-s .zbuy-t{white-space:normal}
+.zbuy-s em{white-space:nowrap}
+@media(max-width:560px){.zbuy-s em{grid-column:auto;grid-row:auto}}
+@media(max-width:560px){.ai-f input{font-size:15px;padding:0 12px}}
+/* пять фактов вместо шести: последний занимает остаток строки, справа пустоты нет */
+@container site (min-width:761px) and (max-width:900px){ .zd-facts.f5>div:last-child{grid-column:span 2} }
+@container site (min-width:901px) and (max-width:1100px){ .zd-facts.f5{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 20px} .zd-facts.f5>div{padding:0!important;border:0!important} .zd-facts.f5 b{font-size:clamp(20px,2.2vw,26px)} }
+@container site (max-width:760px){ .zd-facts.f5>div:last-child{grid-column:1/-1} }
+.zoff-l{justify-content:space-between}
+.zoff-l>div{grid-template-columns:20px 112px minmax(0,1fr)}
+.zoff-l dt{line-height:1.3}
+@media(max-width:560px){.zoff-l>div{grid-template-columns:20px minmax(0,1fr)}}
+@media(min-width:901px){.zd-sell.one .zoff-l>div{grid-template-columns:20px auto}}
+
+.zbuy-s{align-content:center;align-items:center}
+@media(max-width:560px){.zoff-h{font-size:14px;white-space:nowrap}}
+
+/* 06.12.2026: длинный казахский вопрос на 320 не вылезает — поля чипа уже, строка одна */
+@media (max-width:400px){.ai-ch button{padding:9px 9px;max-width:100%}}

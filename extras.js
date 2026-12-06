@@ -17,10 +17,12 @@
   }
   const Pk = EX['Parking place'], Sr = EX.Storeroom;
   const IT = window.BQ.items;
+  // очередь и подъезд из Макро (q, e): номера мест и кладовых повторяются по очередям и подъездам — подпись различает их (06.12.2026)
+  const where = x => [K.META[x.b] && K.META[x.b].queues && x.q ? `${x.q} очередь` : '', x.e ? `Подъезд ${x.e}` : ''].filter(Boolean).join(' · ');
   const REAL = IT && {
-    parking: IT.parking.map(x => ({ ...x, lv: '', f: [] })),
-    store: IT.store.map(x => ({ ...x, lv: '', f: [] })),
-    commerce: IT.commerce.map(x => ({ ...x, use: 'Коммерческое помещение', ic: 'shop', lv: x.fl ? x.fl + ' этаж' : '', f: [] }))
+    parking: IT.parking.map(x => ({ ...x, lv: '', f: [where(x)].filter(Boolean) })),
+    store: IT.store.map(x => ({ ...x, lv: '', f: [where(x)].filter(Boolean) })),
+    commerce: IT.commerce.map(x => ({ ...x, use: 'Коммерческое помещение', ic: 'shop', lv: x.fl ? x.fl + ' этаж' : '', f: [where(x)].filter(Boolean) }))
   };
   const DATA = REAL || {
     parking: gen(Pk.n, ['life', 'life', 'eco'], Pk.amin, Pk.amax, Pk.min, Pk.max, 'P', (i, t) => ({ lv: t > .5 ? '−1' : '−2', f: [t > .7 ? 'У лифта' : null, t < .25 ? 'Место под зарядку' : null].filter(Boolean) })),
@@ -31,7 +33,7 @@
   const META = {
     parking: { t: 'Паркинг', one: 'машиноместо', ic: 'car', total: Pk.n, words: ['место', 'места', 'мест'], img: 'img/g/parking.webp', note: `${Pk.n} машиномест площадью ${area(Pk.amin)}–${area(Pk.amax)} м², цены от ${mln(Pk.min)} ₸.` },
     store: { t: 'Кладовые', one: 'кладовая', ic: 'box', total: Sr.n, words: ['кладовая', 'кладовые', 'кладовых'], img: 'img/g/store.webp', note: `${Sr.n} кладовых площадью ${area(Sr.amin)}–${area(Sr.amax)} м², цены от ${fmt(Sr.min)} ₸. Место для велосипедов, шин и сезонных вещей рядом с домом.` },
-    commerce: { t: 'Коммерция', one: 'помещение', ic: 'shop', total: null, words: ['помещение', 'помещения', 'помещений'], img: 'img/g/commerce.webp', note: 'Помещения на первых этажах жилых комплексов. Условия покупки расскажет менеджер.' }
+    commerce: { t: 'Коммерция', one: 'помещение', ic: 'shop', total: null, words: ['помещение', 'помещения', 'помещений'], img: 'img/g/commerce.webp', note: (L => { const P = L.filter(x => x.p); return L.length ? `${L.length} ${plural(L.length, 'помещение', 'помещения', 'помещений')} площадью ${area(Math.min(...L.map(x => x.a)))}–${area(Math.max(...L.map(x => x.a)))} м²${P.length ? `, цены от ${mln(Math.min(...P.map(x => x.p)))} ₸` : ''}.` : 'Свободных помещений сейчас нет. Менеджер расскажет, когда появятся.'; })(IT ? IT.commerce : []) }
   };
   const ZKS = Object.fromEntries(Object.entries(DATA).map(([k, L]) => [k, ['life', 'plaza', 'eco'].filter(b => L.some(x => x.b === b))]));
 
@@ -42,7 +44,7 @@
       <div class="xc-b"><div class="xc-z">${SHORT[x.b].replace('Alatau ', '')}</div><b class="xc-t">${type === 'commerce' ? x.use : m.one[0].toUpperCase() + m.one.slice(1) + ', ' + area(x.a) + ' м²'}</b>
         <div class="xc-p num">${x.p ? fmt(x.p) + ' ₸' : 'По запросу'}</div>
         <div class="xc-f">${type === 'commerce' ? `<span class="tg">${area(x.a)} м²</span>` : ''}${x.f.map(f => `<span class="tg">${f}</span>`).join('')}</div>
-        <div class="xc-a"><button class="kb pri sm" data-call>${icon(type === 'commerce' ? 'phone' : 'key')}${type === 'commerce' ? 'Узнать условия' : 'Забронировать'}</button>${type !== 'commerce' ? `<button class="kb sm ic" data-addto data-tip="Добавить к брони квартиры: одна сумма и один договор" aria-label="Добавить к квартире">${icon('home')}</button>` : ''}</div></div></article>`;
+        <div class="xc-a">${type === 'commerce' ? `<button class="kb pri sm" data-xbook="commerce:${x.id}">${icon('phone')}Узнать условия</button>` : `<button class="kb pri sm" data-xbook="${type}:${x.id}">${icon('key')}Забронировать</button>`}${type !== 'commerce' ? `<button class="kb sm ic" data-addto="${type}:${x.id}" data-tip="Добавить к брони квартиры: одна сумма и один договор" aria-label="Добавить к квартире">${icon('home')}</button>` : ''}</div></div></article>`;
   }
 
   function mount(el, type, opt = {}) {
@@ -73,12 +75,15 @@
     if (PP) dual($('[data-r="p"]'), 'p', PP, .1, v => String(v).replace('.', ','));
     if ($('select')) $('select').onchange = e => { st.sort = e.target.value; render(); };
     $('[data-more]').onclick = () => { st.limit += 12; render(); };
-    el.addEventListener('click', e => { if (e.target.closest('[data-addto]')) S_.toast('Готово: менеджер оформит его вместе с вашей квартирой'); });
+    // «добавить к квартире»: выбор из избранных и просмотренных квартир этого ЖК (kit.js addTo); без данных места — прежняя подсказка
+    // «Забронировать» — окно брони именно этого места или кладовой: номер, площадь, цена; заявка уходит и в кабинет (06.12.2026)
+    el.addEventListener('click', e => { const b = e.target.closest('[data-xbook]'); if (!b) return; const [k, id] = b.dataset.xbook.split(':'), x = L.find(y => String(y.id) === id); if (x) window.BQK.form(k === 'commerce' ? 'call' : 'book', null, k === 'commerce' ? 'Узнать условия' : '', { k, x }); }); // коммерция: звонок, но окно и заявка знают помещение
+    el.addEventListener('click', e => { const b = e.target.closest('[data-addto]'); if (!b) return; const [k, id] = (b.dataset.addto || '').split(':'); if (window.BQK.addTo && id && id !== 'undefined') window.BQK.addTo(k, id); else S_.toast('Готово: менеджер оформит его вместе с вашей квартирой'); });
     function render() {
       const R = L.filter(x => (st.zk === 'all' || x.b === st.zk) && x.a >= st.a[0] && x.a <= st.a[1] + .05 && (!st.p || (x.p >= st.p[0] * 1e6 - 1 && x.p <= st.p[1] * 1e6 + 1)) && (st.lv === 'any' || x.lv === st.lv));
       const k = st.sort.replace('-', ''), d = st.sort[0] === '-' ? -1 : 1; R.sort((x, y) => k === 'area' ? x.a - y.a : ((x.p || 0) - (y.p || 0)) * d);
       $('[data-n]').textContent = R.length; $('[data-w]').textContent = plural(R.length, ...m.words) ;
-      $('.xgrid').innerHTML = R.length ? R.slice(0, st.limit).map(x => itemCard(x, type)).join('') : `<div class="empty">Ничего не нашлось. Уберите одно условие или <button class="kb" data-call>${icon('phone')}спросите менеджера</button></div>`;
+      $('.xgrid').innerHTML = R.length ? R.slice(0, st.limit).map(x => itemCard(x, type)).join('') : `<div class="empty"><span>Ничего не нашлось. Уберите одно условие или спросите менеджера.</span><button class="kb" data-call>${icon('phone')}Спросить менеджера</button></div>`;
       const left = R.length - Math.min(R.length, st.limit); $('[data-more]').hidden = left <= 0; $('[data-more] span').textContent = `Показать ещё ${Math.min(12, left)} из ${left}`;
     }
     render(); S_.onLayout(() => $$('.seg[data-f]').forEach(thumb));

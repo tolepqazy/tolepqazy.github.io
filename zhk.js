@@ -11,10 +11,13 @@
   /* список проектов: компактные карточки и фильтр (проектов со временем станет больше) */
   if ($('#zgrid')) {
     $('#zMeta').innerHTML = `<div><b class="num">${EX['Parking place'].n + EX.Storeroom.n}</b>машиномест и кладовых</div><div><b class="num">${FL.length}</b>${plural(FL.length, 'квартира в продаже', 'квартиры в продаже', 'квартир в продаже')}</div><div><b class="num">${ORDER.filter(b => K.status(b).k === 'done').length}</b>${plural(ORDER.filter(b => K.status(b).k === 'done').length, 'дом уже сдан', 'дома уже сданы', 'домов уже сдано')}</div>`;
-    const ZF = [['st', [['all', 'Все'], ['build', 'Строятся'], ['done', 'Сданы']]], ['cls', [['all', 'Любой класс'], ['Комфорт+', 'Комфорт+'], ['Бизнес', 'Бизнес']]], ['pay', [['all', 'Любая оплата'], ['mort', 'Ипотека'], ['inst', 'Рассрочка']]]];
-    const zf = { st: 'all', cls: 'all', pay: 'all' };
+    // срок сдачи — по кварталам из META (service): «2 квартал 2027», «3 квартал 2027»; дом, который уже стоит, — «Дом построен»
+    const dq = b => { const m = META[b].service; if (!m || K.status(b).k === 'done') return 'done'; const d = new Date(m); return `${Math.floor(d.getMonth() / 3) + 1}-${d.getFullYear()}`; };
+    const qs = [...new Set(ORDER.map(dq))].sort((x, y) => x === 'done' ? -1 : y === 'done' ? 1 : x.split('-')[1] - y.split('-')[1] || x[0] - y[0]);
+    const ZF = [['q', [['all', 'Любой срок'], ...qs.map(k => [k, k === 'done' ? 'Дом построен' : `${k.split('-')[0]} квартал ${k.split('-')[1]}`])]], ['cls', [['all', 'Любой класс'], ['Комфорт+', 'Комфорт+'], ['Бизнес', 'Бизнес']]], ['pay', [['all', 'Любая оплата'], ['mort', 'Ипотека'], ['inst', 'Рассрочка']]]];
+    const zf = { q: 'all', cls: 'all', pay: 'all' };
     $('#zFil').innerHTML = ZF.map(([k, o]) => `<div class="zf" data-f="${k}">${o.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === 'all'}">${t}</button>`).join('')}</div>`).join('') + `<span class="zf-n num" id="zfN"></span>`;
-    const ok = b => (zf.st === 'all' || K.status(b).k === zf.st) && (zf.cls === 'all' || META[b].cls === zf.cls) && (zf.pay === 'all' || META[b].pay.includes(zf.pay));
+    const ok = b => (zf.q === 'all' || dq(b) === zf.q) && (zf.cls === 'all' || META[b].cls === zf.cls) && (zf.pay === 'all' || META[b].pay.includes(zf.pay));
     // пока проектов немного — большие панели «крыши»; когда станет больше 4 — компактная сетка
     const ROOFS = ORDER.length <= 4; $('#roofs').hidden = !ROOFS; $('#zgrid').hidden = ROOFS;
     const drawGrid = () => {
@@ -227,11 +230,16 @@
       ['Площадки', 'Детская и спортивная площадки', 'Во дворе есть всё для детей и подростков: игровая зона и спортивная площадка.', 5, ['Детская площадка', 'Спортплощадка', 'Безопасно']],
       ['Холл', 'Светлый холл и бесшумные лифты', 'Вход по Face ID, смарт-замки с Touch ID и бесшумные лифты: удобно каждый день.', 7, ['Face ID', 'Touch ID', 'Бесшумные лифты']]]
   };
-  const UNDER = b => [
-    ZKS_P.includes(b) && ['car', 'Крытый паркинг', 'Тёплое место под домом, лифт до этажа, места под зарядку электромобиля.', 'img/g/parking.webp', `от ${mln(EX['Parking place'].min)} ₸`, 'extra.html#parking', 'Выбрать место'],
-    ['box', 'Кладовые', 'Место для колясок, шин и сезонных вещей, чтобы в квартире было свободно.', 'img/g/store.webp', `от ${area(EX.Storeroom.amin)} м² · от ${mln(EX.Storeroom.min)} ₸`, 'extra.html#store', 'Выбрать кладовую'],
-    ['shop', 'Коммерция на первом этаже', b === 'plaza' ? 'Детский центр, офисы и сервисы прямо в доме.' : 'Кофейня, аптека и сервисы в шаге от подъезда.', 'img/g/commerce.webp', 'Помещения от 48 м²', 'extra.html#commerce', 'Смотреть помещения']].filter(Boolean);
-  const ZKS_P = ['life', 'eco'];
+  /* паркинг, кладовые, коммерция этого ЖК — только то, что есть в данных Макро (BQ.items), цены «от» по этому ЖК (находки аудита №10, 11, 13) */
+  const prFrom = v => (v >= 1e6 ? mln(v) : fmt(v)) + ' ₸'; // то же правило, что в kit.js: от 1 млн — «N млн», меньше — полным числом
+  const loP = L => { const v = L.filter(x => x.p).map(x => x.p); return v.length ? Math.min(...v) : null; };
+  const UNDER = b => {
+    const P = itemsOf('parking', b), S = itemsOf('store', b), C = itemsOf('commerce', b), amin = L => Math.min(...L.map(x => x.a));
+    return [
+      P.length && ['car', 'Паркинг', 'Машиноместо в собственности: можно купить вместе с квартирой или отдельно.', 'img/g/parking.webp', `от ${area(amin(P))} м²` + (loP(P) ? ` · от ${prFrom(loP(P))}` : ''), `extra.html?zk=${b}#parking`, 'Выбрать место'],
+      S.length && ['box', 'Кладовые', 'Место для колясок, шин и сезонных вещей, чтобы в квартире было свободно.', 'img/g/store.webp', `от ${area(amin(S))} м²` + (loP(S) ? ` · от ${prFrom(loP(S))}` : ''), `extra.html?zk=${b}#store`, 'Выбрать кладовую'],
+      C.length && ['shop', 'Коммерческие помещения', b === 'plaza' ? 'Детский центр, офисы и сервисы прямо в доме.' : 'Кофейня, аптека и сервисы в шаге от подъезда.', 'img/g/commerce.webp', `от ${area(amin(C))} м²` + (loP(C) ? ` · от ${prFrom(loP(C))}` : ''), `extra.html?zk=${b}#commerce`, 'Смотреть помещения']].filter(Boolean);
+  };
   const eom = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0, 23, 59, 59); };
   const eow = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (7 - d.getDay()) % 7, 23, 59, 59); };
   const PROMO = b => {
@@ -250,7 +258,7 @@
   function landHTML(b) {
     const z = ZK[b], m = META[b], phs = PHS[b];
     return `
-      <nav class="zd-nav" id="zdNav" aria-label="Разделы проекта"><a class="kb nv-back" href="${R.url('zhk.html')}" aria-label="Назад к проектам">${icon('back')}</a><button type="button" class="kb nv-menu" aria-expanded="false" aria-label="Разделы страницы"><span class="nv-cur">Квартиры</span><i class="caret rm"></i></button><div class="nv-list">${[['zCheap', 'Квартиры'], ['zPlans', 'Планировки'], ['zUsp', 'Преимущества'], ['zGal', 'Галерея'], ['zLoc', 'Рядом'], ['zchess', 'По этажам'], ['zUnder', 'Под домом']].map(([id, t], i) => `<a href="#${id}" data-to="${id}" class="${i ? '' : 'on'}">${t}</a>`).join('')}</div>${navBuild(b)}<button class="kb pri sm" data-lead-form="${SHORT[b]}">${icon('send')}Оставить заявку</button></nav>
+      <nav class="zd-nav" id="zdNav" aria-label="Разделы проекта"><a class="kb nv-back" href="${R.url('zhk.html')}" aria-label="Назад к проектам">${icon('back')}</a><button type="button" class="kb nv-menu" aria-expanded="false" aria-label="Разделы страницы"><span class="nv-cur">Квартиры</span><i class="caret rm"></i></button><div class="nv-list">${[['zCheap', 'Квартиры'], ['zPlans', 'Планировки'], ['zUsp', 'Преимущества'], ['zGal', 'Галерея'], ['zLoc', 'Рядом'], ['zchess', 'По этажам'], ['zUnder', 'Помещения']].map(([id, t], i) => `<a href="#${id}" data-to="${id}" class="${i ? '' : 'on'}">${t}</a>`).join('')}</div>${navBuild(b)}<button class="kb pri sm" data-lead-form="${SHORT[b]}">${icon('send')}Оставить заявку</button></nav>
       <section class="zl-sec" id="zUsp"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Преимущества</span><h2>Почему выбирают ${SHORT[b]}</h2></div><p>${z.benefits.slice(0, 4).join(' · ')}</p></div>
         <div class="usp">${USP[b].map(([e, t, d, n, pts], i) => `<article class="us ${i % 2 ? 'flip' : ''}"><div class="us-pic" data-roof="40" data-roof-m="24"><img src="${ph(b, n)}" alt="${t}" loading="lazy"><span class="us-n num">0${i + 1}</span></div>
           <div class="us-t"><span class="us-e">${e}</span><h3>${t}</h3><p>${d}</p><div class="us-pts">${pts.map(p => `<span>${icon(K.benefitIcon(p))}${p}</span>`).join('')}</div></div></article>`).join('')}</div></section>
@@ -444,18 +452,40 @@
   }
   /* шахматка: переходы к подъездам с числом квартир в продаже */
   const entsHTML = b => { const G = [...new Set(FL.filter(f => f.b === b).map(f => f.q + '-' + f.e))].sort((x, y) => x.localeCompare(y, 'ru', { numeric: true })); return G.length > 1 ? `<div class="zents" id="zEnts">${G.map(g => { const [q, e] = g.split('-').map(Number), n = FL.filter(f => f.b === b && f.q === q && f.e === e).length; return `<button type="button" data-ent="${g}">${META[b].queues ? q + ' очередь · ' : ''}Подъезд ${e}<small class="num">${n}</small></button>`; }).join('')}</div>` : ''; };
+  /* что есть в проекте (числа из data.js) и офис продаж (адрес, часы и телефон — те же, что на странице контактов) */
+  const itemsOf = (k, b) => ((window.BQ.items || {})[k] || []).filter(x => x.b === b);
+  const sellShown = b => 1 + (itemsOf('parking', b).length ? 1 : 0) + (itemsOf('store', b).length ? 1 : 0) >= 2;
+  function sellHTML(b) {
+    const s = ST[b], P = itemsOf('parking', b), S = itemsOf('store', b), mn = loP;
+    const rows = [
+      [kv(s.n), `от ${mln(s.min)} ₸`, `flats.html#zk-${b}`, 'Подобрать', s.n],
+      P.length && [`${P.length} ${plural(P.length, 'машиноместо', 'машиноместа', 'машиномест')}`, `от ${prFrom(mn(P))}`, `extra.html?zk=${b}#parking`, 'Выбрать', P.length],
+      S.length && [`${S.length} ${plural(S.length, 'кладовая', 'кладовые', 'кладовых')}`, `от ${prFrom(mn(S))}`, `extra.html?zk=${b}#store`, 'Выбрать', S.length]].filter(Boolean);
+    const map = `https://2gis.kz/astana/search/${encodeURIComponent('Мәңгілік Ел 54')}`;
+    const one = rows.length < 2; // одна строка — карточку «В продаже» не показываем (она повторяет факт выше), офис — на всю ширину
+    return `<div class="zd-sell${one ? ' one' : ''}">${one ? '' : `<section class="zbuy" aria-label="В продаже"><div class="zbuy-h"><h3>В продаже</h3><span>${SHORT[b]}</span></div>
+        <div class="zbuy-l">${rows.map(([t, pr, h, go]) => `<a class="zbuy-r" href="${h}"><span class="zbuy-t">${t.replace(/^(\d+)(.*)$/, '<b class="num">$1</b><span>$2</span>')}</span><em class="num">${pr}</em><span class="zbuy-go">${go}${icon('arrow')}</span></a>`).join('')}<div class="zbuy-r zbuy-s"><span class="zbuy-t"><span>Срок сдачи</span></span><em>${K.status(b).k === 'done' ? 'Дом построен' : K.status(b).t.replace('Сдача: ', '')}</em></div></div></section>`}
+      <section class="zoff" aria-label="Офис продаж"><div class="zbuy-h"><h3>Офис продаж</h3></div>
+        <dl class="zoff-l"><div>${icon('pin')}<dt>Адрес</dt><dd><a href="${map}" target="_blank" rel="noopener">пр-т Мәңгілік Ел, 54, НП&nbsp;9</a></dd></div>
+          <div>${icon('clock')}<dt>Часы</dt><dd class="zoff-h">Пн–Сб 10:00–20:00, Вс 11:00–16:00</dd></div>
+          <div>${icon('phone')}<dt>Телефон</dt><dd><a class="num" href="tel:+77008000016">+7 700 800 00 16</a></dd></div>
+          <div>${icon('route')}<dt>Как добраться</dt><dd><a href="${map}" target="_blank" rel="noopener">Построить маршрут</a></dd></div></dl>
+        <div class="zoff-a"><button class="kb" data-visit>${icon('cal')}Записаться на показ</button><button class="kb" data-call>${icon('phone')}Заказать звонок</button></div></section></div>
+      ${K.aiStrip('zk', { zk: b })}`;
+  }
   function select(b) {
     if (!ZK[b]) return; cur = b; const z = ZK[b], m = META[b], s = ST[b], st = K.status(b);
     document.title = SHORT[b] + ' · Baqyt'; $('#crumbN').textContent = SHORT[b];
     $('#zOther').innerHTML = ORDER.filter(x => x !== b).map(x => `<a class="zo" href="${PG(x)}"><img src="${PHOTO[x]}" alt="" loading="lazy"><span><b>${SHORT[x]}</b><small class="num">${kv(ST[x].n)} · от ${mln(ST[x].min)} ₸</small></span>${icon('arrow')}</a>`).join('');
     if (window.BQV) window.BQV(b);
-    const facts = [['star', 'Класс', m.cls], [st.k === 'done' ? 'key' : 'clock', 'Срок', st.t.replace('Сдача: ', '')], ['building', 'Этажей', m.floors + (m.queues ? ', две очереди' : '')], ['door', 'Подъездов', z.ents.length], ['ceil', 'Потолки', m.ceil || 'уточняется'], ['home', 'В продаже', kv(s.n)]];
+    const facts = [['star', 'Класс', m.cls], [st.k === 'done' ? 'key' : 'clock', 'Срок', st.t.replace('Сдача: ', '')], ['building', 'Этажей', m.floors + (m.queues ? ', две очереди' : '')], ['door', 'Подъездов', z.ents.length], ['ceil', 'Потолки', m.ceil || 'уточняется'], ['home', 'В продаже', kv(s.n)]].filter(x => !(x[1] === 'В продаже' && sellShown(b))); // карточка «В продаже» ниже уже называет число квартир
     const cheap = [1, 2, 3, 4].map(r => FL.filter(f => f.b === b && Math.min(f.r, 4) === r).sort((x, y) => x.p - y.p)[0]).filter(Boolean);
     $('#zd').innerHTML = `
       <div class="zd-h" data-overlap-ok="zd-gal"><div><h1 class="zd-name">${SHORT[b]}</h1><p class="fx-addr">${icon('pin')}<span>${z.addr}<span class="zd-area"> · ${z.area}</span></span></p></div>
         <div class="zd-cta"><div class="zd-from num"><b>от ${mln(s.min)} ₸</b></div><a class="kb pri" href="flats.html#zk-${b}">${icon('search')}${kv(s.n)}</a>${m.pano ? `<a class="kb" href="${m.pano}" target="_blank" rel="noopener">${icon('cube')}3D-тур</a>` : ''}</div></div>
       <div class="zd-gal"><img src="${PHOTO[b]}" alt="${z.name}" data-roof="44" data-roof-m="26">${z.gallery.map(g => `<img src="${g}" alt="" loading="lazy">`).join('')}</div><div class="zd-seg" aria-hidden="true"></div>
-      <div class="zd-facts">${facts.map(([i, l, v]) => `<div>${icon(i)}<span>${l}</span><b>${v}</b></div>`).join('')}</div>
+      <div class="zd-facts f${facts.length}">${facts.map(([i, l, v]) => `<div>${icon(i)}<span>${l}</span><b>${v}</b></div>`).join('')}</div>
+${sellHTML(b)}
 ${landHTML(b)}
       <!-- ход строительства (проценты, «фото со стройки») скрыт 27.11.2026: настоящих фото и данных о готовности нет. Вернуть: buildHTML(b) -->
       <div class="zd-sec zd-docs" id="zDocs"><div class="zdoc"><div><h3>Документы проекта</h3><p>${z.dev ? `Застройщик — ${z.dev}. ` : ''}Разрешение на строительство, проектную декларацию и образец договора покажем в офисе продаж.</p></div><button class="kb" data-call>${icon('phone')}Запросить документы</button></div></div>
@@ -464,12 +494,12 @@ ${plansHTML(b)}
         <div class="chs-top"><div class="chipset" id="zR">${[[0, 'Все'], [1, '1к'], [2, '2к'], [3, '3к'], [4, '4к+']].map(([r, t]) => `<button aria-pressed="${r === chs.r}" data-r="${r}">${t}</button>`).join('')}</div>
           <div class="chs-leg"><span><i style="background:#EFE7FF"></i>1к</span><span><i style="background:#DCCBFF"></i>2к</span><span><i style="background:#C2A6FA"></i>3к</span><span><i style="background:#A27EF0"></i>4к+</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>продана</span></div></div>
         <div class="chs-wrap" id="zChess">${K.chess(b, chs.r)}</div></div>
-      <div class="zd-sec" id="zUnder"><div class="sec-h"><div><h2>Под домом и на первом этаже</h2></div></div>
-        <div class="under">${UNDER(b).map(([i, t, d, img, pr, h, go]) => `<a class="un" href="${h}"><img src="${img}" alt="" loading="lazy"><span class="un-i">${icon(i)}</span><div><b>${t}</b><p>${d}</p><span class="un-f"><em class="num">${pr}</em><span>${go}${icon('arrow')}</span></span></div></a>`).join('')}</div></div>
+      ${UNDER(b).length ? `<div class="zd-sec" id="zUnder"><div class="sec-h"><div><h2>Ещё в продаже в этом ЖК</h2></div></div>
+        <div class="under${UNDER(b).length === 1 ? ' one' : ''}">${UNDER(b).map(([i, t, d, img, pr, h, go]) => `<a class="un" href="${h}"><img src="${img}" alt="" loading="lazy"><span class="un-i">${icon(i)}</span><div><b>${t}</b><p>${d}</p><span class="un-f"><em class="num">${pr}</em><span>${go}${icon('arrow')}</span></span></div></a>`).join('')}</div></div>` : ''}
       <div class="zd-sec" id="zCheap"><div class="sec-h"><div><h2>Самые доступные по комнатности</h2></div><a class="kb" href="flats.html#zk-${b}">${icon('arrow')}${s.n === 1 ? '' : 'Все '}${kv(s.n)}</a></div><div class="grid" id="zFlats">${cheap.map((f, i) => S_.card(f, i)).join('')}</div></div>`;
     $('#zR').onclick = e => { const x = e.target.closest('[data-r]'); if (!x) return; chs.r = +x.dataset.r; $$('#zR button').forEach(y => y.setAttribute('aria-pressed', +y.dataset.r === chs.r)); $('#zChess').innerHTML = K.chess(cur, chs.r); };
     mountLand($('#zd'));
-    plansBind(b); if (!$('#zPlans')) { const a = $('#zdNav [data-to="zPlans"]'); if (a) a.remove(); }
+    plansBind(b); if (!$('#zPlans')) { const a = $('#zdNav [data-to="zPlans"]'); if (a) a.remove(); } if (!$('#zUnder')) { const a = $('#zdNav [data-to="zUnder"]'); if (a) a.remove(); }
     { const z = $('#zEnts'); if (z) z.onclick = e => { const x = e.target.closest('[data-ent]'); if (!x) return; const t = $(`#zChess .kch-e[data-ent="${x.dataset.ent}"]`); if (!t) return; const w = $('#zChess .kch'); w.scrollTo({ left: t.offsetLeft - 8, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }; }
     sheet();
     { const zc = $('#zCheap'), nav = $('#zdNav'), zp = $('#zPlans'); if (zc && nav) { nav.after(zc); if (zp) zc.after(zp); } } // главный товар — сразу после шапки (27.11.2026)
