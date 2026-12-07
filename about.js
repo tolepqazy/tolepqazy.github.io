@@ -50,8 +50,8 @@
       <div class="hi-nav"><button type="button" class="ico" data-hn="-1" aria-label="Назад">${icon('back')}</button><button type="button" class="ico" data-hn="1" aria-label="Дальше">${icon('arrow')}</button></div></div>
     <div class="hi-line"><i id="hiFill"></i></div>
     <div class="hi-track" id="hiT">${HI.map(([y, n, a, d, p, k, st, b], i) => `${i === firstOwn ? `<div class="hi-turn"><svg viewBox="0 0 493 147" aria-hidden="true"><path d="M246.5 0L0 117V146.4L246.5 29.3L493 146.4V117Z"/></svg><b>2019</b><span>Начинаем строить свои дома</span></div>` : ''}
-      <${b ? `a href="project.html#${b}"` : 'div'} class="hi ${k}" data-k="${k}"><div class="hi-pic"><img src="img/h/${p}.webp" alt="${n}" loading="lazy">${st ? `<span class="hi-st ${st === 'Сдан' ? 'ok' : ''}">${st}</span>` : ''}</div>
-        <span class="hi-y num">${y}</span><b>${n}</b><small>${icon('pin')}${a}</small><p>${d}</p>${b ? `<span class="hi-go">Страница проекта${icon('arrow')}</span>` : ''}</${b ? 'a' : 'div'}>`).join('')}</div>`;
+      <${b ? `a href="project.html#${b}"` : 'div'} class="hi ${k}" data-k="${k}"><div class="hi-pic"><img src="img/h/${p}.webp" alt="${n}" loading="lazy"></div>
+        <span class="hi-yr"><span class="hi-y num">${y}</span>${st ? `<span class="hi-st ${st === 'Сдан' ? 'ok' : ''}">${st}</span>` : ''}</span><b>${n}</b><small>${icon('pin')}${a}</small><p>${d}</p>${b ? `<span class="hi-go">Страница проекта${icon('arrow')}</span>` : ''}</${b ? 'a' : 'div'}>`).join('')}</div>`;
   const hT = $('#hiT');
   const hSync = () => {
     const max = hT.scrollWidth - hT.clientWidth, f = max > 0 ? hT.scrollLeft / max : 0;

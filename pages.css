@@ -3550,3 +3550,64 @@ details.fx-same{display:block}
   .of-t .xh-a{display:grid;grid-template-columns:max-content}
   .of-t .xh-a .kb{justify-content:center}
 }
+
+/* Дизайн-правки 07.12.2026 (владелица: «дизайн исправь») */
+/* Ипотека на планшете: картинка программы рядом с текстом, как на компьютере, а не на весь экран над ним */
+@container site (min-width:761px) and (max-width:1000px){
+  .mp{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+  .mp.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .mp.flip .mp-pic{order:2}
+  .mp-pic{position:sticky;top:150px}
+}
+/* Каталог на планшете (761–1000): подбор — кнопкой и выезжающей панелью, как на телефоне; квартирам вся ширина */
+@container site (min-width:761px) and (max-width:1000px){
+  .fl-lay{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto!important;z-index:72;border-radius:24px 24px 0 0;max-height:80%;padding:0 28px;transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -20px 50px -20px rgba(21,17,31,.35);gap:14px}
+  .stage[data-mode="phone"] .side{max-height:80%}
+  .side.on{transform:none}
+  .side-h{display:flex;position:sticky;top:0;background:var(--surface);z-index:2;align-items:center;justify-content:space-between;padding:18px 0 8px}
+  .side-h::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+  .side-h b{font:500 20px var(--body)}
+  .side-f{display:flex;position:sticky;bottom:0;background:var(--surface);padding:12px 0 16px;box-shadow:0 -12px 16px -12px rgba(20,10,50,.12)}
+  .side-f .kb{flex:1}
+  .fbtn{display:inline-flex}
+}
+@container site (min-width:761px) and (max-width:1000px) and (prefers-reduced-motion:reduce){.side{transition:none}}
+/* Ряд подъездов в «Все квартиры по этажам»: на телефоне переносится на вторую строку, а не уходит вбок без подсказки */
+.zents{flex-wrap:wrap;overflow:visible}
+@container site (max-width:760px){.zents>*{flex:1 1 auto;justify-content:center}} /* строки заполнены целиком, без лесенки и пустоты справа */
+/* Баннер главной на компьютере и планшете: фото чистое — без текста, плашки, кнопки и затемнения поверх; текст слайда под фото (как принятый телефон, 30.11.2026) */
+@container site (min-width:761px){
+  .sv{background:var(--surface);color:var(--ink)}
+  .sv .who{display:none}
+  .sv .sl{padding:0;justify-content:flex-start}
+  .sv .sl::after{display:none}
+  .sv .sl img,.sv .sl.on img{position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:0;height:auto;transform:none;transition:none}
+  .sv .sl-t{position:relative;padding:20px 24px 24px;padding-right:calc(24px + var(--moreW,190px));min-height:132px;justify-content:center}
+  .sv .lab{align-self:flex-start;margin-bottom:10px}
+  .sv h1,.sv h2{color:var(--ink);text-shadow:none;font-size:clamp(22px,1.9vw,30px);line-height:1.12;max-width:none;text-wrap:balance}
+  .sv p{color:var(--ink2);text-shadow:none;font-size:15px;margin-top:6px;max-width:65ch}
+  .sv .more{position:absolute;right:24px;bottom:auto;top:50%;transform:translateY(-50%);margin:0;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .sv .more:hover{transform:translateY(-50%);box-shadow:inset 0 0 0 1px var(--brand)}
+  .sv .more:active{transform:translateY(-50%) scale(.97)}
+  .sv .more:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+}
+@container site (min-width:761px) and (max-width:1180px){
+  .sv .sl-t{padding:18px 20px 20px;min-height:0}
+  .sv p{display:none}
+  .sv .more{position:static;transform:none;align-self:flex-start;margin-top:14px}
+  .sv .more:hover{transform:none}
+  .sv .more:active{transform:scale(.97)}
+}
+/* Карточки ЖК на главной: плашки (класс, срок) — под названием, не на фото; на всех ширинах, как на телефоне */
+.pc .pimg .chips{display:none}
+.pc .pb .chips.pc-tg{display:flex}
+/* История на «О компании»: статус «Сдан / Строится» — рядом с годом, а не на фото */
+.hi-yr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hi-yr .hi-st{position:static}
+/* Блок заявки: без бледного фото людей за заголовком — текст не лежит на фото, а фото не повторяется дважды; сам снимок остаётся рядом с формой */
+.lead .bgc img{display:none}
+/* Шаги 1-2-3 в блоке заявки (владелица 07.12.2026: «тут криво», «мелочь а не приятно»):
+   линия ровно по оси кружков (была на 1 px правее), зазор до кружка одинаковый сверху и снизу — 4 px (было 4 и −2), цифра в центре круга (была ниже и правее на ~0,6 px) */
+.l-steps li::after{left:16px;width:2px;top:38px;bottom:4px;background:rgba(255,255,255,.26)}
+.l-steps li::before{line-height:1;padding:0 0 1.5px;box-sizing:border-box}

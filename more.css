@@ -260,7 +260,7 @@ details.pc3-all{padding-top:0;gap:0}
 }
 
 /* панель фильтров каталога: по высоте содержимого, без обрезанного низа (top считает flats.js → --sidest) */
-@container site (min-width:761px){
+@container site (min-width:1001px){ /* 761–1000 — выезжающая панель (pages.css, 07.12.2026) */
   .fl-lay>.side{max-height:none;overflow:visible;top:var(--sidest,calc(var(--hdrTop,0px) + 92px))}
 }
 
