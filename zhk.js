@@ -255,6 +255,54 @@
   };
   const VIDS = b => [['yt', `Обзор ${SHORT[b]}: двор, холл и квартиры`, PHOTO[b], 'https://www.youtube.com/results?search_query=' + encodeURIComponent('Baqyt Group ' + SHORT[b])],
     ['ig', 'Двор и площадки', ph(b, USP[b][1][3]), 'https://www.instagram.com/baqyt_group/'], ['ig', USP[b][2][1], ph(b, USP[b][2][3]), 'https://www.instagram.com/baqyt_group/'], ['ig', b === 'eco' ? 'Дом вечером' : 'Ход стройки за месяц', ph(b, USP[b][3][3]), 'https://www.instagram.com/baqyt_group/']];
+  /* Панорамы 360° — свой просмотр на странице вместо ссылок на Kuula и Qube (12.12.2026).
+     Грани куба режет tools/pano_cube.py в img/pano/<id>/; библиотека Pannellum грузится только по нажатию. */
+  const PV_BASE = 'img/pano/';
+  const panoHTML = L => `<div class="gal pn" data-gp="pn"><div class="p3" data-pv>
+      <div class="p3-box"><img class="p3-img" src="${PV_BASE}${L[0].id}/preview.jpg" alt="Панорама 360°: ${L[0].t.toLowerCase()}" loading="lazy" data-pv-go><div class="p3-view"></div></div>
+      <div class="p3-bar">${L.length > 1 ? `<div class="p3-sc" role="group" aria-label="Панорама">${L.map((x, i) => `<button type="button" class="kb sm" data-pv-sc="${x.id}" aria-pressed="${!i}">${x.t}</button>`).join('')}</div>` : ''}
+        <p class="p3-msg" aria-live="polite">Тяните пальцем или мышью, чтобы осмотреться</p>
+        <button type="button" class="kb pri p3-go" data-pv-go>${icon('cube')}<span>Смотреть 360°</span></button></div></div></div>`;
+  let pvLib = null, pvOpen = null;
+  const pvLoadLib = () => pvLib || (pvLib = new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'lib/pannellum/pannellum.css?v=257'; document.head.appendChild(l);
+    const sc = document.createElement('script'); sc.src = 'lib/pannellum/pannellum.js?v=257'; sc.onload = ok; sc.onerror = () => { pvLib = null; no(); }; document.head.appendChild(sc);
+  }));
+  function pvSpot(div, a) { div.classList.add('p3-spot'); if (a.go) div.classList.add('go'); const s = document.createElement('span'); s.textContent = a.t; div.appendChild(s); }
+  function mountPano(root, L) {
+    pvOpen = null; const box = $('[data-pv]', root); if (!box || !L) return;
+    const view = $('.p3-view', box), img = $('.p3-img', box), go = $('.p3-go', box), lab = $('span', go), msg = $('.p3-msg', box);
+    let v = null, busy = false, cur = L[0].id;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pick = id => { cur = id; $$('[data-pv-sc]', box).forEach(b => b.setAttribute('aria-pressed', b.dataset.pvSc === id)); const x = L.find(y => y.id === id); img.src = PV_BASE + id + '/preview.jpg'; img.alt = 'Панорама 360°: ' + x.t.toLowerCase(); };
+    const state = (s) => { box.dataset.st = s; go.disabled = s === 'load'; lab.textContent = s === 'load' ? 'Загружаем…' : s === 'err' ? 'Повторить' : s === 'on' ? 'На весь экран' : 'Смотреть 360°';
+      msg.textContent = s === 'err' ? 'Не удалось загрузить панораму. Проверьте интернет и нажмите «Повторить».' : 'Тяните пальцем или мышью, чтобы осмотреться'; };
+    const scenes = () => Object.fromEntries(L.map(x => [x.id, { type: 'cubemap', cubeMap: ['f', 'r', 'b', 'l', 'u', 'd'].map(k => PV_BASE + x.id + '/' + k + '.jpg'),
+      yaw: 0, pitch: x.pitch || 0, hfov: innerWidth <= 760 ? 75 : 100, minHfov: 40, maxHfov: 110,
+      hotSpots: (x.spots || []).map(a => ({ yaw: a.yaw, pitch: a.pitch, type: a.go ? 'scene' : 'info', sceneId: a.go, cssClass: 'p3-hs', createTooltipFunc: pvSpot, createTooltipArgs: a })) }]));
+    async function start() {
+      if (v) { v.toggleFullscreen(); return; }
+      if (busy) return; busy = true; state('load');
+      try {
+        await pvLoadLib();
+        await new Promise((ok, no) => {
+          v = pannellum.viewer(view, { default: { firstScene: cur, sceneFadeDuration: still ? 0 : 400, autoLoad: true, showControls: false, mouseZoom: 'fullscreenonly', autoRotate: still ? 0 : -1.5, autoRotateInactivityDelay: 4000,
+            strings: { loadingLabel: 'Загружаем…', loadButtonLabel: 'Смотреть 360°', bylineLabel: '', genericWebGLError: 'Браузер не умеет показывать панорамы.', unknownError: 'Не удалось загрузить панораму.' } }, scenes: scenes() });
+          v.on('load', () => { ok(); }); v.on('error', no);
+          v.on('scenechange', id => pick(id));
+        });
+        box.classList.add('on'); state('on');
+      } catch (e) { if (v) { try { v.destroy(); } catch (_) {} v = null; } state('err'); }
+      busy = false;
+    }
+    box.addEventListener('click', e => {
+      if (e.target.closest('[data-pv-go]')) return start();
+      const sc = e.target.closest('[data-pv-sc]'); if (!sc || sc.dataset.pvSc === cur) return;
+      pick(sc.dataset.pvSc); if (v) v.loadScene(cur);
+    });
+    state('off');
+    pvOpen = () => { const t = $('[data-g="pn"]', root); if (t) t.click(); const g = document.getElementById('zGal'); if (g) scrollTo({ top: g.getBoundingClientRect().top + scrollY - 96, behavior: still ? 'auto' : 'smooth' }); start(); };
+  }
   function landHTML(b) {
     const z = ZK[b], m = META[b], phs = PHS[b];
     return `
@@ -262,12 +310,12 @@
       <section class="zl-sec" id="zUsp"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Преимущества</span><h2>Почему выбирают ${SHORT[b]}</h2></div><p>${z.benefits.slice(0, 4).join(' · ')}</p></div>
         <div class="usp">${USP[b].map(([e, t, d, n, pts], i) => `<article class="us ${i % 2 ? 'flip' : ''}"><div class="us-pic" data-roof="40" data-roof-m="24"><img src="${ph(b, n)}" alt="${t}" loading="lazy"><span class="us-n num">0${i + 1}</span></div>
           <div class="us-t"><span class="us-e">${e}</span><h3>${t}</h3><p>${d}</p><div class="us-pts">${pts.map(p => `<span>${icon(K.benefitIcon(p))}${p}</span>`).join('')}</div></div></article>`).join('')}</div></section>
-      <section class="zl-sec" id="zGal"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Галерея</span><h2>Фото, рендеры и 3D-тур</h2></div>
-          <div class="gtabs" role="tablist"><button type="button" data-g="all" aria-pressed="true">${icon('grid')}Все <b class="num">${GCAT[b].reduce((a, c) => a + c[4].length, 0)}</b></button>${GCAT[b].map(([k, t, ic, , L]) => `<button type="button" data-g="${k}" aria-pressed="false">${icon(ic)}${t} <b class="num">${L.length}</b></button>`).join('')}<button type="button" data-g="rn" aria-pressed="false">${icon('eye')}Рендеры</button><button type="button" data-g="pn" aria-pressed="false">${icon('cube')}360°</button></div></div>
+      <section class="zl-sec" id="zGal"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Галерея</span><h2>${m.pano ? 'Фото, рендеры и 360°' : 'Фото и рендеры'}</h2></div>
+          <div class="gtabs" role="tablist"><button type="button" data-g="all" aria-pressed="true">${icon('grid')}Все <b class="num">${GCAT[b].reduce((a, c) => a + c[4].length, 0)}</b></button>${GCAT[b].map(([k, t, ic, , L]) => `<button type="button" data-g="${k}" aria-pressed="false">${icon(ic)}${t} <b class="num">${L.length}</b></button>`).join('')}<button type="button" data-g="rn" aria-pressed="false">${icon('eye')}Рендеры</button>${m.pano ? `<button type="button" data-g="pn" aria-pressed="false">${icon('cube')}360°</button>` : ''}</div></div>
         <div class="gal gall on" data-gp="all">${GCAT[b].map(([k, t, ic, d, L], ci) => `<div class="gc"><div class="gc-h"><span class="gc-n num">0${ci + 1}</span><h3>${icon(ic)}${t}</h3><p>${d}</p><button type="button" class="lnk" data-v="${k}:0" data-icon="arrow">Смотреть ${L.length} фото</button></div><div class="gc-g">${gcatGrid(b, L, k)}</div></div>`).join('')}</div>
         ${GCAT[b].map(([k, t, , , L]) => `<div class="gal" data-gp="${k}">${gcatGrid(b, L, k, 99)}</div>`).join('')}
         <div class="gal rn" data-gp="rn"><button type="button" class="gi w2 h2" data-v="rn:0"><img src="${PHOTO[b]}" alt="" loading="lazy"><span class="gi-l">Визуализация проекта</span></button><button type="button" class="gi" data-v="rn:1"><img src="${z.night}" alt="" loading="lazy"><span class="gi-l">Вечером</span></button><div class="gi gi-more">${icon('info')}<span>Новые рендеры и планы благоустройства публикуем по мере готовности</span></div></div>
-        <div class="gal pn" data-gp="pn"><div class="pano"><img src="${PHOTO[b]}" alt=""><div class="pano-c"><span class="pano-i">${icon('cube')}</span><b>${m.pano ? 'Прогуляйтесь по проекту в 3D' : '3D-тур готовится'}</b><p>${m.pano ? 'Двор, холл и вид из окон в панораме 360°. Тур откроется в новой вкладке.' : 'Дом уже построен: приезжайте и посмотрите всё вживую.'}</p>${m.pano ? `<a class="kb pri" href="${m.pano}" target="_blank" rel="noopener">${icon('cube')}Открыть 3D-тур</a>` : `<button class="kb pri" data-visit>${icon('cal')}Записаться на показ</button>`}</div></div></div></section>
+        ${m.pano ? panoHTML(m.pano) : ''}</section>
       <section class="zl-sec" id="zLoc"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Локация</span><h2>Всё нужное рядом с домом</h2></div><p>${z.addr} · ${z.area}. Выберите, что важно: ЛРТ, школы, ТРЦ, больницы или парки, и посмотрите, сколько до них ехать.</p></div>
         ${K.nearMap(b, ['lrt', 'edu', 'mall', 'park'])}</section>
       <section class="zl-sec" id="zPromo"><div class="sec-h"><div><span class="eyebrow"><i class="rm"></i>Акции</span><h2>Выгодно в ${SHORT[b]} сейчас</h2></div><div class="zd-pay">${m.pay.map(p => `<a class="tg tg-status" href="mortgage.html#${p === 'inst' ? 'inst' : b === 'eco' ? '7' : 'market'}">${icon(PAYI[p])}${K.PAYN[p]}</a>`).join('')}<a class="tg" href="mortgage.html#full">${icon('key')}Скидки за оплату</a></div></div>
@@ -279,6 +327,7 @@
     root.querySelectorAll('#zPromo, a[href="#zPromo"]').forEach(el => el.remove()); // неподтверждённые акции (CLAUDE.md)
     root.querySelectorAll('#zVid, a[href="#zVid"], a[href="#zBuild"]').forEach(el => el.remove()); // 27.11.2026: за «видео» нет настоящих роликов, за «стройкой» — настоящих фото; вернуть, когда появятся
     K.mountNear(root);
+    mountPano(root, META[cur].pano);
     // таймеры акций
     const tick = () => $$('[data-until]', root).forEach(el => { const d = Math.max(0, +el.dataset.until - Date.now()), D = Math.floor(d / 864e5), p2 = n => String(n).padStart(2, '0'); $('b', el).textContent = `${D ? D + ' д ' : ''}${p2(Math.floor(d / 36e5) % 24)}:${p2(Math.floor(d / 6e4) % 60)}:${p2(Math.floor(d / 1e3) % 60)}`; });
     tick(); clearInterval(window._zt); window._zt = setInterval(tick, 1000);
@@ -311,11 +360,11 @@
     const L = galItems(b), cats = [...new Map(L.map(x => [x.cat, x.ct])).entries()];
     let i = Math.max(0, L.findIndex(x => x.cat === cat) + idx), zoom = false, play = null;
     const box = document.createElement('div'); box.className = 'pv'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Просмотр фото ' + SHORT[b]);
-    box.innerHTML = `<div class="pv-top"><b class="pv-t">${SHORT[b]}</b><div class="pv-tabs">${cats.map(([k, t]) => `<button type="button" data-c="${k}">${t} <span class="num">${L.filter(x => x.cat === k).length}</span></button>`).join('')}</div>
-      <span class="pv-c num"></span><button class="ico pv-pl" aria-label="Слайд-шоу" data-tip="Слайд-шоу">${icon('play')}</button><button class="ico pv-z" aria-label="Приблизить" data-tip="Приблизить">${icon('search')}</button><button class="kb pri sm pv-go" data-visit>${icon('cal')}Посмотреть вживую</button><button class="ico pv-x" aria-label="Закрыть">${icon('close')}</button></div>
-      <div class="pv-st"><div class="pv-im"><img alt=""></div><button class="ico pv-p" aria-label="Назад">${icon('back')}</button><button class="ico pv-n" aria-label="Дальше">${icon('arrow')}</button>
-        <div class="pv-cap"><span class="pv-cat"></span><b></b></div><i class="pv-bar"></i></div>
-      <div class="pv-strip">${L.map((x, k) => `<button type="button" data-k="${k}" class="${k && x.cat !== L[k - 1].cat ? 'gap' : ''}" aria-label="${x.cap}"><img src="${x.src}" alt="" loading="lazy"></button>`).join('')}</div>`;
+    box.innerHTML = `<div class="p3-top"><b class="p3-t">${SHORT[b]}</b><div class="p3-tabs">${cats.map(([k, t]) => `<button type="button" data-c="${k}">${t} <span class="num">${L.filter(x => x.cat === k).length}</span></button>`).join('')}</div>
+      <span class="p3-c num"></span><button class="ico pv-pl" aria-label="Слайд-шоу" data-tip="Слайд-шоу">${icon('play')}</button><button class="ico pv-z" aria-label="Приблизить" data-tip="Приблизить">${icon('search')}</button><button class="kb pri sm pv-go" data-visit>${icon('cal')}Посмотреть вживую</button><button class="ico pv-x" aria-label="Закрыть">${icon('close')}</button></div>
+      <div class="p3-st"><div class="p3-im"><img alt=""></div><button class="ico pv-p" aria-label="Назад">${icon('back')}</button><button class="ico pv-n" aria-label="Дальше">${icon('arrow')}</button>
+        <div class="p3-cap"><span class="p3-cat"></span><b></b></div><i class="p3-bar"></i></div>
+      <div class="p3-strip">${L.map((x, k) => `<button type="button" data-k="${k}" class="${k && x.cat !== L[k - 1].cat ? 'gap' : ''}" aria-label="${x.cap}"><img src="${x.src}" alt="" loading="lazy"></button>`).join('')}</div>`;
     const im = $('.pv-im img', box), wrap = $('.pv-im', box), strip = $('.pv-strip', box);
     const setZoom = (z, ev) => { zoom = z; box.classList.toggle('zoom', z); if (z && ev) pan(ev); if (!z) im.style.transformOrigin = '50% 50%'; };
     const pan = ev => { const r = wrap.getBoundingClientRect(); im.style.transformOrigin = `${((ev.clientX - r.left) / r.width) * 100}% ${((ev.clientY - r.top) / r.height) * 100}%`; };
@@ -333,7 +382,7 @@
       if (t.closest('.pv-n')) go(1); else if (t.closest('.pv-p')) go(-1); else if (t.closest('.pv-x')) close(); else if (t.closest('.pv-pl')) toggle(!play);
       else if (t.closest('.pv-z')) setZoom(!zoom); else if (t.closest('[data-k]')) { toggle(false); const k = +t.closest('[data-k]').dataset.k; const d = k > i ? 1 : -1; i = k; show(d); }
       else if (t.closest('[data-c]')) { toggle(false); i = L.findIndex(x => x.cat === t.closest('[data-c]').dataset.c); show(1); }
-      else if (t.closest('.pv-go')) close();
+      else if (t.closest('.p3-go')) close();
       else if (t === im) { toggle(false); setZoom(!zoom, ev); } else if (t.classList.contains('pv-st')) close(); };
     wrap.onmousemove = ev => { if (zoom) pan(ev); };
     let sx = null; wrap.ontouchstart = ev => { sx = ev.touches[0].clientX; }; wrap.ontouchend = ev => { if (sx === null || zoom) return; const dx = ev.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null; };
@@ -482,7 +531,7 @@
     const cheap = [1, 2, 3, 4].map(r => FL.filter(f => f.b === b && Math.min(f.r, 4) === r).sort((x, y) => x.p - y.p)[0]).filter(Boolean);
     $('#zd').innerHTML = `
       <div class="zd-h" data-overlap-ok="zd-gal"><div><h1 class="zd-name">${SHORT[b]}</h1><p class="fx-addr">${icon('pin')}<span>${z.addr}<span class="zd-area"> · ${z.area}</span></span></p></div>
-        <div class="zd-cta"><div class="zd-from num"><b>от ${mln(s.min)} ₸</b></div><a class="kb pri" href="flats.html#zk-${b}">${icon('search')}${kv(s.n)}</a>${m.pano ? `<a class="kb" href="${m.pano}" target="_blank" rel="noopener">${icon('cube')}3D-тур</a>` : ''}</div></div>
+        <div class="zd-cta"><div class="zd-from num"><b>от ${mln(s.min)} ₸</b></div><a class="kb pri" href="flats.html#zk-${b}">${icon('search')}${kv(s.n)}</a>${m.pano ? `<button type="button" class="kb" data-pv-open>${icon('cube')}360°</button>` : ''}</div></div>
       <div class="zd-gal"><img src="${PHOTO[b]}" alt="${z.name}" data-roof="44" data-roof-m="26">${z.gallery.map(g => `<img src="${g}" alt="" loading="lazy">`).join('')}</div><div class="zd-seg" aria-hidden="true"></div>
       <div class="zd-facts f${facts.length}">${facts.map(([i, l, v]) => `<div>${icon(i)}<span>${l}</span><b>${v}</b></div>`).join('')}</div>
 ${sellHTML(b)}
@@ -499,6 +548,8 @@ ${plansHTML(b)}
       <div class="zd-sec" id="zCheap"><div class="sec-h"><div><h2>Самые доступные по комнатности</h2></div><a class="kb" href="flats.html#zk-${b}">${icon('arrow')}${s.n === 1 ? '' : 'Все '}${kv(s.n)}</a></div><div class="grid" id="zFlats">${cheap.map((f, i) => S_.card(f, i)).join('')}</div></div>`;
     $('#zR').onclick = e => { const x = e.target.closest('[data-r]'); if (!x) return; chs.r = +x.dataset.r; $$('#zR button').forEach(y => y.setAttribute('aria-pressed', +y.dataset.r === chs.r)); $('#zChess').innerHTML = K.chess(cur, chs.r); };
     mountLand($('#zd'));
+    { const ob = $('[data-pv-open]', $('#zd')); if (ob) ob.onclick = () => pvOpen && pvOpen();
+      if (pvOpen && /[?&]pano=1/.test(location.search)) setTimeout(pvOpen, 400); }
     plansBind(b); if (!$('#zPlans')) { const a = $('#zdNav [data-to="zPlans"]'); if (a) a.remove(); } if (!$('#zUnder')) { const a = $('#zdNav [data-to="zUnder"]'); if (a) a.remove(); }
     { const z = $('#zEnts'); if (z) z.onclick = e => { const x = e.target.closest('[data-ent]'); if (!x) return; const t = $(`#zChess .kch-e[data-ent="${x.dataset.ent}"]`); if (!t) return; const w = $('#zChess .kch'); w.scrollTo({ left: t.offsetLeft - 8, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }; }
     sheet();

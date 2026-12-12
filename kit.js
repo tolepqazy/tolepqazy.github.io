@@ -18,8 +18,8 @@
 
   /* ---------- метки ЖК (считаются сами из данных и сегодняшней даты) ---------- */
   const META = {
-    life: { cls: 'Комфорт+', pay: ['mort'], service: '2027-09-30', floors: 9, ceil: '3 м', pano: 'https://kuula.co/share/LTnfw?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1' },
-    plaza: { cls: 'Бизнес', pay: ['inst', 'mort'], service: '2027-06-30', floors: 17, entFloors: { 1: 12, 2: 12, 3: 17, 4: 15, 5: 17, 6: 6 }, ceil: null, queues: 2, pano: 'https://qubedev.aerials.qubehub.ai/pano/28' },
+    life: { cls: 'Комфорт+', pay: ['mort'], service: '2027-09-30', floors: 9, ceil: '3 м', pano: [{ id: 'life-dron', t: 'Вид с высоты', pitch: -24, spots: [{ yaw: 2, pitch: -31, t: 'Alatau Life' }] }] },
+    plaza: { cls: 'Бизнес', pay: ['inst', 'mort'], service: '2027-06-30', floors: 17, entFloors: { 1: 12, 2: 12, 3: 17, 4: 15, 5: 17, 6: 6 }, ceil: null, queues: 2, pano: [{ id: 'plaza-dron', t: 'Вид с высоты', pitch: -24, spots: [{ yaw: 8, pitch: -21, t: 'Alatau Plaza Residence' }, { yaw: 16, pitch: -36, t: 'Посмотреть двор', go: 'plaza-dvor' }] }, { id: 'plaza-dvor', t: 'Двор', pitch: 4 }] },
     eco: { cls: 'Комфорт+', pay: ['mort'], service: null, built: true, floors: 9, ceil: '3 м', pano: null }
   };
   const PAYN = { mort: 'Ипотека', inst: 'Рассрочка', full: '100% оплата' };
@@ -705,7 +705,7 @@
       <div class="fx-top"><button class="fx-back" data-fx-back>${icon('back')}${back ? 'Вернуться к выбору' : 'Все квартиры'}</button><span class="fx-crumb">Главная / ${z.name} / Квартира ${f.n}</span><button type="button" class="kb fx-pdf" data-fx-pdf>${icon('printer')}PDF-лист</button></div>
       <div class="fx-main">
         <div class="fx-view">
-          <div class="fx-tabs" role="tablist"><button aria-selected="true" data-tab="plan">${icon('home')}Планировка</button><button data-tab="floor">${icon('layers')}На этаже</button><button data-tab="house">${icon('grid')}В подъезде</button>${m.pano ? `<a href="${m.pano}" target="_blank" rel="noopener">${icon('cube')}3D-тур</a>` : ''}</div>
+          <div class="fx-tabs" role="tablist"><button aria-selected="true" data-tab="plan">${icon('home')}Планировка</button><button data-tab="floor">${icon('layers')}На этаже</button><button data-tab="house">${icon('grid')}В подъезде</button>${m.pano ? `<a href="project.html?pano=1#${f.b}">${icon('cube')}360°</a>` : ''}</div>
           <div class="fx-pane on" data-pane="plan"><button type="button" class="fx-zoom" data-fx-zoom aria-label="Открыть на весь экран" title="Открыть на весь экран">${icon('expand')}</button><img src="${f.pl}" alt="Планировка ${roomsWord(f.r)}, ${area(f.a)} м²" data-fx-zoom></div>
           <div class="fx-pane" data-pane="floor">${floorPlan(f)}<p class="fx-note">${icon('info')}Схема этажа упрощена: показан порядок квартир в подъезде, без точной геометрии.</p></div>
           <div class="fx-pane" data-pane="house">${entranceGrid(f)}</div>
