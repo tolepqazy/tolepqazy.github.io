@@ -262,13 +262,26 @@
           const x = 50 + kmX(P[i].l[3]) / span * 100, y = 50 + kmY(P[i].l[2]) / spanY * 100, on = sel.has(P[i].c) && x > 2 && x < 98 && y > 4 && y < 96;
           pn.style.left = x + '%'; pn.style.top = y + '%'; pn.classList.toggle('on', on); pn.classList.toggle('lb', on && (nearest.has(i) || i === act)); pn.classList.toggle('act', i === act); pn.classList.toggle('l', x > 64);
         });
+        /* значки не лежат друг на друге и на доме (14.12.2026, владелица: «значки на карте местами лежат друг на друге»):
+           выбранный и ближайшие в категории — первыми и крупно; кто упирается в уже стоящий значок или в дом — маленькой точкой,
+           она раскрывается при наведении, нажатии и наведении на строку списка */
+        { const hr = q('.nm-home', el).getBoundingClientRect(), mr0 = map.getBoundingClientRect(), hx = hr.left - mr0.left + hr.width / 2, hy = hr.top - mr0.top + hr.height / 2, hR = hr.width / 2 + 17, hb0 = q('.nm-home b', el), lr = hb0 && hb0.getBoundingClientRect(), lbx = lr && { l: lr.left - mr0.left - 17, r: lr.right - mr0.left + 17, t: lr.top - mr0.top - 17, b: lr.bottom - mr0.top + 17 };
+          const xy = i => [parseFloat(pins[i].style.left) / 100 * W, parseFloat(pins[i].style.top) / 100 * H], put = [];
+          const cor = ['.nm-zoom', '.osm-c'].map(c => q(c, el)).filter(Boolean).map(z => { const r = z.getBoundingClientRect(); return { l: r.left - mr0.left - 17, r: r.right - mr0.left + 17, t: r.top - mr0.top - 17, b: r.bottom - mr0.top + 17 }; });
+          pins.map((pn, i) => i).filter(i => pins[i].classList.contains('on'))
+            .sort((a, b) => (b === act) - (a === act) || nearest.has(b) - nearest.has(a) || P[a].km - P[b].km)
+            .forEach(i => { const [x, y] = xy(i), mine = i === act, under = Math.hypot(x - hx, y - hy) < hR || [lbx, ...cor].some(k => k && x > k.l && x < k.r && y > k.t && y < k.b);
+              const near = put.some(([u, v]) => Math.hypot(x - u, y - v) < 34), clash = !mine && (under || near);
+              pins[i].classList.toggle('dot', clash); pins[i].classList.toggle('hid', clash && (under || put.some(([u, v]) => Math.hypot(x - u, y - v) < 24)));
+              if (clash) pins[i].classList.remove('lb'); else put.push([x, y]); });
+          pins.forEach(pn => { if (!pn.classList.contains('on')) pn.classList.remove('dot', 'hid'); }); }
         /* подписи не наезжают друг на друга, на дом и на значки (05.12.2026, проверка сайта на телефоне):
            считаем по конечным координатам (точки едут с анимацией), ближние и выбранная — первыми */
         { const mr = map.getBoundingClientRect(), box = r => ({ l: r.left - mr.left, t: r.top - mr.top, r: r.right - mr.left, b: r.bottom - mr.top });
           const at = i => [parseFloat(pins[i].style.left) / 100 * W, parseFloat(pins[i].style.top) / 100 * H];
           const on = pins.map((pn, i) => i).filter(i => pins[i].classList.contains('on'));
           const busy = [box(q('.nm-home', el).getBoundingClientRect())]; const hb = q('.nm-home b', el); if (hb) busy.push(box(hb.getBoundingClientRect())); ['.nm-zoom', '.osm-c'].forEach(c => { const z = q(c, el); if (z) busy.push(box(z.getBoundingClientRect())); });
-          on.forEach(i => { const [x, y] = at(i); busy.push({ l: x - 16, t: y - 16, r: x + 16, b: y + 16, own: i }); });
+          on.forEach(i => { const [x, y] = at(i), d = pins[i].classList.contains('dot') ? 7 : 16; busy.push({ l: x - d, t: y - d, r: x + d, b: y + d, own: i }); });
           const hit = (a, k) => a.l < k.r + 3 && a.r > k.l - 3 && a.t < k.b + 2 && a.b > k.t - 2;
           on.filter(i => pins[i].classList.contains('lb')).sort((a, b) => (b === act) - (a === act) || P[a].km - P[b].km).forEach(i => {
             const e = q('em', pins[i]), [x, y] = at(i), w = e.offsetWidth, h = e.offsetHeight, L = pins[i].classList.contains('l');

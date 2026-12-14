@@ -1502,6 +1502,13 @@ section[data-lead]{padding-top:96px}
 .nm-p:hover,.nm-p.hl,.nm-p.act{z-index:3}
 .nm-p:hover i,.nm-p.hl i,.nm-p.act i{transform:scale(1.2)}
 .nm-p.act i{box-shadow:0 0 0 3px #fff,0 0 0 7px color-mix(in srgb,var(--cc) 35%,transparent)}
+/* точка вместо значка, когда значок лёг бы на соседа или на дом (14.12.2026); раскрывается при наведении */
+.nm-p.dot i{transform:scale(.4)}
+.nm-p.dot i .i{opacity:0;transition:opacity .2s}
+.nm-p.dot:hover i,.nm-p.dot.hl i,.nm-p.dot:focus-visible i{transform:scale(1.2)}
+.nm-p.dot:hover i .i,.nm-p.dot.hl i .i,.nm-p.dot:focus-visible i .i{opacity:1}
+.nm-p.dot.hid:not(:hover):not(.hl):not(:focus-visible){opacity:0}
+.nm-p.dot{z-index:0}.nm-p.dot:hover,.nm-p.dot.hl,.nm-p.dot:focus-visible{z-index:4}
 .nm-home{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(39,20,80,.5)}
 .nm-home>img{width:30px}
 .nm-home b{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:600}
