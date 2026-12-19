@@ -1,4 +1,4 @@
-# Перенос адресов старого сайта baqytgroup.kz (сборка 2026-12-18). Формат Netlify / Cloudflare Pages.
+# Перенос адресов старого сайта baqytgroup.kz (сборка 2026-12-19). Формат Netlify / Cloudflare Pages.
 /marketplace /kvartiry/ 301
 /360 /zhk/ 301
 /about /o-kompanii/ 301
@@ -9,7 +9,7 @@
 /complex/5587279 /zhk/alatau-eco-park/ 301
 /complex/5655382 /zhk/alatau-plaza-residence/ 301
 /complex/6839859 /zhk/alatau-life/ 301
-/property/7235033 /kladovye/ 301
+/property/7235033 /kvartiry/ 301
 /property/6787508 /kvartiry/6787508/ 301
 /property/6787378 /kvartiry/6787378/ 301
 /property/5854309 /parking/ 301
@@ -209,8 +209,8 @@
 /property/5655180 /kvartiry/5655180/ 301
 /property/7235035 /kladovye/ 301
 /property/7235034 /kvartiry/ 301
-/property/7235032 /kladovye/ 301
-/property/7235028 /kladovye/ 301
+/property/7235032 /kvartiry/ 301
+/property/7235028 /kvartiry/ 301
 /property/7235013 /kladovye/ 301
 /property/7235009 /kladovye/ 301
 /property/7235010 /kladovye/ 301
@@ -224,7 +224,7 @@
 /property/7235014 /kladovye/ 301
 /property/7235026 /kladovye/ 301
 /property/7235027 /kladovye/ 301
-/property/7235031 /kladovye/ 301
+/property/7235031 /kvartiry/ 301
 /property/7235001 /kladovye/ 301
 /property/7234987 /kvartiry/ 301
 /property/7234989 /kladovye/ 301
